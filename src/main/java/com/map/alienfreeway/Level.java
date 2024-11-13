@@ -1,4 +1,4 @@
-package com.map.spaceimpact;
+package com.map.alienfreeway;
 
 public class Level {
     private int monster_health_value;

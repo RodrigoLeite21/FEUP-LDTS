@@ -1,4 +1,4 @@
-package com.map.spaceimpact;
+package com.map.alienfreeway;
 
 public class Position {
     private int x;

@@ -1,4 +1,4 @@
-package com.map.spaceimpact;
+package com.map.alienfreeway;
 
 import java.util.ArrayList;
 
