@@ -6,10 +6,12 @@ import com.googlecode.lanterna.TextCharacter;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
+import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
+
 
 import java.io.IOException;
 
@@ -17,7 +19,7 @@ public class Game {
     private Screen screen;
 
     public Game() throws IOException {
-        TerminalSize terminalSize = new TerminalSize(40, 20);
+        TerminalSize terminalSize = new TerminalSize(80, 20);
         DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory().setInitialTerminalSize(terminalSize);
         Terminal terminal = terminalFactory.createTerminal();
         screen = new TerminalScreen(terminal);
@@ -32,7 +34,7 @@ public class Game {
 
         TextGraphics graphics = screen.newTextGraphics();
         graphics.setBackgroundColor(TextColor.Factory.fromString("#808080")); //set color
-        graphics.fillRectangle(new TerminalPosition(0, 0), new TerminalSize(40, 20), ' ');
+        graphics.fillRectangle(new TerminalPosition(0, 0), new TerminalSize(80, 20), ' ');
 
         screen.clear();
         screen.refresh();
@@ -40,7 +42,7 @@ public class Game {
 
 
     private void processKey(KeyStroke key) throws IOException {
-        if (key.getKeyType() == KeyStroke.KeyType.Escape) {
+        if (key.getKeyType() == KeyType.Escape) {
             //if method in Arena class returns true >> exit
             screen.close();
             System.exit(0);
