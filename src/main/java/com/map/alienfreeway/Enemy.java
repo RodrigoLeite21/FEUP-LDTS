@@ -1,11 +1,26 @@
 package com.map.alienfreeway;
 
-public class Enemy{
-    private Level level;
+import com.googlecode.lanterna.SGR;
+import com.googlecode.lanterna.TerminalPosition;
+import com.googlecode.lanterna.TextColor;
+import com.googlecode.lanterna.graphics.TextGraphics;
 
-    public Enemy(int level){
-        this.level = new Level(level);
+import java.io.IOException;
+
+public class Enemy extends Element{
+
+    public Enemy(Position position, int health,  Weapon weapon) {
+        super(position, health,  weapon);
     }
 
-    /* O jogo terá um ou mais bosses e depois terá um ou mais monstros */
+
+
+    @Override
+    public void draw(TextGraphics graphics) throws IOException {
+        graphics.setForegroundColor(TextColor.Factory.fromString("#ff0000"));
+        graphics.enableModifiers(SGR.BOLD);
+        graphics.putString(new TerminalPosition(position.getX(), position.getY()), "?");
+    }
+
+
 }

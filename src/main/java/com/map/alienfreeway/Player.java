@@ -1,70 +1,52 @@
 package com.map.alienfreeway;
 
+import com.googlecode.lanterna.SGR;
+import com.googlecode.lanterna.TerminalPosition;
+import com.googlecode.lanterna.TextColor;
+import com.googlecode.lanterna.graphics.TextGraphics;
+
+import java.io.IOException;
 import java.util.ArrayList;
 
-public class Player {
-    private int health;
-    private int shield;
+public class  Player extends Element{
     private int score;
     private int wallet;
     private ArrayList<Weapon> weapons;
-    private Position position;
-    private Weapon current_weapon;
 
-    public Player(){
-        this.health = 100;
-        this.shield = 0;
+    public Player(Position position, int health, Weapon weapon) {
+        super(position, health,  weapon);
         this.score = 0;
         this.wallet = 0;
-        this.weapons = new ArrayList<>();
-        this.position = new Position();
-        this.current_weapon = new Weapon("default");
+        this.weapons = new ArrayList<Weapon>();
     }
 
-    /*Get values*/
-
-    public int getHealth(){
-        return health;
-    }
-
-    public int getShield(){
-        return shield;
-    }
+    //score
 
     public int getScore(){
         return score;
     }
 
+    public void UpScore(int score){
+        this.score = score;
+    }
+
+    //wallet
+
     public int getWallet(){
         return wallet;
     }
+
+    public void upWallet(int wallet){
+        this.wallet = wallet;
+    }
+
+    //guns
 
     public ArrayList<Weapon> getWeapons(){
         return weapons;
     }
 
-    public Weapon getcurrentWeapon(){
-        return current_weapon;
-    }
-
-    public Position getPosition(){
-        return position;
-    }
-
-
     /* Update */
-
-    public void upHealth(int health){
-        this.health = health;
-    }
-
-    public void upShield(int shield){
-        this.shield = shield;
-    }
-
-    public void upScore(int score){
-        this.score = score;
-    }
 
     public void addWeapon(Weapon weapon){
         this.weapons.add(weapon);
@@ -75,29 +57,16 @@ public class Player {
     }
 
 
-
     public void setWeapons(ArrayList<Weapon> weapons){
         this.weapons = weapons;
     }
 
-    public void upPosition(Position position){
-        this.position = position;
-    }
 
-    public void takeDamage(int damage){
-        if(this.shield > 0){
-            this.shield -= damage;
-        }else{
-            this.health -= damage;
-        }
-    }
-
-    public void upWallet(int wallet){
-        this.wallet = wallet;
-    }
-
-    public void upCurrentWeapon(Weapon weapon){
-        this.current_weapon = weapon;
+    @Override
+    public void draw(TextGraphics graphics) throws IOException {
+        graphics.setForegroundColor(TextColor.Factory.fromString("#FFFF33"));
+        graphics.enableModifiers(SGR.BOLD);
+        graphics.putString(new TerminalPosition(position.getX(), position.getY()), "?");
     }
 
     /* o update da arma atual vem por input de numeros do teclado */
