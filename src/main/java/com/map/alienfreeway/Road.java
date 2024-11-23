@@ -10,6 +10,7 @@ public class Road {
     private List<Weapon> weapons;
     private ArrayList<Enemy> enemys; ;
     private ArrayList<Boss> bosses;
+    private ArrayList<Limit> limits;
 
     public Road(int width, int height, Player player) {
         this.width = width;
@@ -17,6 +18,7 @@ public class Road {
         this.player = player;
         this.weapons = new ArrayList<Weapon>();
         this.enemys = new ArrayList<Enemy>();
+        this.limits = new ArrayList<Limit>();
         this.bosses = new ArrayList<Boss>();
     }
 
