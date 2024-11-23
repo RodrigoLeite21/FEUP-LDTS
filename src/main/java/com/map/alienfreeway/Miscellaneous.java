@@ -10,7 +10,6 @@ public class Miscellaneous {
         switch(name) {
             case "FirstAidKit":
                 this.price = 5;
-
                 break;
             case "Ammunition":
                 this.price = 10;
@@ -25,9 +24,9 @@ public class Miscellaneous {
         return name;
     }
 
-
-
     public int getPrice() {
         return price;
     }
+
+
 }
