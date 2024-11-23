@@ -8,7 +8,7 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import java.io.IOException;
 import java.util.ArrayList;
 
-public class  Player extends Element{
+public class  Player extends Unit{
     private int score;
     private int wallet;
     private ArrayList<Weapon> weapons;

@@ -9,7 +9,7 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 
 import java.io.IOException;
 
-public class Boss extends Element {
+public class Boss extends Unit {
     public Boss(Position position, int health, Weapon weapon) {
         super(position, health, weapon);
     }
