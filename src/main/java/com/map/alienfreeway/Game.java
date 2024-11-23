@@ -43,7 +43,6 @@ public class Game {
 
     private void processKey(KeyStroke key) throws IOException {
         if (key.getKeyType() == KeyType.Escape) {
-
             screen.close();
             System.exit(0);
         }
