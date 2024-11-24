@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.map.alienfreeway.PositionTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2024-11-24T20:24:17" hostname="afonso-ASUS-TUF-Gaming-A15-FA507NV-FA507NV" time="0.002">
+  <properties/>
+  <testcase name="testGetX()" classname="com.map.alienfreeway.PositionTest" time="0.001"/>
+  <testcase name="testGetY()" classname="com.map.alienfreeway.PositionTest" time="0.0"/>
+  <testcase name="testPositionCreation()" classname="com.map.alienfreeway.PositionTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
