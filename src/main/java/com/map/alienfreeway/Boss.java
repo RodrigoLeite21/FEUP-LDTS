@@ -11,6 +11,7 @@ import java.io.IOException;
 
 public class Boss extends Unit {
     private Weapon special_weapon;
+
     public Boss(Position position, int health, Weapon weapon, Weapon special_weapon) {
         super(position, health, weapon);
         this.special_weapon = special_weapon;
@@ -27,5 +28,6 @@ public class Boss extends Unit {
     public Weapon getSpecial_weapon() {
         return special_weapon;
     }
+
 
 }
