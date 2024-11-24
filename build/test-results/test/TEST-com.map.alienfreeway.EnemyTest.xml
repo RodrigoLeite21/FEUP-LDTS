@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.map.alienfreeway.EnemyTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2024-11-24T20:24:17" hostname="afonso-ASUS-TUF-Gaming-A15-FA507NV-FA507NV" time="0.0">
+<testsuite name="com.map.alienfreeway.EnemyTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2024-11-24T21:39:47" hostname="afonso-ASUS-TUF-Gaming-A15-FA507NV-FA507NV" time="0.005">
   <properties/>
-  <testcase name="testSetHealth()" classname="com.map.alienfreeway.EnemyTest" time="0.0"/>
+  <testcase name="testSetHealth()" classname="com.map.alienfreeway.EnemyTest" time="0.001"/>
+  <testcase name="testGetHealth()" classname="com.map.alienfreeway.EnemyTest" time="0.001"/>
+  <testcase name="testSetWeapon()" classname="com.map.alienfreeway.EnemyTest" time="0.001"/>
+  <testcase name="testSetPosition()" classname="com.map.alienfreeway.EnemyTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

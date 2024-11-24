@@ -2,8 +2,10 @@ package com.map.alienfreeway;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestTemplate;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 
 public class BossTest {
@@ -24,20 +26,31 @@ public class BossTest {
 
     @Test
     public void testBossInitialization() {
+        assertNotNull(boss);
+    }
 
-
-        assertEquals(100, boss.getHealth());
-        boss.takeDamage(90);
-        assertEquals(10, boss.getHealth());
-
+    @Test
+    public void testBossWeaponName(){
         assertEquals("LaserCannon", boss.getSpecial_weapon().getName());
         assertEquals("Default", boss.getWeapon().getName());
+    }
 
+    @Test
+    public void testBossPosition(){
         assertEquals(0, boss.getPosition().getX());
         assertEquals(0, boss.getPosition().getY());
         boss.setPosition(new Position(1, 1));
         assertEquals(1, boss.getPosition().getX());
     }
+
+    @Test
+    public void testBossHealth(){
+        assertEquals(100, boss.getHealth());
+        boss.takeDamage(90);
+        assertEquals(10, boss.getHealth());
+    }
+
+
 
 
 

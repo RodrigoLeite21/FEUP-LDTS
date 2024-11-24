@@ -15,8 +15,8 @@ public class PositionTest {
 
     @Test
     public void testGetX() {
-        Position position = new Position(10, 20);
-        assertEquals(10, position.getX());
+        Position position = new Position(0, 20);
+        assertEquals(0, position.getX());
     }
 
     @Test

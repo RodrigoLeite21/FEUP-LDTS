@@ -8,25 +8,26 @@ public class MiscellaneousTest {
 
     @Test
     public void testGetName() {
-        Miscellaneous miscellaneous = new Miscellaneous("FirstAidKit", 0);
+        Miscellaneous miscellaneous = new Miscellaneous("FirstAidKit");
         assertEquals("FirstAidKit", miscellaneous.getName());
     }
 
     @Test
     public void testGetPrice() {
-        Miscellaneous miscellaneous = new Miscellaneous("FirstAidKit", 0);
+        Miscellaneous miscellaneous = new Miscellaneous("FirstAidKit");
         assertEquals(5, miscellaneous.getPrice());
     }
 
     @Test
     public void testGetPriceAmmunition() {
-        Miscellaneous miscellaneous = new Miscellaneous("Ammunition", 0);
+        Miscellaneous miscellaneous = new Miscellaneous("Ammunition");
         assertEquals(10, miscellaneous.getPrice());
     }
 
     @Test
     public void testGetPriceExtraLife() {
-        Miscellaneous miscellaneous = new Miscellaneous("ExtraLife", 0);
+        Miscellaneous miscellaneous = new Miscellaneous("ExtraLife");
         assertEquals(15, miscellaneous.getPrice());
     }
+
 }

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.map.alienfreeway.PlayerTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2024-11-24T20:24:17" hostname="afonso-ASUS-TUF-Gaming-A15-FA507NV-FA507NV" time="0.003">
+<testsuite name="com.map.alienfreeway.PlayerTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2024-11-24T21:39:47" hostname="afonso-ASUS-TUF-Gaming-A15-FA507NV-FA507NV" time="0.007">
   <properties/>
-  <testcase name="testUpScore()" classname="com.map.alienfreeway.PlayerTest" time="0.0"/>
+  <testcase name="testUpScore()" classname="com.map.alienfreeway.PlayerTest" time="0.001"/>
   <testcase name="testRemoveWeapon()" classname="com.map.alienfreeway.PlayerTest" time="0.0"/>
-  <testcase name="testAddWeapon()" classname="com.map.alienfreeway.PlayerTest" time="0.0"/>
+  <testcase name="testAddWeapon()" classname="com.map.alienfreeway.PlayerTest" time="0.001"/>
   <testcase name="testPlayerCreation()" classname="com.map.alienfreeway.PlayerTest" time="0.001"/>
-  <testcase name="testUpWallet()" classname="com.map.alienfreeway.PlayerTest" time="0.0"/>
+  <testcase name="testUpWallet()" classname="com.map.alienfreeway.PlayerTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
