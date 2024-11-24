@@ -1,6 +1,6 @@
-﻿## LDTS_T1204 - Alien Free-Way
+﻿# LDTS_T1204 - Alien Free-Way
 
-### Project Idea 
+## Project Idea 
 
 In an apocalyptic situation, the player will control an armed tank, facing hordes of aliens and bosses who will try to prevent the player from progressing by firing in their direction. Initially, the player will be equipped with a basic weapon, three lives and an empty wallet. Since the aim is to survive as long as possible, there will be a store with no access restrictions where the player can buy weapons, ammunition and extra lives.
 
@@ -15,7 +15,7 @@ We were inspired by the game “SpaceImpact” for our project, and our version 
 
 This project was developed by *Afonso Pereira* (*up202305652*@fe.up.pt), *João Brás* (*up201001508*@fe.up.pt) and *Rodrigo Leite* (*up202205322*@fe.up.pt). 
 
-### Planned features 
+## Planned features 
 
 - **Basic Gameplay**: Control an armed tank, fight hordes of aliens and bosses, and survive as long as possible.
 - **Store System**: Buy weapons, ammunition, and extra lives using coins earned from defeating enemies.
@@ -25,8 +25,8 @@ This project was developed by *Afonso Pereira* (*up202305652*@fe.up.pt), *João 
 - **High Score Tracking**: Display the player's highest score in the menus.
 - **Dynamic Difficulty**: Increasing difficulty as the player progresses, with faster and stronger enemies.
  
-### Mockups
+## Mockups
 
-### UML Schema
+## UML Schema
 
-### Design Patterns
+## Design Patterns
