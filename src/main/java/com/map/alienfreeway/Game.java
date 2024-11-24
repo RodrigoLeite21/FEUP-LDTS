@@ -16,7 +16,7 @@ import com.googlecode.lanterna.terminal.Terminal;
 import java.io.IOException;
 
 public class Game {
-    private Screen screen;
+    Screen screen;
 
     public Game() throws IOException {
         TerminalSize terminalSize = new TerminalSize(80, 20);
