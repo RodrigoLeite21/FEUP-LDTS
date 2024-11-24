@@ -64,4 +64,23 @@ This project was developed by *Afonso Pereira* (*up202305652*@fe.up.pt), *João 
 
 ## UML Schema
 
+<p style="text-align: center;">  
+  <img src="docs/UML.png"/>  
+</p>  
+<p style="text-align: center;">  
+  <b><i>Fig 6. UML Schema</i></b>  
+</p>
+
 ## Design Patterns
+
+We opted to use the **Model-View-Controller** architectural pattern, which divide the implementation into three distinct parts: the model (which holds the data), the controller (which modifies the data of the model) and the view (which show the data and receives user input). These parts interact like this:
+<p style="text-align: center;"> 
+  <img src="docs/MVC.png"/>
+</p>
+<p style="text-align: center;">
+  <b><i>Fig 7. Model, View and Controller design pattern </i></b>
+</p>
+
+#### **Consequences:**
+- Easy to manage and maintain code
+- Separation of concerns
