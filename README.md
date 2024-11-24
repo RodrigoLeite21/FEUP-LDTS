@@ -27,38 +27,38 @@ This project was developed by *Afonso Pereira* (*up202305652*@fe.up.pt), *João 
  
 ## Mockups
 
-<p align="center" justify="center">  
+<p style="text-align: center;">  
   <img src="docs/GamePlay1.png"/>  
 </p>  
-<p align="center">  
+<p style="text-align: center;">  
   <b><i>Fig 1. Mockup of Gameplay</i></b>  
 </p>
 
-<p align="center" justify="center">  
+<p style="text-align: center;">  
   <img src="docs/GamePlay2.png"/>  
 </p>  
-<p align="center">  
+<p style="text-align: center;">  
   <b><i>Fig 2. Mockup of Gameplay</i></b>    
 </p>
 
-<p align="center" justify="center">  
+<p style="text-align: center;">  
   <img src="docs/GamePlay3.png"/>  
 </p>  
-<p align="center">  
+<p style="text-align: center;">  
   <b><i>Fig 3. Mockup of Gameplay</i></b>  
 </p>
 
-<p align="center" justify="center">  
+<p style="text-align: center;">  
   <img src="docs/MainMenu.png"/>  
 </p>  
-<p align="center">  
+<p style="text-align: center;">  
   <b><i>Fig 4. Mockup of Main Menu</i></b>  
 </p>
 
-<p align="center" justify="center">  
+<p style="text-align: center;">  
   <img src="docs/MidGameMenu.png"/>  
 </p>  
-<p align="center">  
+<p style="text-align: center;">  
   <b><i>Fig 5. Mockup of Mid Game Menu</i></b>  
 </p>
 
