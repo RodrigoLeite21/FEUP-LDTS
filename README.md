@@ -27,6 +27,41 @@ This project was developed by *Afonso Pereira* (*up202305652*@fe.up.pt), *João 
  
 ## Mockups
 
+<p>  
+  <img src="docs/GamePlay1.png"/>  
+</p>  
+<p>  
+  <b><i>Fig 1. Mockup of Gameplay</i></b>  
+</p>
+
+<p>  
+  <img src="docs/GamePlay2.png"/>  
+</p>  
+<p>  
+  <b><i>Fig 2. Mockup of Gameplay</i></b>    
+</p>
+
+<p>  
+  <img src="docs/GamePlay3.png"/>  
+</p>  
+<p>  
+  <b><i>Fig 3. Mockup of Gameplay</i></b>  
+</p>
+
+<p>  
+  <img src="docs/MainMenu.png"/>  
+</p>  
+<p>  
+  <b><i>Fig 4. Mockup of Main Menu</i></b>  
+</p>
+
+<p>  
+  <img src="docs/MidGameMenu.png"/>  
+</p>  
+<p>  
+  <b><i>Fig 5. Mockup of MidGame Menu</i></b>  
+</p>
+
 ## UML Schema
 
 ## Design Patterns
