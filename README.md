@@ -27,39 +27,39 @@ This project was developed by *Afonso Pereira* (*up202305652*@fe.up.pt), *João 
  
 ## Mockups
 
-<p>  
+<p align="center" justify="center">  
   <img src="docs/GamePlay1.png"/>  
 </p>  
-<p>  
+<p align="center">  
   <b><i>Fig 1. Mockup of Gameplay</i></b>  
 </p>
 
-<p>  
+<p align="center" justify="center">  
   <img src="docs/GamePlay2.png"/>  
 </p>  
-<p>  
+<p align="center">  
   <b><i>Fig 2. Mockup of Gameplay</i></b>    
 </p>
 
-<p>  
+<p align="center" justify="center">  
   <img src="docs/GamePlay3.png"/>  
 </p>  
-<p>  
+<p align="center">  
   <b><i>Fig 3. Mockup of Gameplay</i></b>  
 </p>
 
-<p>  
+<p align="center" justify="center">  
   <img src="docs/MainMenu.png"/>  
 </p>  
-<p>  
+<p align="center">  
   <b><i>Fig 4. Mockup of Main Menu</i></b>  
 </p>
 
-<p>  
+<p align="center" justify="center">  
   <img src="docs/MidGameMenu.png"/>  
 </p>  
-<p>  
-  <b><i>Fig 5. Mockup of MidGame Menu</i></b>  
+<p align="center">  
+  <b><i>Fig 5. Mockup of Mid Game Menu</i></b>  
 </p>
 
 ## UML Schema
