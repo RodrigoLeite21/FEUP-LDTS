@@ -4,9 +4,8 @@ public class Miscellaneous {
     private String name;
     private int price; // FirstAidKit , Ammunition, ExtraLife
 
-    public Miscellaneous(String name, int price) {
+    public Miscellaneous(String name) {
         this.name = name;
-        this.price = price;
         switch(name) {
             case "FirstAidKit":
                 this.price = 5;

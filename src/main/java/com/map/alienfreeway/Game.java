@@ -16,7 +16,7 @@ import com.googlecode.lanterna.terminal.Terminal;
 import java.io.IOException;
 
 public class Game {
-    private Screen screen;
+    Screen screen;
 
 
     public Game() throws IOException {
@@ -42,7 +42,7 @@ public class Game {
     }
 
 
-    private void processKey(KeyStroke key) throws IOException {
+    void processKey(KeyStroke key) throws IOException {
         if (key.getKeyType() == KeyType.Escape) {
             screen.close();
             System.exit(0);
@@ -58,6 +58,7 @@ public class Game {
 
         }
     }
+
 
 
 }
