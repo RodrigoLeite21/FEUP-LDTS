@@ -13,49 +13,53 @@ import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
 
 
+import java.awt.*;
 import java.io.IOException;
+import java.net.URISyntaxException;
 
 public class Game {
-    Screen screen;
+    private final LanternaGUI gui;
+    private State state;
 
 
-    public Game() throws IOException {
-        TerminalSize terminalSize = new TerminalSize(80, 20);
-        DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory().setInitialTerminalSize(terminalSize);
-        Terminal terminal = terminalFactory.createTerminal();
-        screen = new TerminalScreen(terminal);
-        screen.setCursorPosition(null);
-        screen.startScreen();
-        screen.doResizeIfNecessary();
+    public Game() throws IOException, FontFormatException, URISyntaxException {
+        this.gui = new LanternaGUI(80, 20);
+        this.state = new State(gui);
+    }
+
+
+    public static void main(String[] args) throws IOException, FontFormatException, URISyntaxException {
+        new Game().start();
 
     }
 
 
-    private void draw() throws IOException {
-
-        TextGraphics graphics = screen.newTextGraphics();
-        graphics.setBackgroundColor(TextColor.Factory.fromString("#808080")); //set color
-        graphics.fillRectangle(new TerminalPosition(0, 0), new TerminalSize(80, 20), ' ');
-
-        screen.clear();
-        screen.refresh();
+    public void setState(State state) {
+        this.state = state;
     }
 
 
-    void processKey(KeyStroke key) throws IOException {
-        if (key.getKeyType() == KeyType.Escape) {
-            screen.close();
-            System.exit(0);
-        }
-    }
+    private void start() throws IOException {
+        int FPS = 10;
+        int frameTime = 1000 / FPS;
 
+        while (this.state != null) {
+            long startTime = System.currentTimeMillis();
 
-    public void run() throws IOException {
-        while (true) {
-            draw();
-            KeyStroke key = screen.readInput();
-            processKey(key);
+            state.step(this, gui, startTime);
 
+            long elapsedTime = System.currentTimeMillis() - startTime;
+            long sleepTime = frameTime - elapsedTime;
+
+            try {
+                if (sleepTime > 0) {
+                    Thread.sleep(sleepTime);
+                }
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+
+            gui.close();
         }
     }
 
