@@ -12,7 +12,19 @@ public class Enemy extends Element {
         this.health--;
     }
 
+    public void increaseEnemyHealth(int health_rate){
+        this.health += health_rate;
+    }
+
     public int getEnemyHealth() {
         return this.health;
     }
+
+    public int getSpeed() {
+        return this.speed;
+    }
+
+
+
+
 }
