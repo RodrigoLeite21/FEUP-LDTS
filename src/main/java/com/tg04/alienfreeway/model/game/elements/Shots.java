@@ -1,4 +1,4 @@
-package com.tg04.alienfreeway.model.game.elements;
+package com.tg04.alienfreeway.model.game.units;
 
 public class Shots {
 }
