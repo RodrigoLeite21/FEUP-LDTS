@@ -2,9 +2,11 @@ package com.tg04.alienfreeway.model.game.elements;
 
 public class Enemy extends Element {
     private int health;
-    public Enemy(int x, int y, int health) {
+    private int speed;
+    public Enemy(int x, int y, int health, int speed) {
         super(x, y);
         this.health = health;
+        this.speed = speed;
     }
     public void decreaseEnemyHealth() {
         this.health--;
