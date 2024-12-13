@@ -1,4 +1,4 @@
-package com.tg04.alienfreeway.controller.menu;
+package com.tg04.alienfreeway.model.menu;
 
 import java.util.Arrays;
 
