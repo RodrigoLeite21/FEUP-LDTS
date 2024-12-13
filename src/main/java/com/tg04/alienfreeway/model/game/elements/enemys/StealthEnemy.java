@@ -11,11 +11,10 @@ public class StealthEnemy extends Enemy {
         this.visible = false;
     }
 
-    // Logic to toggle visibility based on distance from player
+
     public void checkVisibility(Element player) {
         int dx = Math.abs(getPosition().getX() - player.getPosition().getX());
-        int dy = Math.abs(getPosition().getY() - player.getPosition().getY());
-        this.visible = (dx + dy) <= 3; // Becomes visible within 3 units of the player
+        this.visible = dx<= 3; // Becomes visible within 3 units of the player
     }
 
     public boolean isVisible() {

@@ -6,9 +6,9 @@ import com.tg04.alienfreeway.model.game.elements.Enemy;
 public class ArmoredEnemy extends Enemy {
     private int armor;
 
-    public ArmoredEnemy(int x, int y, int health, int speed, int armor) {
-        super(x, y, health, speed);
-        this.armor = armor;
+    public ArmoredEnemy(int x, int y) {
+        super(x, y, 10, 2);
+        this.armor = 10;
     }
 
     public int getArmor() {
