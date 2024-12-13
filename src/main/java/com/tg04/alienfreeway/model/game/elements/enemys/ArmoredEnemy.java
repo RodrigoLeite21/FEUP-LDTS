@@ -1,4 +1,6 @@
-package com.tg04.alienfreeway.model.game.elements;
+package com.tg04.alienfreeway.model.game.elements.enemys;
+
+import com.tg04.alienfreeway.model.game.elements.Enemy;
 
 // A stronger ground-based enemy
 public class ArmoredEnemy extends Enemy {
