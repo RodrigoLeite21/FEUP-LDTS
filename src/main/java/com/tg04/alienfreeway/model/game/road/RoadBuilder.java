@@ -1,29 +1,31 @@
 package com.tg04.alienfreeway.model.game.road;
 
-import com.aor.hero.model.game.elements.Hero;
-import com.aor.hero.model.game.elements.Monster;
-import com.aor.hero.model.game.elements.Wall;
 
+import com.tg04.alienfreeway.model.game.elements.Player;
+import com.tg04.alienfreeway.model.game.elements.Wall;
+import com.tg04.alienfreeway.model.game.elements.Enemy;
+
+import java.util.ArrayList;
 import java.util.List;
 
-public abstract class RoadBuilder {
-    public Arena createArena() {
-        Arena arena = new Arena(getWidth(), getHeight());
+public class RoadBuilder {
+    public Road createRoad() {
+        Road road = new Road(getWidth(), getHeight());
 
-        arena.setHero(createHero());
-        arena.setMonsters(createMonsters());
-        arena.setWalls(createWalls());
+        road.setPlayer(createPlayer());
+        road.setEnemys(createEnemys());
+        road.setWalls(createWalls());
 
-        return arena;
+        return road;
     }
 
-    protected abstract int getWidth();
+    protected int getWidth(){return 0;}
 
-    protected abstract int getHeight();
+    protected  int getHeight(){return 0;}
 
-    protected abstract List<Wall> createWalls();
+    protected  List<Wall> createWalls(){return new ArrayList<>();}
 
-    protected abstract List<Monster> createMonsters();
+    protected  List<Enemy> createEnemys(){return new ArrayList<>();}
 
-    protected abstract Hero createHero();
+    protected  Player createPlayer(){return new Player(1,2);}
 }

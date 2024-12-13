@@ -1,6 +1,6 @@
-package com.aor.hero.model.game.elements;
+package com.tg04.alienfreeway.model.game.elements;
 
-import com.tg04.model.Position;
+import com.tg04.alienfreeway.model.Position;
 
 public class Element {
     private Position position;

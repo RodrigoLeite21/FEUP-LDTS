@@ -1,6 +1,6 @@
-package com.tg04.alienfreeway.model.game.units;
+package com.tg04.alienfreeway.model.game.elements;
 
-public class Player extends Unit {
+public class Player extends Element {
 
     private int health;
 

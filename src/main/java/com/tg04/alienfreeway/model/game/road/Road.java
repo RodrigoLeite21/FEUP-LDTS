@@ -1,11 +1,10 @@
 package com.tg04.alienfreeway.model.game.road;
 
 import com.tg04.alienfreeway.model.Position;
-import com.tg04.alienfreeway.model.game.units.Monster;
-import com.tg04.alienfreeway.model.game.units.Player;
-import com.aor.hero.model.game.elements.Hero;
-import com.aor.hero.model.game.elements.Monster;
-import com.aor.hero.model.game.elements.Wall;
+import com.tg04.alienfreeway.model.game.elements.Enemy;
+import com.tg04.alienfreeway.model.game.elements.Player;
+import com.tg04.alienfreeway.model.game.elements.Wall;
+
 
 import java.util.List;
 
@@ -15,7 +14,7 @@ public class Road {
 
     private Player player;
 
-    private List<Monster> monsters;
+    private List<Enemy> enemys;
     private List<Wall> walls;
 
     public Road(int width, int height) {
@@ -31,20 +30,20 @@ public class Road {
         return height;
     }
 
-    public Player getHero() {
+    public Player getPlayer() {
         return player;
     }
 
-    public void setHero(Player player) {
+    public void setPlayer(Player player) {
         this.player = player;
     }
 
-    public List<Monster> getMonsters() {
-        return monsters;
+    public List<Enemy> getEnemys() {
+        return enemys;
     }
 
-    public void setMonsters(List<Monster> monsters) {
-        this.monsters = monsters;
+    public void setEnemys(List<Enemy> monsters) {
+        this.enemys = monsters;
     }
 
     public List<Wall> getWalls() {
@@ -62,9 +61,9 @@ public class Road {
         return true;
     }
 
-    public boolean isMonster(Position position) {
-        for (Monster monster : monsters)
-            if (monster.getPosition().equals(position))
+    public boolean isEnemy(Position position) {
+        for (Enemy enemy : enemys)
+            if (enemy.getPosition().equals(position))
                 return true;
         return false;
     }

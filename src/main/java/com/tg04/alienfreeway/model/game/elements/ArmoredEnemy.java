@@ -1,4 +1,28 @@
 package com.tg04.alienfreeway.model.game.elements;
 
-public class ArmoredEnemy {
+// A stronger ground-based enemy
+public class ArmoredEnemy extends Enemy {
+    private int armor;
+
+    public ArmoredEnemy(int x, int y, int armor, int health) {
+        super(x, y, 20);
+        this.armor = armor;
+    }
+
+    public int getArmor() {
+        return this.armor;
+    }
+
+    public void setArmor(int armor) {
+        this.armor = armor;
+    }
+
+    @Override
+    public void decreaseEnemyHealth() {
+        if (armor > 0) {
+            armor--; // Damage absorbed by armor
+        } else {
+            super.decreaseEnemyHealth(); // Damage health once armor is depleted
+        }
+    }
 }
