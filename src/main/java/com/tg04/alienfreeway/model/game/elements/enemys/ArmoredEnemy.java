@@ -22,9 +22,9 @@ public class ArmoredEnemy extends Enemy {
     @Override
     public void decreaseEnemyHealth() {
         if (armor > 0) {
-            armor--; // Damage absorbed by armor
+            armor--;
         } else {
-            super.decreaseEnemyHealth(); // Damage health once armor is depleted
+            super.decreaseEnemyHealth();
         }
     }
 }
