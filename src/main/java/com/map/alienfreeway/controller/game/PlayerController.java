@@ -1,8 +1,7 @@
 package com.map.alienfreeway.controller.game;
 
 public class PlayerController extends GameController {
-    public PlayerController(Road road)
-    {
+    public PlayerController(Road road) {
         super(road);
     }
 
@@ -21,30 +20,33 @@ public class PlayerController extends GameController {
     public void movePlayerDown() {
         movePlayer(getModel().getPLayer().getPosition().getDown());
     }
-}
 
-@Override
-public void step(Game game, GUI.ACTION action, long time) {
-    switch (action) {
-        case GUI.ACTION.LEFT:
-        {
-            movePlayerLeft();
-            break;
+    private void movePlayer(Position position) {
+        if (getModel().isEmpty(position)) {
+            getModel().getPlayer().setPosition(position);
+            if (getModel().isEnemy(position)) getModel().getPlayer().decreaseHealth();
         }
-        case GUI.ACTION.RIGHT:
-        {
-            movePlayerRight();
-            break;
-        }
-        case GUI.ACTION.UP:
-        {
-            movePlayerUp();
-            break;
-        }
-        case GUI.ACTION.DOWN:
-        {
-            movePlayerDown();
-            break;
+    }
+
+    @Override
+    public void step(Game game, GUI.ACTION action, long time) {
+        switch (action) {
+            case GUI.ACTION.LEFT: {
+                movePlayerLeft();
+                break;
+            }
+            case GUI.ACTION.RIGHT: {
+                movePlayerRight();
+                break;
+            }
+            case GUI.ACTION.UP: {
+                movePlayerUp();
+                break;
+            }
+            case GUI.ACTION.DOWN: {
+                movePlayerDown();
+                break;
+            }
         }
     }
 }
