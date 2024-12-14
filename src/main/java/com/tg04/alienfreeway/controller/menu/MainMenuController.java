@@ -1,34 +1,22 @@
 package com.tg04.alienfreeway.controller.menu;
 
 import com.tg04.alienfreeway.Game;
-import com.tg04.alienfreeway.controller.Controller;
-import com.tg04.alienfreeway.gui.GUI;
-import com.tg04.alienfreeway.model.menu.Menu;
 import com.tg04.alienfreeway.states.GameState;
+import com.tg04.alienfreeway.model.menu.MainMenu;
 
-import java.io.IOException;
-
-public class MainMenuController extends Controller<Menu> {
-    public MainMenuController(Menu menu) {
-        super(menu);
+public class MainMenuController extends MenuController {
+    public MainMenuController(MainMenu model) {
+        super(model);
     }
 
     @Override
-    public void step(Game game, GUI.ACTION action, long time) throws IOException {
-        switch (action) {
-            case UP:
-                getModel().previousEntry();
-                break;
-            case DOWN:
-                getModel().nextEntry();
-                break;
-            case SELECT:
-                if (getModel().isSelectedSpecific("play")) {
-                    game.setState(new GameState()); // Transition to the game
-                } else if (getModel().isSelectedSpecific("quit")) {
-                    game.setState(null); // Exit the game
-                }
-                break;
+    protected void executeSelectedOption(Game game) {
+        MainMenu menu = (MainMenu) getModel();
+        if (menu.isSelectedSpecific("play")) {
+            game.setState(new GameState());
+        } else if (menu.isSelectedSpecific("quit")) {
+            game.setState(null); // End the game
         }
     }
 }
+
