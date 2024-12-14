@@ -16,6 +16,7 @@ public abstract class RoadBuilder {
         road.setPlayer(createPlayer());
         road.setEnemys(createEnemys());
         road.setWalls(createWalls());
+        road.setPowerUps(createPowerUps());
 
         return road;
     }
@@ -28,8 +29,8 @@ public abstract class RoadBuilder {
 
     protected abstract List<Enemy> createEnemys();
 
-    protected abstract Player createPlayer();
+    protected abstract List<PowerUps> createPowerUps();
 
-    protected abstract PowerUps createPowerUps();
+    protected abstract Player createPlayer();
 
 }

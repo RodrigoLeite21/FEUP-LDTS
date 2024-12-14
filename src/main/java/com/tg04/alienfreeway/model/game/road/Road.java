@@ -3,6 +3,7 @@ package com.tg04.alienfreeway.model.game.road;
 import com.tg04.alienfreeway.model.Position;
 import com.tg04.alienfreeway.model.game.elements.Enemy;
 import com.tg04.alienfreeway.model.game.elements.Player;
+import com.tg04.alienfreeway.model.game.elements.PowerUps;
 import com.tg04.alienfreeway.model.game.elements.Wall;
 
 
@@ -16,6 +17,7 @@ public class Road {
 
     private List<Enemy> enemys;
     private List<Wall> walls;
+    private List<PowerUps> powerUps;
 
     public Road(int width, int height) {
         this.width = width;
@@ -52,6 +54,10 @@ public class Road {
 
     public void setWalls(List<Wall> walls) {
         this.walls = walls;
+    }
+
+    public void setPowerUps(List<PowerUps> powerUps) {
+        this.powerUps = powerUps;
     }
 
     public boolean isEmpty(Position position) {

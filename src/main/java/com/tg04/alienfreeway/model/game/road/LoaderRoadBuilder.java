@@ -1,10 +1,14 @@
 package com.tg04.alienfreeway.model.game.road;
 
 
+import com.tg04.alienfreeway.model.Position;
 import com.tg04.alienfreeway.model.game.elements.Enemy;
 import com.tg04.alienfreeway.model.game.elements.Player;
 import com.tg04.alienfreeway.model.game.elements.PowerUps;
 import com.tg04.alienfreeway.model.game.elements.Wall;
+import com.tg04.alienfreeway.model.game.elements.enemys.ArmoredEnemy;
+import com.tg04.alienfreeway.model.game.elements.enemys.HealingEnemy;
+import com.tg04.alienfreeway.model.game.elements.enemys.StealthEnemy;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -12,10 +16,12 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class LoaderRoadBuilder extends RoadBuilder {
 
     private final List<String> lines;
+    private final Random random = new Random();
 
     public LoaderRoadBuilder() throws IOException {
 
@@ -62,17 +68,74 @@ public class LoaderRoadBuilder extends RoadBuilder {
     @Override
     protected List<Enemy> createEnemys() {
         List<Enemy> enemys = new ArrayList<>();
-        return enemys;
+        int enemyCount = 5;
 
+        int roadWidth = getWidth();
+        int spawnX = roadWidth - 2;
+
+        int topWallY = findTopWall();
+        int bottomWallY = findBottomWall();
+
+        // Define the valid range between the walls
+        int roadStartY = topWallY + 1; // First row inside the road
+        int roadEndY = bottomWallY - 1; // Last row inside the road
+
+        for (int i = 0; i < enemyCount; i++) {
+            int randomY = random.nextInt(roadEndY - roadStartY + 1) + roadStartY;
+            enemys.add(generateRandomEnemy(spawnX, randomY));
+        }
+
+        return enemys;
     }
+
+
+    private int findTopWall() {
+        for (int y = 0; y < lines.size(); y++) {
+            if (lines.get(y).contains("/")) {
+                return y;
+            }
+        }
+        throw new IllegalStateException("Top wall not found.");
+    }
+
+
+    private int findBottomWall() {
+        for (int y = lines.size() - 1; y >= 0; y--) {
+            if (lines.get(y).contains("/")) {
+                return y;
+            }
+        }
+        throw new IllegalStateException("Bottom wall not found.");
+    }
+
+    private Enemy generateRandomEnemy(int x, int y) {
+        int enemyType = random.nextInt(3);
+
+        switch (enemyType) {
+            case 0:
+                return new ArmoredEnemy(x, y);
+            case 1:
+                return new HealingEnemy(x, y);
+            case 2:
+                return new StealthEnemy(x, y);
+            default:
+                throw new IllegalStateException("Unexpected enemy type");
+        }
+    }
+
 
     @Override
     protected Player createPlayer() {
-        return new Player(0, 0);
+        for (int y = 0; y < lines.size(); y++) {
+            String line = lines.get(y);
+            for (int x = 0; x < line.length(); x++)
+                if (line.charAt(x) == 'P') return new Player(x, y);
+        }
+        return null;
     }
 
     @Override
-    public PowerUps createPowerUps() {
-        return new PowerUps(0 , 0);
+    public List<PowerUps> createPowerUps() {
+        return null; // por fazer
     }
 }
