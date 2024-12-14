@@ -16,7 +16,7 @@ public class Game {
 
 
     public Game() throws IOException, FontFormatException, URISyntaxException {
-        this.gui = new LanternaGUI(80, 20);
+        this.gui = new LanternaGUI(80, 24);
         this.state = new MainMenuState();
 
     }

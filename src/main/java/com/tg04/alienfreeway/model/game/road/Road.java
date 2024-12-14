@@ -57,6 +57,8 @@ public class Road {
         this.powerUps = powerUps;
     }
 
+    public List<PowerUps> getPowerUps() {return powerUps;}
+
     public boolean isEmpty(Position position) {
         for (Wall wall : walls)
             if (wall.getPosition().equals(position))
@@ -70,6 +72,4 @@ public class Road {
                 return true;
         return false;
     }
-
-
 }

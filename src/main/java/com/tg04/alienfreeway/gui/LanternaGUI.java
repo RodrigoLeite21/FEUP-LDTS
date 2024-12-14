@@ -82,8 +82,8 @@ public class LanternaGUI implements GUI {
     }
 
     @Override
-    public void drawHero(Position position) {
-        drawCharacter(position.getX(), position.getY(), 'H', "#FFD700");
+    public void drawPlayer(Position position) {
+        drawCharacter(position.getX(), position.getY(), 'P', "#FFD700");
     }
 
     @Override
@@ -92,7 +92,7 @@ public class LanternaGUI implements GUI {
     }
 
     @Override
-    public void drawMonster(Position position) {
+    public void drawEnemy(Position position) {
         drawCharacter(position.getX(), position.getY(), '@', "#CC0000");
     }
 
@@ -108,6 +108,55 @@ public class LanternaGUI implements GUI {
         tg.setForegroundColor(TextColor.Factory.fromString(color));
         tg.putString(x, y + 1, "" + c);
     }
+
+    @Override
+    public void drawShot(Position position, String shotType) {
+        String color;
+        switch (shotType) {
+            case "Bullet":
+                color = "#FFD700"; // Gold for bullets
+                break;
+            case "Missile":
+                color = "#FF4500"; // Orange for missiles
+                break;
+            case "Laser":
+                color = "#00FFFF"; // Cyan for lasers
+                break;
+            case "Power Shot":
+                color = "#FF0000"; // Red for power shots
+                break;
+            default:
+                color = "#FFFFFF"; // Default white
+        }
+        drawCharacter(position.getX(), position.getY(), '*', color);
+    }
+
+    @Override
+    public void drawPowerUp(Position position) {
+        drawCharacter(position.getX(), position.getY(), 'P', "#00FF00"); // Green for power-ups
+    }
+
+    public void drawBackground(int width, int height) {
+        for (int x = 0; x < width; x++) {
+            drawCharacter(x, 0, '#', "#FFFFFF"); // Top wall
+            drawCharacter(x, height - 1, '#', "#FFFFFF"); // Bottom wall
+        }
+
+        for (int y = 1; y < height - 1; y++) {
+            if (y == 1 || y == height - 2) {
+                for (int x = 0; x < width; x += 2) {
+                    drawCharacter(x, y, '/', "#FFFFFF"); // Diagonal slashes
+                }
+            } else if (y % 4 == 0) {
+                for (int x = 5; x < width - 5; x += 6) {
+                    drawCharacter(x, y, '-', "#FFFFFF"); // Lane dividers
+                }
+            }
+        }
+    }
+
+
+
 
     @Override
     public void clear() {

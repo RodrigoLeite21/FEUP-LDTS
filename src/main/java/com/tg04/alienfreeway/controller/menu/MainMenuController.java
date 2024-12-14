@@ -7,8 +7,10 @@ import com.tg04.alienfreeway.states.GameState;
 import java.io.IOException;
 
 public class MainMenuController extends MenuController {
+    private final MenuViewer menuViewer;
     public MainMenuController(MainMenu model) {
         super(model);
+        this.menuViewer = new MenuViewer(model);
     }
 
     @Override

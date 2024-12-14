@@ -7,13 +7,17 @@ import java.io.IOException;
 public interface GUI {
     ACTION getNextAction() throws IOException;
 
-    void drawHero(Position position);
+    void drawPlayer(Position position);
 
     void drawWall(Position position);
 
-    void drawMonster(Position position);
+    void drawEnemy(Position position);
 
     void drawText(Position position, String text, String color);
+
+    void drawShot(Position position, String shotType);
+
+    void drawPowerUp(Position position);
 
     void clear();
 

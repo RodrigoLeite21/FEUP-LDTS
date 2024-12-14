@@ -1,4 +1,16 @@
 package com.tg04.alienfreeway.viewer.game;
 
-public class PlayerViewer {
+import com.tg04.alienfreeway.gui.GUI;
+import com.tg04.alienfreeway.model.game.elements.Player;
+import com.tg04.alienfreeway.viewer.Viewer;
+
+class PlayerViewer extends Viewer<Player> {
+    public PlayerViewer(Player player) {
+        super(player);
+    }
+
+    @Override
+    protected void drawElements(GUI gui) {
+        gui.drawPlayer(getModel().getPosition());
+    }
 }

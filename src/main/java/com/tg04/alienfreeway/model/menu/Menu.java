@@ -35,4 +35,5 @@ public abstract class Menu {
     }
 
     public abstract boolean isSelectedSpecific(String action);
+
 }
