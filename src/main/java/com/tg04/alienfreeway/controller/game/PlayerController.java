@@ -13,22 +13,22 @@ public class PlayerController extends GameController {
     }
 
     public void movePlayerLeft() {
-        Player player = (Player) getModel().getPlayer();
+        Player player = getModel().getPlayer();
         movePlayer(player.getPosition().getLeft());
     }
 
     public void movePlayerRight() {
-        Player player = (Player) getModel().getPlayer();
+        Player player = getModel().getPlayer();
         movePlayer(player.getPosition().getRight());
     }
 
     public void movePlayerUp() {
-        Player player = (Player) getModel().getPlayer();
+        Player player = getModel().getPlayer();
         movePlayer(player.getPosition().getUp());
     }
 
     public void movePlayerDown() {
-        Player player = (Player) getModel().getPlayer();
+        Player player = getModel().getPlayer();
         movePlayer(player.getPosition().getDown());
     }
 
@@ -36,7 +36,7 @@ public class PlayerController extends GameController {
         if (getModel().isEmpty(position)) {
             getModel().getPlayer().setPosition(position);
             if (getModel().isEnemy(position)){
-                Player player = (Player) getModel().getPlayer(); // Cast to Player
+                Player player = getModel().getPlayer(); // Cast to Player
                 player.decreaseHealth();
             }
         }

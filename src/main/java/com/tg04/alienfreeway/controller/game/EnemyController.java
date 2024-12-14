@@ -21,17 +21,17 @@ public class EnemyController extends GameController {
     @Override
     public void step(Game game, GUI.ACTION action, long time) throws IOException {
         if (time - lastMovement > 500) {
-            for (Element enemy : getModel().getEnemies())
+            for (Enemy enemy : getModel().getEnemies())
                 moveEnemy(enemy, enemy.getPosition().getRandomNeighbour());
             this.lastMovement = time;
         }
     }
 
-    private void moveEnemy(Element enemy, Position position) {
+    private void moveEnemy(Enemy enemy, Position position) {
         if (getModel().isEmpty(position)) {
             enemy.setPosition(position);
             if (getModel().getPlayer().getPosition().equals(position)) {
-                Player player = (Player) getModel().getPlayer();
+                Player player =getModel().getPlayer();
                 player.decreaseHealth();
             }
         }

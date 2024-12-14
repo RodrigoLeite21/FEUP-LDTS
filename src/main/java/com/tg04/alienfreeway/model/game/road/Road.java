@@ -12,9 +12,9 @@ public class Road {
 
     private Player player;
 
-    private List<Element> enemies;
+    private List<Enemy> enemies;
     private List<Wall> walls;
-    private List<Element> powerUps;
+    private List<PowerUps> powerUps;
 
     public Road(int width, int height) {
         this.width = width;
@@ -29,7 +29,7 @@ public class Road {
         return height;
     }
 
-    public Element getPlayer() {
+    public Player getPlayer() {
         return player;
     }
 
@@ -37,11 +37,11 @@ public class Road {
         this.player = player;
     }
 
-    public List<Element> getEnemies() {
+    public List<Enemy> getEnemies() {
         return enemies;
     }
 
-    public void setEnemies(List<Element> monsters) {
+    public void setEnemies(List<Enemy> monsters) {
         this.enemies = monsters;
     }
 
@@ -53,7 +53,7 @@ public class Road {
         this.walls = walls;
     }
 
-    public void setPowerUps(List<Element> powerUps) {
+    public void setPowerUps(List<PowerUps> powerUps) {
         this.powerUps = powerUps;
     }
 
@@ -65,7 +65,7 @@ public class Road {
     }
 
     public boolean isEnemy(Position position) {
-        for (Element enemy : enemies)
+        for (Enemy enemy : enemies)
             if (enemy.getPosition().equals(position))
                 return true;
         return false;
