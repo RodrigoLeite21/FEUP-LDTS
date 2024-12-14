@@ -3,7 +3,6 @@ package com.tg04.alienfreeway.controller.game;
 import com.tg04.alienfreeway.Game;
 import com.tg04.alienfreeway.gui.GUI;
 import com.tg04.alienfreeway.model.Position;
-import com.tg04.alienfreeway.model.game.elements.Element;
 import com.tg04.alienfreeway.model.game.elements.Enemy;
 import com.tg04.alienfreeway.model.game.elements.Player;
 import com.tg04.alienfreeway.model.game.road.Road;

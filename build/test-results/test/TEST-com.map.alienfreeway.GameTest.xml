@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.map.alienfreeway.GameTest" tests="1" skipped="1" failures="0" errors="0" timestamp="2024-11-24T21:52:52" hostname="afonso-ASUS-TUF-Gaming-A15-FA507NV-FA507NV" time="3.231">
-  <properties/>
-  <testcase name="testDimensions()" classname="com.map.alienfreeway.GameTest" time="3.231">
-    <skipped/>
-  </testcase>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

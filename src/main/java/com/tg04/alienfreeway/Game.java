@@ -1,7 +1,9 @@
 package com.tg04.alienfreeway;
 
 
+
 import com.tg04.alienfreeway.gui.LanternaGUI;
+import com.tg04.alienfreeway.states.MainMenuState;
 import com.tg04.alienfreeway.states.State;
 
 import java.awt.*;
@@ -15,7 +17,8 @@ public class Game {
 
     public Game() throws IOException, FontFormatException, URISyntaxException {
         this.gui = new LanternaGUI(80, 20);
-        this.state = new State(gui);
+        this.state = new MainMenuState();
+
     }
 
 

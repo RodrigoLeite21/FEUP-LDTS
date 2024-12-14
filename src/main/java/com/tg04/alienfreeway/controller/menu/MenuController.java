@@ -21,5 +21,5 @@ public abstract class MenuController extends Controller<Menu> {
         }
     }
 
-    protected abstract void executeSelectedOption(Game game);
+    protected abstract void executeSelectedOption(Game game) throws IOException;
 }
