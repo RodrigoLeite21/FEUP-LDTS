@@ -2,24 +2,45 @@ package com.tg04.alienfreeway.controller.menu;
 
 import com.tg04.alienfreeway.Game;
 import com.tg04.alienfreeway.model.menu.ShopMenu;
+import com.tg04.alienfreeway.model.game.elements.Player;
 import com.tg04.alienfreeway.states.GameState;
-
+import com.tg04.alienfreeway.viewer.menu.MenuViewer;
+import com.tg04.alienfreeway.viewer.menu.ShopMenuViewer;
 
 import java.io.IOException;
 
 public class ShopMenuController extends MenuController {
-    public ShopMenuController(ShopMenu model) {
+    private final Player player;
+    MenuViewer menuViewer;
+
+    public ShopMenuController(ShopMenu model, Player player) {
         super(model);
+        this.player = player;
+        menuViewer = new ShopMenuViewer(model);
     }
 
     @Override
     protected void executeSelectedOption(Game game) throws IOException {
         ShopMenu menu = (ShopMenu) getModel();
-        if (menu.isSelectedSpecific("buy")) {
-            // Handle purchasing logic (this can be extended with more detailed logic)
-            // Example: handle the purchasing logic, update player's inventory, etc.
-        } else if (menu.isSelectedSpecific("resume")) {
-            game.setState(new GameState()); // Resume the game
+        int selectedIndex = menu.getSelectedIndex();
+
+        switch (selectedIndex) {
+            case 0: // Extra Life
+                if (player.getWallet() >= 150) {
+                    player.addExtraLife();
+                    player.deductWallet(150);
+                    System.out.println("Extra Life purchased!");
+                } else {
+                    System.out.println("Not enough points for Extra Life.");
+                }
+                break;
+
+            case 2: // Exit Shop
+                game.setState(new GameState()); // Return to the game
+                break;
+
+            default:
+                System.out.println("Invalid option.");
         }
     }
 }

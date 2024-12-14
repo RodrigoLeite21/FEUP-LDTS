@@ -4,12 +4,16 @@ import com.tg04.alienfreeway.Game;
 import com.tg04.alienfreeway.model.menu.MidGameMenu;
 import com.tg04.alienfreeway.states.GameState;
 import com.tg04.alienfreeway.states.ShopMenuState;
+import com.tg04.alienfreeway.viewer.menu.MenuViewer;
+import com.tg04.alienfreeway.viewer.menu.MidGameMenuViewer;
 
 import java.io.IOException;
 
 public class MidGameMenuController extends MenuController {
+    MenuViewer menuViewer;
     public MidGameMenuController(MidGameMenu model) {
         super(model);
+        this.menuViewer = new MidGameMenuViewer(model);
     }
 
     @Override
