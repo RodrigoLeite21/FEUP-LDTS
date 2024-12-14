@@ -27,12 +27,23 @@ public class EnemyController extends GameController {
     }
 
     private void moveEnemy(Enemy enemy, Position position) {
-        if (getModel().isEmpty(position)) {
-            enemy.setPosition(position);
-            if (getModel().getPlayer().getPosition().equals(position)) {
-                Player player =getModel().getPlayer();
-                player.decreaseHealth();
+        // Calculate the new position based on the enemy's speed
+        Position newPosition = new Position(
+                enemy.getPosition().getX() - enemy.getSpeed(), // Move left by speed multiplier
+                enemy.getPosition().getY()                   // Y-coordinate remains constant
+        );
+
+        // Check if the new position is valid (e.g., not occupied)
+        if (getModel().isEmpty(newPosition)) {
+            enemy.setPosition(newPosition);
+
+            // Check if the enemy collides with the player
+            if (getModel().getPlayer().getPosition().equals(newPosition)) {
+                Player player = getModel().getPlayer();
+                player.decreaseHealth(); // Decrease player's health upon collision
+
             }
         }
     }
+
 }
