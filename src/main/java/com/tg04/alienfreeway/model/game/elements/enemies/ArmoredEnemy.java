@@ -1,4 +1,4 @@
-package com.tg04.alienfreeway.model.game.elements.enemys;
+package com.tg04.alienfreeway.model.game.elements.enemies;
 
 import com.tg04.alienfreeway.model.game.elements.Enemy;
 

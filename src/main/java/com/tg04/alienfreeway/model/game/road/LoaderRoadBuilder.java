@@ -1,14 +1,13 @@
 package com.tg04.alienfreeway.model.game.road;
 
 
-import com.tg04.alienfreeway.model.Position;
 import com.tg04.alienfreeway.model.game.elements.Enemy;
 import com.tg04.alienfreeway.model.game.elements.Player;
 import com.tg04.alienfreeway.model.game.elements.PowerUps;
 import com.tg04.alienfreeway.model.game.elements.Wall;
-import com.tg04.alienfreeway.model.game.elements.enemys.ArmoredEnemy;
-import com.tg04.alienfreeway.model.game.elements.enemys.HealingEnemy;
-import com.tg04.alienfreeway.model.game.elements.enemys.StealthEnemy;
+import com.tg04.alienfreeway.model.game.elements.enemies.ArmoredEnemy;
+import com.tg04.alienfreeway.model.game.elements.enemies.HealingEnemy;
+import com.tg04.alienfreeway.model.game.elements.enemies.StealthEnemy;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
