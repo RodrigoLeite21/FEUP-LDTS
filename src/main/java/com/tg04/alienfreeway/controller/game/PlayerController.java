@@ -1,10 +1,11 @@
-package com.map.alienfreeway.controller.game;
+package com.tg04.alienfreeway.controller.game;
 
 import com.tg04.alienfreeway.Game;
 import com.tg04.alienfreeway.controller.game.GameController;
 import com.tg04.alienfreeway.gui.GUI;
 import com.tg04.alienfreeway.model.Position;
 import com.tg04.alienfreeway.model.game.road.Road;
+import com.tg04.alienfreeway.model.game.elements.Player;
 
 public class PlayerController extends GameController {
     public PlayerController(Road road) {
@@ -12,44 +13,51 @@ public class PlayerController extends GameController {
     }
 
     public void movePlayerLeft() {
-        movePlayer(getModel().getPLayer().getPosition().getLeft());
+        Player player = getModel().getPlayer();
+        movePlayer(player.getPosition().getLeft());
     }
 
     public void movePlayerRight() {
-        movePlayer(getModel().getPLayer().getPosition().getRight());
+        Player player = getModel().getPlayer();
+        movePlayer(player.getPosition().getRight());
     }
 
     public void movePlayerUp() {
-        movePlayer(getModel().getPLayer().getPosition().getUp());
+        Player player = getModel().getPlayer();
+        movePlayer(player.getPosition().getUp());
     }
 
     public void movePlayerDown() {
-        movePlayer(getModel().getPLayer().getPosition().getDown());
+        Player player = getModel().getPlayer();
+        movePlayer(player.getPosition().getDown());
     }
 
     private void movePlayer(Position position) {
         if (getModel().isEmpty(position)) {
             getModel().getPlayer().setPosition(position);
-            if (getModel().isEnemy(position)) getModel().getPlayer().decreaseHealth();
+            if (getModel().isEnemy(position)){
+                Player player = getModel().getPlayer(); // Cast to Player
+                player.decreaseHealth();
+            }
         }
     }
 
     @Override
     public void step(Game game, GUI.ACTION action, long time) {
         switch (action) {
-            case GUI.ACTION.LEFT: {
+            case LEFT: {
                 movePlayerLeft();
                 break;
             }
-            case GUI.ACTION.RIGHT: {
+            case RIGHT: {
                 movePlayerRight();
                 break;
             }
-            case GUI.ACTION.UP: {
+            case UP: {
                 movePlayerUp();
                 break;
             }
-            case GUI.ACTION.DOWN: {
+            case DOWN: {
                 movePlayerDown();
                 break;
             }

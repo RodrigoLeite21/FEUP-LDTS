@@ -1,10 +1,7 @@
 package com.tg04.alienfreeway.model.game.road;
 
 import com.tg04.alienfreeway.model.Position;
-import com.tg04.alienfreeway.model.game.elements.Enemy;
-import com.tg04.alienfreeway.model.game.elements.Player;
-import com.tg04.alienfreeway.model.game.elements.PowerUps;
-import com.tg04.alienfreeway.model.game.elements.Wall;
+import com.tg04.alienfreeway.model.game.elements.*;
 
 
 import java.util.List;
@@ -15,7 +12,7 @@ public class Road {
 
     private Player player;
 
-    private List<Enemy> enemys;
+    private List<Enemy> enemies;
     private List<Wall> walls;
     private List<PowerUps> powerUps;
 
@@ -40,12 +37,12 @@ public class Road {
         this.player = player;
     }
 
-    public List<Enemy> getEnemys() {
-        return enemys;
+    public List<Enemy> getEnemies() {
+        return enemies;
     }
 
-    public void setEnemys(List<Enemy> monsters) {
-        this.enemys = monsters;
+    public void setEnemies(List<Enemy> monsters) {
+        this.enemies = monsters;
     }
 
     public List<Wall> getWalls() {
@@ -68,9 +65,11 @@ public class Road {
     }
 
     public boolean isEnemy(Position position) {
-        for (Enemy enemy : enemys)
+        for (Enemy enemy : enemies)
             if (enemy.getPosition().equals(position))
                 return true;
         return false;
     }
+
+
 }
