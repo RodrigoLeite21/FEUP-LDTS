@@ -27,7 +27,7 @@ public class ShopMenuController extends MenuController {
         switch (selectedIndex) {
             case 0: // Extra Life
                 if (player.getWallet() >= 150) {
-                    player.addExtraLife();
+                    player.buyExtraLife();
                     player.deductWallet(150);
                     System.out.println("Extra Life purchased!");
                 } else {
@@ -36,11 +36,12 @@ public class ShopMenuController extends MenuController {
                 break;
 
             case 2: // Exit Shop
-                game.setState(new GameState()); // Return to the game
+                game.setState(game.getPreviousState()); // Return to the game
                 break;
 
             default:
                 System.out.println("Invalid option.");
         }
     }
+
 }

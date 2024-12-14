@@ -8,6 +8,7 @@ import com.tg04.alienfreeway.model.game.elements.Player;
 import com.tg04.alienfreeway.model.game.elements.Shots;
 import com.tg04.alienfreeway.model.game.road.Road;
 import com.tg04.alienfreeway.states.GameOverState;
+import com.tg04.alienfreeway.states.MidGameMenuState;
 
 
 import java.io.IOException;
@@ -24,16 +25,7 @@ public class RoadController extends GameController {
         this.enemyController = new EnemyController(road);
     }
 
-    public void step(Game game, GUI.ACTION action, long time) throws IOException {
-        Player player = getModel().getPlayer();
-        if (action == GUI.ACTION.QUIT || player.getHealth() <= 0) {
-            game.setState(new GameOverState());
-        } else {
-            playerController.step(game, action, time);
-            enemyController.step(game, action, time);
-            moveShots(); // Move shots and check collisions
-        }
-    }
+
 
     private void moveShots() {
         Iterator<Shots> iterator = playerController.getActiveShots().iterator();
@@ -57,6 +49,20 @@ public class RoadController extends GameController {
             } else {
                 shot.setPosition(newPosition); // Move the shot forward
             }
+        }
+    }
+
+    public void step(Game game, GUI.ACTION action, long time) throws IOException {
+        Player player = getModel().getPlayer();
+        if (action == GUI.ACTION.QUIT || player.getHealth() <= 0) {
+            game.setState(new GameOverState(player));
+        if(action == GUI.ACTION.PAUSE){
+            game.setState(new MidGameMenuState(player));
+        }
+        } else {
+            playerController.step(game, action, time);
+            enemyController.step(game, action, time);
+            moveShots(); // Move shots and check collisions
         }
     }
 

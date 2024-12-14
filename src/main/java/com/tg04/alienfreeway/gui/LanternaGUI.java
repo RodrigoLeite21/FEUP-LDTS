@@ -78,6 +78,8 @@ public class LanternaGUI implements GUI {
 
         if (keyStroke.getKeyType() == KeyType.Enter) return ACTION.SELECT;
 
+        if(keyStroke.getKeyType() == KeyType.Escape) return ACTION.PAUSE;
+
         return ACTION.NONE;
     }
 

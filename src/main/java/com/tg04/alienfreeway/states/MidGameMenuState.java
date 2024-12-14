@@ -3,23 +3,25 @@ package com.tg04.alienfreeway.states;
 import com.tg04.alienfreeway.Game;
 import com.tg04.alienfreeway.controller.menu.MidGameMenuController;
 import com.tg04.alienfreeway.gui.GUI;
+import com.tg04.alienfreeway.model.game.elements.Player;
 import com.tg04.alienfreeway.model.menu.MidGameMenu;
 
 import java.io.IOException;
 
 
-class MidGameMenuState implements State {
+public class MidGameMenuState implements State {
     private final MidGameMenuController midGameMenuController;
 
-    public MidGameMenuState() {
+    public MidGameMenuState(Player player) {
         MidGameMenu midGameMenu = new MidGameMenu(); // Initialize the mid-game menu model
-        this.midGameMenuController = new MidGameMenuController(midGameMenu);
+        this.midGameMenuController = new MidGameMenuController(midGameMenu, player);
     }
 
     @Override
     public void step(Game game, GUI gui, long time) throws IOException {
         GUI.ACTION action = gui.getNextAction();
         midGameMenuController.step(game, action, time);
+        midGameMenuController.render(gui);
     }
 
 }

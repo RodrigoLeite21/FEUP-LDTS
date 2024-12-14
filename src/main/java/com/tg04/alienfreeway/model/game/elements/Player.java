@@ -40,8 +40,16 @@ public class Player extends Element {
         this.wallet -= x;
     }
 
-    public void addExtraLife() {
+    public void buyExtraLife() {
         this.extra_life = true;
+    }
+
+    public void useExtraLife() {
+        this.extra_life = false;
+    }
+
+    public void addExtraLife() {
+        this.health += 100;
     }
 
     public boolean hasExtraLife() {
