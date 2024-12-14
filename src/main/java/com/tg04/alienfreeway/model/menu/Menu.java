@@ -3,7 +3,7 @@ package com.tg04.alienfreeway.model.menu;
 import java.util.List;
 
 public abstract class Menu {
-    private final List<String> entries;
+    protected List<String> entries;
     private int currentEntry = 0;
 
     public Menu(List<String> entries) {
