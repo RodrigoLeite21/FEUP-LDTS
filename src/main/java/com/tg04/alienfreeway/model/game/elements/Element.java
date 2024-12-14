@@ -16,4 +16,5 @@ public class Element {
     public void setPosition(Position position) {
         this.position = position;
     }
+
 }

@@ -27,6 +27,7 @@ public class LoaderRoadBuilder extends RoadBuilder {
 
 
         URL resource = LoaderRoadBuilder.class.getResource("/background/road.txt");
+        assert resource != null;
         BufferedReader br = new BufferedReader(new FileReader(resource.getFile()));
 
         lines = readLines(br);

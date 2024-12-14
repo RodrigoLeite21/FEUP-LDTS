@@ -14,7 +14,7 @@ public abstract class RoadBuilder {
         Road road = new Road(getWidth(), getHeight());
 
         road.setPlayer(createPlayer());
-        road.setEnemys(createEnemys());
+        road.setEnemies(createEnemys());
         road.setWalls(createWalls());
         road.setPowerUps(createPowerUps());
 
