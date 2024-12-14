@@ -1,6 +1,10 @@
 package com.map.alienfreeway.controller.game;
 
+import com.tg04.alienfreeway.Game;
 import com.tg04.alienfreeway.controller.game.GameController;
+import com.tg04.alienfreeway.gui.GUI;
+import com.tg04.alienfreeway.model.Position;
+import com.tg04.alienfreeway.model.game.road.Road;
 
 public class PlayerController extends GameController {
     public PlayerController(Road road) {

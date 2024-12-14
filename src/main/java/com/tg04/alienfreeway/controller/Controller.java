@@ -1,5 +1,8 @@
 package com.tg04.alienfreeway.controller;
 
+import com.tg04.alienfreeway.Game;
+import com.tg04.alienfreeway.gui.GUI;
+
 import java.io.IOException;
 
 public abstract class Controller<T> {
