@@ -1,7 +1,7 @@
 package com.tg04.alienfreeway.model.game.road;
 
 
-import com.tg04.alienfreeway.model.Position;
+
 import com.tg04.alienfreeway.model.game.elements.Enemy;
 import com.tg04.alienfreeway.model.game.elements.Player;
 import com.tg04.alienfreeway.model.game.elements.PowerUps;
@@ -67,7 +67,7 @@ public class LoaderRoadBuilder extends RoadBuilder {
     }
 
     @Override
-    protected List<Enemy> createEnemys() {
+    protected List<Enemy> createEnemies() {
         List<Enemy> enemys = new ArrayList<>();
         int enemyCount = 5;
 

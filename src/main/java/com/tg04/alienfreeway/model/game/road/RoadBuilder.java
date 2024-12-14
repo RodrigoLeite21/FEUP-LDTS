@@ -6,7 +6,7 @@ import com.tg04.alienfreeway.model.game.elements.PowerUps;
 import com.tg04.alienfreeway.model.game.elements.Wall;
 import com.tg04.alienfreeway.model.game.elements.Enemy;
 
-import java.util.ArrayList;
+
 import java.util.List;
 
 public abstract class RoadBuilder {
@@ -14,7 +14,7 @@ public abstract class RoadBuilder {
         Road road = new Road(getWidth(), getHeight());
 
         road.setPlayer(createPlayer());
-        road.setEnemies(createEnemys());
+        road.setEnemies(createEnemies());
         road.setWalls(createWalls());
         road.setPowerUps(createPowerUps());
 
@@ -27,7 +27,7 @@ public abstract class RoadBuilder {
 
     protected abstract List<Wall> createWalls();
 
-    protected abstract List<Enemy> createEnemys();
+    protected abstract List<Enemy> createEnemies();
 
     protected abstract List<PowerUps> createPowerUps();
 

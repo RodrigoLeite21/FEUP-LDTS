@@ -4,12 +4,9 @@ import com.tg04.alienfreeway.Game;
 import com.tg04.alienfreeway.gui.GUI;
 import com.tg04.alienfreeway.model.game.elements.Player;
 import com.tg04.alienfreeway.model.game.road.Road;
+import com.tg04.alienfreeway.states.GameOverState;
 
 import java.io.IOException;
-
-
-import com.tg04.alienfreeway.states.MenuState;
-
 
 
 public class RoadController extends GameController {
@@ -26,7 +23,7 @@ public class RoadController extends GameController {
     public void step(Game game, GUI.ACTION action, long time) throws IOException {
         Player player = getModel().getPlayer();
         if (action == GUI.ACTION.QUIT || player.getHealth() == 0)
-            game.setState(new MenuState());
+            game.setState(new GameOverState());
         else {
             playerController.step(game, action, time);
             enemyController.step(game, action, time);

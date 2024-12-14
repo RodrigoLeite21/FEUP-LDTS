@@ -1,9 +1,11 @@
 package com.tg04.alienfreeway.controller.menu;
 
 import com.tg04.alienfreeway.Game;
-import com.tg04.alienfreeway.states.GameState;
 import com.tg04.alienfreeway.model.menu.ShopMenu;
-import com.tg04.alienfreeway.states.ShopMenuState;
+import com.tg04.alienfreeway.states.GameState;
+
+
+import java.io.IOException;
 
 public class ShopMenuController extends MenuController {
     public ShopMenuController(ShopMenu model) {
@@ -11,7 +13,7 @@ public class ShopMenuController extends MenuController {
     }
 
     @Override
-    protected void executeSelectedOption(Game game) {
+    protected void executeSelectedOption(Game game) throws IOException {
         ShopMenu menu = (ShopMenu) getModel();
         if (menu.isSelectedSpecific("buy")) {
             // Handle purchasing logic (this can be extended with more detailed logic)
