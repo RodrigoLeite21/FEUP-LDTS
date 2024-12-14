@@ -9,7 +9,7 @@ import java.io.IOException;
 
 
 import com.tg04.alienfreeway.states.MenuState;
-import com.tg04.alienfreeway.states.GameOverMenuState;
+
 
 
 public class RoadController extends GameController {
@@ -24,7 +24,7 @@ public class RoadController extends GameController {
     }
 
     public void step(Game game, GUI.ACTION action, long time) throws IOException {
-        Player player = (Player) getModel().getPlayer();
+        Player player = getModel().getPlayer();
         if (action == GUI.ACTION.QUIT || player.getHealth() == 0)
             game.setState(new MenuState());
         else {
