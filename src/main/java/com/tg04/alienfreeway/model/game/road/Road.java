@@ -15,6 +15,7 @@ public class Road {
     private List<Enemy> enemies;
     private List<Wall> walls;
     private List<PowerUps> powerUps;
+    private List<Shots> shots;
 
     public Road(int width, int height) {
         this.width = width;
@@ -58,6 +59,10 @@ public class Road {
     }
 
     public List<PowerUps> getPowerUps() {return powerUps;}
+
+    public List<Shots> getShots() {
+        return shots;
+    }
 
     public boolean isEmpty(Position position) {
         for (Wall wall : walls)
