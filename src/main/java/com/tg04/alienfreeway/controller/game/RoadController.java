@@ -24,6 +24,7 @@ public class RoadController extends GameController {
 
     public RoadController(Road road) {
         super(road);
+        System.out.println("RoadController initialized");
         this.powerUpsController = new PowerUpsController(road);
         this.playerController = new PlayerController(road);
         this.enemyController = new EnemyController(road);

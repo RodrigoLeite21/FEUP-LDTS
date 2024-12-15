@@ -1,7 +1,5 @@
 package com.tg04.alienfreeway.model.game.road;
 
-
-
 import com.tg04.alienfreeway.model.game.elements.Enemy;
 import com.tg04.alienfreeway.model.game.elements.Player;
 import com.tg04.alienfreeway.model.game.elements.PowerUps;
@@ -24,28 +22,29 @@ public class LoaderRoadBuilder extends RoadBuilder {
     private final Random random = new Random();
 
     public LoaderRoadBuilder() throws IOException {
-
-
         URL resource = LoaderRoadBuilder.class.getResource("/background/road.txt");
         if (resource == null) throw new IOException("Background file not found");
+
         BufferedReader br = new BufferedReader(new FileReader(resource.getFile()));
-
-
         lines = readLines(br);
     }
 
     private List<String> readLines(BufferedReader br) throws IOException {
         List<String> lines = new ArrayList<>();
-        for (String line; (line = br.readLine()) != null; )
-            lines.add(line);
+        for (String line; (line = br.readLine()) != null; ) {
+            if (!line.trim().isEmpty()) { // Skip empty lines
+                lines.add(line);
+            }
+        }
         return lines;
     }
 
     @Override
     protected int getWidth() {
         int width = 0;
-        for (String line : lines)
+        for (String line : lines) {
             width = Math.max(width, line.length());
+        }
         return width;
     }
 
@@ -57,10 +56,12 @@ public class LoaderRoadBuilder extends RoadBuilder {
     @Override
     protected List<Wall> createWalls() {
         List<Wall> walls = new ArrayList<>();
+
         for (int y = 0; y < lines.size(); y++) {
             String line = lines.get(y);
             for (int x = 0; x < line.length(); x++) {
-                if (line.charAt(x) == '#' || line.charAt(x) == '/') {
+                char c = line.charAt(x);
+                if (c == '#' || c == '/') {
                     walls.add(new Wall(x, y));
                 }
             }
@@ -70,7 +71,7 @@ public class LoaderRoadBuilder extends RoadBuilder {
 
     @Override
     protected List<Enemy> createEnemies() {
-        List<Enemy> enemys = new ArrayList<>();
+        List<Enemy> enemies = new ArrayList<>();
         int enemyCount = 5;
 
         int roadWidth = getWidth();
@@ -85,12 +86,11 @@ public class LoaderRoadBuilder extends RoadBuilder {
 
         for (int i = 0; i < enemyCount; i++) {
             int randomY = random.nextInt(roadEndY - roadStartY + 1) + roadStartY;
-            enemys.add(generateRandomEnemy(spawnX, randomY));
+            enemies.add(generateRandomEnemy(spawnX, randomY));
         }
 
-        return enemys;
+        return enemies;
     }
-
 
     private int findTopWall() {
         for (int y = 0; y < lines.size(); y++) {
@@ -100,7 +100,6 @@ public class LoaderRoadBuilder extends RoadBuilder {
         }
         throw new IllegalStateException("Top wall not found.");
     }
-
 
     private int findBottomWall() {
         for (int y = lines.size() - 1; y >= 0; y--) {
@@ -126,7 +125,6 @@ public class LoaderRoadBuilder extends RoadBuilder {
         }
     }
 
-
     @Override
     protected Player createPlayer() {
         for (int y = 0; y < lines.size(); y++) {
@@ -142,6 +140,7 @@ public class LoaderRoadBuilder extends RoadBuilder {
 
     @Override
     public List<PowerUps> createPowerUps() {
-        return null; // por fazer
+        // Optional: Implement logic to create PowerUps if needed
+        return new ArrayList<>();
     }
 }
