@@ -12,6 +12,7 @@ import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
 import com.googlecode.lanterna.terminal.swing.AWTTerminalFontConfiguration;
 import com.tg04.alienfreeway.model.game.elements.PowerUpType;
+import com.tg04.alienfreeway.model.game.elements.ShotType;
 
 import java.awt.*;
 import java.io.File;
@@ -113,19 +114,19 @@ public class LanternaGUI implements GUI {
     }
 
     @Override
-    public void drawShot(Position position, String shotType) {
+    public void drawShot(Position position, ShotType shotType) {
         String color;
         switch (shotType) {
-            case "Bullet":
+            case BULLET:
                 color = "#FFD700"; // Gold for bullets
                 break;
-            case "Missile":
+            case MISSILE:
                 color = "#FF4500"; // Orange for missiles
                 break;
-            case "Laser":
+            case LASER:
                 color = "#00FFFF"; // Cyan for lasers
                 break;
-            case "Power Shot":
+            case POWER_SHOT:
                 color = "#FF0000"; // Red for power shots
                 break;
             default:

@@ -2,6 +2,7 @@ package com.tg04.alienfreeway.gui;
 
 import com.tg04.alienfreeway.model.Position;
 import com.tg04.alienfreeway.model.game.elements.PowerUpType;
+import com.tg04.alienfreeway.model.game.elements.ShotType;
 
 import java.io.IOException;
 
@@ -16,7 +17,7 @@ public interface GUI {
 
     void drawText(Position position, String text, String color);
 
-    void drawShot(Position position, String shotType);
+    void drawShot(Position position, ShotType shotType);
 
     void drawPowerUp(Position position, PowerUpType type);
 
