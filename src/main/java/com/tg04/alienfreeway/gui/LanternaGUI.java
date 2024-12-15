@@ -11,6 +11,7 @@ import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
 import com.googlecode.lanterna.terminal.swing.AWTTerminalFontConfiguration;
+import com.tg04.alienfreeway.model.game.elements.PowerUpType;
 
 import java.awt.*;
 import java.io.File;
@@ -134,9 +135,31 @@ public class LanternaGUI implements GUI {
     }
 
     @Override
-    public void drawPowerUp(Position position) {
-        drawCharacter(position.getX(), position.getY(), 'P', "#00FF00"); // Green for power-ups
+    public void drawPowerUp(Position position, PowerUpType type) {
+        String color;
+        char symbol;
+
+        switch (type) {
+            case DOUBLE_SHOT_SPEED:
+                color = "#00FFFF"; // Cyan for Double Shot Speed
+                symbol = 'S';      // 'S' for Speed
+                break;
+            case TEMPORARY_IMMUNITY:
+                color = "#FFD700"; // Gold for Temporary Immunity
+                symbol = 'I';      // 'I' for Immunity
+                break;
+            case DOUBLE_MONEY:
+                color = "#00FF00"; // Green for Double Money
+                symbol = '$';      // '$' for Money
+                break;
+            default:
+                color = "#FFFFFF"; // White as fallback
+                symbol = '?';
+        }
+
+        drawCharacter(position.getX(), position.getY(), symbol, color);
     }
+
 
     public void drawBackground(int width, int height) {
         for (int x = 0; x < width; x++) {

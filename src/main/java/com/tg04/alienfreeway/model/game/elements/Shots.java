@@ -1,34 +1,17 @@
 package com.tg04.alienfreeway.model.game.elements;
 
+import com.tg04.alienfreeway.model.Position;
+
 public class Shots extends Element {
     private final int damage;
     private final int speed;
-    private final String type;
+    private final ShotType type;
 
-    public Shots(int x, int y, String type) {
+    public Shots(int x, int y, ShotType type) {
         super(x, y);
         this.type = type;
-
-        switch (type) {
-            case "Bullet":
-                this.damage = 1;
-                this.speed = 2;
-                break;
-            case "Missile":
-                this.damage = 3;
-                this.speed = 1;
-                break;
-            case "Laser":
-                this.damage = 2;
-                this.speed = 3;
-                break;
-            case "Power Shot":
-                this.damage = 5;
-                this.speed = 1;
-                break;
-            default:
-                throw new IllegalArgumentException("Unknown shot type: " + type);
-        }
+        this.damage = type.getDamage();
+        this.speed = type.getSpeed();
     }
 
     public int getDamage() {
@@ -39,7 +22,7 @@ public class Shots extends Element {
         return speed;
     }
 
-    public String getType() {
+    public ShotType getType() {
         return type;
     }
 }

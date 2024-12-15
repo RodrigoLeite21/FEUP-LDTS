@@ -6,6 +6,7 @@ import com.tg04.alienfreeway.model.Position;
 import com.tg04.alienfreeway.model.game.elements.Player;
 import com.tg04.alienfreeway.model.game.elements.PowerUps;
 import com.tg04.alienfreeway.model.game.elements.Shots;
+import com.tg04.alienfreeway.model.game.elements.ShotType;
 import com.tg04.alienfreeway.model.game.road.Road;
 
 import java.util.ArrayList;
@@ -15,6 +16,7 @@ public class PlayerController extends GameController {
     private long lastShotTime;
     private final List<Shots> activeShots;
     private final List<PowerUps> powerUpsList;
+    private static final long DEFAULT_SHOT_COOLDOWN = 500; // Default cooldown for firing bullets
 
     public PlayerController(Road road) {
         super(road);
@@ -54,9 +56,13 @@ public class PlayerController extends GameController {
     }
 
     private void fireShots(long time) {
-        if (time - lastShotTime > 500) { // Fire every 500ms
-            Player player = getModel().getPlayer();
-            activeShots.add(player.shoot("Bullet")); // Example shot type
+        Player player = getModel().getPlayer();
+        long cooldown = player.hasDoubleShotSpeed() ? DEFAULT_SHOT_COOLDOWN / 2 : DEFAULT_SHOT_COOLDOWN; // Adjust based on PowerUp
+
+        if (time - lastShotTime >= cooldown) {
+            int shotX = player.getPosition().getX() + 1;
+            int shotY = player.getPosition().getY();
+            activeShots.add(new Shots(shotX, shotY, ShotType.BULLET)); // Fire a default BULLET shot
             lastShotTime = time;
         }
     }
@@ -92,7 +98,7 @@ public class PlayerController extends GameController {
                 movePlayerDown();
                 break;
         }
-        fireShots(time); // Continuously fire shots
+        fireShots(time); // Continuously fire BULLET shots
         checkPowerUpCollision(); // Check for PowerUps collected
         getModel().getPlayer().updatePowerUpTimers(); // Update active PowerUps
     }

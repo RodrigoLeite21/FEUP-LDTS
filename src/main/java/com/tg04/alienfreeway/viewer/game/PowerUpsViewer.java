@@ -7,7 +7,7 @@ import com.tg04.alienfreeway.viewer.Viewer;
 
 import java.util.List;
 
-class PowerUpsViewer extends Viewer<List<PowerUps>> {
+public class PowerUpsViewer extends Viewer<List<PowerUps>> {
     public PowerUpsViewer(List<PowerUps> powerUps) {
         super(powerUps);
     }
@@ -15,7 +15,8 @@ class PowerUpsViewer extends Viewer<List<PowerUps>> {
     @Override
     protected void drawElements(GUI gui) {
         for (PowerUps powerUp : getModel()) {
-            gui.drawPowerUp(powerUp.getPosition());
+            gui.drawPowerUp(powerUp.getPosition(), powerUp.getType());
         }
     }
+
 }

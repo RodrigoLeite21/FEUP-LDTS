@@ -1,3 +1,4 @@
+// Updated RoadController with PowerUp Integration and Movement
 package com.tg04.alienfreeway.controller.game;
 
 import com.tg04.alienfreeway.Game;
@@ -11,6 +12,7 @@ import com.tg04.alienfreeway.model.game.elements.Shots;
 import com.tg04.alienfreeway.model.game.road.Road;
 import com.tg04.alienfreeway.states.GameOverState;
 import com.tg04.alienfreeway.states.MidGameMenuState;
+import com.tg04.alienfreeway.viewer.game.PowerUpsViewer;
 
 import java.io.IOException;
 import java.util.Iterator;
@@ -79,7 +81,7 @@ public class RoadController extends GameController {
     private void spawnPowerUps(long time) {
         if (time - lastPowerUpSpawnTime >= 5000) { // Spawn every 5 seconds
             int spawnX = getModel().getWidth() - 1; // Rightmost X position
-            int spawnY = 5; // Fixed Y position, can be randomized if needed
+            int spawnY = random.nextInt(getModel().getHeight() - 2) + 1; // Random Y position (avoiding walls)
             PowerUpType type = PowerUpType.values()[random.nextInt(PowerUpType.values().length)];
             PowerUps newPowerUp = new PowerUps(new Position(spawnX, spawnY), type, 10);
             powerUpsList.add(newPowerUp);
@@ -101,5 +103,9 @@ public class RoadController extends GameController {
             updatePowerUps(); // Move PowerUps left and check collisions
             spawnPowerUps(time); // Spawn new PowerUps periodically
         }
+    }
+
+    public void renderPowerUps(GUI gui) throws IOException {
+        new PowerUpsViewer(getModel().getPowerUps()).draw(gui);
     }
 }
