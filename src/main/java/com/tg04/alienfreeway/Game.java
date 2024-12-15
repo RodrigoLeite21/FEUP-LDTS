@@ -15,11 +15,13 @@ public class Game {
     private final LanternaGUI gui;
     private State state;
     private State previousState;
+    private State previous_previous_State;
 
 
     public Game() throws IOException, FontFormatException, URISyntaxException {
         this.gui = new LanternaGUI(80, 24);
         this.state = new MainMenuState();
+        System.out.println("Game initialized with MainMenuState");
 
     }
 
@@ -31,19 +33,21 @@ public class Game {
 
 
     public void setState(State state) {
-        if(state instanceof GameState){
-            previousState = state;
+        if (state instanceof GameState) {
+            previous_previous_State = previousState;
+            previousState = this.state;
         }
-
         this.state = state;
     }
 
-    public State getCurrentState() {
-        return this.state;
-    }
+
 
     public State getPreviousState() {
         return this.previousState;
+    }
+
+    public State getPrevious_previous_State(){
+        return this.previous_previous_State;
     }
 
 
@@ -51,23 +55,23 @@ public class Game {
         int FPS = 10;
         int frameTime = 1000 / FPS;
 
-        while (this.state != null) {
-            long startTime = System.currentTimeMillis();
+        try {
+            while (this.state != null) {
+                long startTime = System.currentTimeMillis();
 
-            state.step(this, gui, startTime);
+                state.step(this, gui, startTime);
 
-            long elapsedTime = System.currentTimeMillis() - startTime;
-            long sleepTime = frameTime - elapsedTime;
+                long elapsedTime = System.currentTimeMillis() - startTime;
+                long sleepTime = frameTime - elapsedTime;
 
-            try {
                 if (sleepTime > 0) {
                     Thread.sleep(sleepTime);
                 }
-            } catch (InterruptedException e) {
-                e.printStackTrace();
             }
-
-            gui.close();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        } finally {
+            gui.close(); // Ensure the GUI is closed when the game exits
         }
     }
 

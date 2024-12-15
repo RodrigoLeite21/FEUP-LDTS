@@ -36,7 +36,7 @@ public class ShopMenuController extends MenuController {
                 break;
 
             case 2: // Exit Shop
-                game.setState(game.getPreviousState()); // Return to the game
+                game.setState(game.getPrevious_previous_State()); // Return to the game
                 break;
 
             default:

@@ -27,7 +27,7 @@ public class RoadController extends GameController {
         this.powerUpsController = new PowerUpsController(road);
         this.playerController = new PlayerController(road);
         this.enemyController = new EnemyController(road);
-        this.shotsController = new ShotsController(road, getModel().getShots());
+        this.shotsController = new ShotsController(road);
     }
 
 

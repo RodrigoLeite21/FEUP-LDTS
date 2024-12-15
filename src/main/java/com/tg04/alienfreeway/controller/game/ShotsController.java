@@ -15,9 +15,9 @@ import java.util.List;
 public class ShotsController extends GameController {
     private final List<Shots> activeShots;
 
-    public ShotsController(Road road, List<Shots> activeShots) {
+    public ShotsController(Road road) {
         super(road);
-        this.activeShots = activeShots;
+        this.activeShots = road.getShots();
     }
 
     @Override

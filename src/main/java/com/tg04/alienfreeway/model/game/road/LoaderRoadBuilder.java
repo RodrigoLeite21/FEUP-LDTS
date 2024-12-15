@@ -27,8 +27,9 @@ public class LoaderRoadBuilder extends RoadBuilder {
 
 
         URL resource = LoaderRoadBuilder.class.getResource("/background/road.txt");
-        assert resource != null;
+        if (resource == null) throw new IOException("Background file not found");
         BufferedReader br = new BufferedReader(new FileReader(resource.getFile()));
+
 
         lines = readLines(br);
     }
@@ -56,13 +57,14 @@ public class LoaderRoadBuilder extends RoadBuilder {
     @Override
     protected List<Wall> createWalls() {
         List<Wall> walls = new ArrayList<>();
-
         for (int y = 0; y < lines.size(); y++) {
             String line = lines.get(y);
-            for (int x = 0; x < line.length(); x++)
-                if (line.charAt(x) == '/') walls.add(new Wall(x, y));
+            for (int x = 0; x < line.length(); x++) {
+                if (line.charAt(x) == '#' || line.charAt(x) == '/') {
+                    walls.add(new Wall(x, y));
+                }
+            }
         }
-
         return walls;
     }
 
@@ -129,10 +131,13 @@ public class LoaderRoadBuilder extends RoadBuilder {
     protected Player createPlayer() {
         for (int y = 0; y < lines.size(); y++) {
             String line = lines.get(y);
-            for (int x = 0; x < line.length(); x++)
-                if (line.charAt(x) == 'P') return new Player(x, y);
+            for (int x = 0; x < line.length(); x++) {
+                if (line.charAt(x) == 'P') {
+                    return new Player(x, y);
+                }
+            }
         }
-        return null;
+        throw new IllegalStateException("Player position not found in road.txt");
     }
 
     @Override
