@@ -53,15 +53,20 @@ public class PlayerController extends GameController {
 
     private void fireShots(long time) {
         Player player = getModel().getPlayer();
-        long cooldown = player.hasDoubleShotSpeed() ? DEFAULT_SHOT_COOLDOWN / 2 : DEFAULT_SHOT_COOLDOWN; // Adjust based on PowerUp
+        long cooldown = player.hasDoubleShotSpeed() ? DEFAULT_SHOT_COOLDOWN / 2 : DEFAULT_SHOT_COOLDOWN;
 
         if (time - lastShotTime >= cooldown) {
             int shotX = player.getPosition().getX() + 1;
             int shotY = player.getPosition().getY();
-            activeShots.add(new Shots(shotX, shotY, ShotType.BULLET)); // Fire a default BULLET shot
+            Shots newShot = new Shots(shotX, shotY, ShotType.BULLET);
+
+            // Add the shot to the road's shots list
+            getModel().getShots().add(newShot);
+
             lastShotTime = time;
         }
     }
+
 
     private void checkPowerUpCollision() {
         Player player = getModel().getPlayer();
