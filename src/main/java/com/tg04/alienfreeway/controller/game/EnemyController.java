@@ -8,6 +8,7 @@ import com.tg04.alienfreeway.model.game.elements.Player;
 import com.tg04.alienfreeway.model.game.road.Road;
 
 import java.io.IOException;
+import java.util.Iterator;
 
 public class EnemyController extends GameController {
     private long lastMovement;
@@ -19,31 +20,34 @@ public class EnemyController extends GameController {
 
     @Override
     public void step(Game game, GUI.ACTION action, long time) throws IOException {
-        if (time - lastMovement > 500) {
-            for (Enemy enemy : getModel().getEnemies())
-                moveEnemy(enemy, enemy.getPosition().getRandomNeighbour());
+        if (time - lastMovement > 500) { // Move enemies every 500ms
+            moveEnemies();
             this.lastMovement = time;
         }
     }
 
-    private void moveEnemy(Enemy enemy, Position position) {
-        // Calculate the new position based on the enemy's speed
-        Position newPosition = new Position(
-                enemy.getPosition().getX() - enemy.getSpeed(), // Move left by speed multiplier
-                enemy.getPosition().getY()                   // Y-coordinate remains constant
-        );
+    private void moveEnemies() {
+        Iterator<Enemy> iterator = getModel().getEnemies().iterator();
+        while (iterator.hasNext()) {
+            Enemy enemy = iterator.next();
+            Position newPosition = new Position(
+                    enemy.getPosition().getX() - enemy.getSpeed(), // Move left
+                    enemy.getPosition().getY()
+            );
 
-        // Check if the new position is valid (e.g., not occupied)
-        if (getModel().isEmpty(newPosition)) {
-            enemy.setPosition(newPosition);
-
-            // Check if the enemy collides with the player
+            // Check for collision with the player
             if (getModel().getPlayer().getPosition().equals(newPosition)) {
-                Player player = getModel().getPlayer();
-                player.decreaseHealth(); // Decrease player's health upon collision
+                getModel().getPlayer().decreaseHealth(); // Decrease player's health
+                iterator.remove(); // Remove enemy after collision
+                continue;
+            }
 
+            // Remove enemy if it moves off the screen
+            if (newPosition.getX() < 0) {
+                iterator.remove();
+            } else {
+                enemy.setPosition(newPosition); // Update position
             }
         }
     }
-
 }

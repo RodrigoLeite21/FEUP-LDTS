@@ -1,10 +1,17 @@
 package com.tg04.alienfreeway.model.game.elements;
 
 public class Player extends Element {
-
     private int health;
     private int wallet;
     private boolean extra_life = false;
+
+    private boolean doubleShotSpeed = false;
+    private boolean temporaryImmunity = false;
+    private boolean doubleMoney = false;
+
+    private int doubleShotTimer = 0;
+    private int immunityTimer = 0;
+    private int doubleMoneyTimer = 0;
 
     public Player(int x, int y) {
         super(x, y);
@@ -13,11 +20,15 @@ public class Player extends Element {
     }
 
     public void decreaseHealth() {
-        this.health--;
+        if (!temporaryImmunity) {
+            this.health--;
+        }
     }
-    
+
     public void decreaseHealth(int x) {
-        this.health -= x;
+        if (!temporaryImmunity) {
+            this.health -= x;
+        }
     }
 
     public int getHealth() {
@@ -25,7 +36,10 @@ public class Player extends Element {
     }
 
     public Shots shoot(String shotType) {
-        return new Shots(getPosition().getX() + 1, getPosition().getY(), shotType); // Shots fired to the right of the player
+        if (doubleShotSpeed) {
+            return new Shots(getPosition().getX() + 2, getPosition().getY(), shotType); // Double speed
+        }
+        return new Shots(getPosition().getX() + 1, getPosition().getY(), shotType); // Normal speed
     }
 
     public int getWallet() {
@@ -33,7 +47,11 @@ public class Player extends Element {
     }
 
     public void addWallet(int x) {
-        this.wallet += x;
+        if (doubleMoney) {
+            this.wallet += x * 2; // Double money effect
+        } else {
+            this.wallet += x;
+        }
     }
 
     public void deductWallet(int x) {
@@ -54,5 +72,41 @@ public class Player extends Element {
 
     public boolean hasExtraLife() {
         return this.extra_life;
+    }
+
+    // PowerUp Activation Methods
+    public void activatePowerUp(PowerUpType type, int duration) {
+        switch (type) {
+            case DOUBLE_SHOT_SPEED:
+                doubleShotSpeed = true;
+                doubleShotTimer = duration;
+                break;
+            case TEMPORARY_IMMUNITY:
+                temporaryImmunity = true;
+                immunityTimer = duration;
+                break;
+            case DOUBLE_MONEY:
+                doubleMoney = true;
+                doubleMoneyTimer = duration;
+                break;
+        }
+    }
+
+    public void updatePowerUpTimers() {
+        if (doubleShotSpeed && --doubleShotTimer <= 0) doubleShotSpeed = false;
+        if (temporaryImmunity && --immunityTimer <= 0) temporaryImmunity = false;
+        if (doubleMoney && --doubleMoneyTimer <= 0) doubleMoney = false;
+    }
+
+    public boolean hasDoubleShotSpeed() {
+        return doubleShotSpeed;
+    }
+
+    public boolean hasTemporaryImmunity() {
+        return temporaryImmunity;
+    }
+
+    public boolean hasDoubleMoney() {
+        return doubleMoney;
     }
 }

@@ -4,6 +4,7 @@ import com.tg04.alienfreeway.Game;
 import com.tg04.alienfreeway.gui.GUI;
 import com.tg04.alienfreeway.model.Position;
 import com.tg04.alienfreeway.model.game.elements.Player;
+import com.tg04.alienfreeway.model.game.elements.PowerUps;
 import com.tg04.alienfreeway.model.game.elements.Shots;
 import com.tg04.alienfreeway.model.game.road.Road;
 
@@ -13,11 +14,13 @@ import java.util.List;
 public class PlayerController extends GameController {
     private long lastShotTime;
     private final List<Shots> activeShots;
+    private final List<PowerUps> powerUpsList;
 
     public PlayerController(Road road) {
         super(road);
         this.lastShotTime = 0;
         this.activeShots = new ArrayList<>();
+        this.powerUpsList = road.getPowerUps();
     }
 
     public void movePlayerLeft() {
@@ -58,6 +61,18 @@ public class PlayerController extends GameController {
         }
     }
 
+    private void checkPowerUpCollision() {
+        Player player = getModel().getPlayer();
+        for (int i = 0; i < powerUpsList.size(); i++) {
+            PowerUps powerUp = powerUpsList.get(i);
+            if (player.getPosition().equals(powerUp.getPosition())) {
+                player.activatePowerUp(powerUp.getType(), powerUp.getDuration());
+                powerUpsList.remove(i);
+                i--;
+            }
+        }
+    }
+
     public List<Shots> getActiveShots() {
         return activeShots;
     }
@@ -78,5 +93,7 @@ public class PlayerController extends GameController {
                 break;
         }
         fireShots(time); // Continuously fire shots
+        checkPowerUpCollision(); // Check for PowerUps collected
+        getModel().getPlayer().updatePowerUpTimers(); // Update active PowerUps
     }
 }
