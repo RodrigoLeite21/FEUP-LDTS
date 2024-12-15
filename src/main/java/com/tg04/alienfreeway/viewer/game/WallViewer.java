@@ -2,11 +2,18 @@ package com.tg04.alienfreeway.viewer.game;
 
 import com.tg04.alienfreeway.gui.GUI;
 import com.tg04.alienfreeway.model.game.elements.Wall;
+import com.tg04.alienfreeway.model.game.road.Road;
+import com.tg04.alienfreeway.viewer.Viewer;
 
-public class WallViewer implements ElementViewer<Wall> {
+public class WallViewer extends Viewer<Road> {
+    public WallViewer(Road road) {
+        super(road);
+    }
+
     @Override
-    public void draw(Wall wall, GUI gui) {
-        gui.drawWall(wall.getPosition());
+    protected void drawElements(GUI gui) {
+        for (Wall wall : getModel().getWalls()) {
+            gui.drawWall(wall.getPosition());
+        }
     }
 }
-

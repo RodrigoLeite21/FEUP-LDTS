@@ -2,11 +2,21 @@ package com.tg04.alienfreeway.viewer.game;
 
 import com.tg04.alienfreeway.gui.GUI;
 import com.tg04.alienfreeway.model.game.elements.PowerUps;
+import com.tg04.alienfreeway.model.game.road.Road;
+import com.tg04.alienfreeway.viewer.Viewer;
 
-public class PowerUpsViewer implements ElementViewer<PowerUps> {
-    @Override
-    public void draw(PowerUps powerUps, GUI gui) {
-        gui.drawPowerUp(powerUps.getPosition());
+import java.util.List;
+
+public class PowerUpsViewer extends Viewer<List<PowerUps>> {
+    public PowerUpsViewer(List<PowerUps> powerUps) {
+        super(powerUps);
     }
-}
 
+    @Override
+    protected void drawElements(GUI gui) {
+        for (PowerUps powerUp : getModel()) {
+            gui.drawPowerUp(powerUp.getPosition(), powerUp.getType());
+        }
+    }
+
+}

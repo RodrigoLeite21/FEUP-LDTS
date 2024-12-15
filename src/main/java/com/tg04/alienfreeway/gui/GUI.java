@@ -1,6 +1,7 @@
 package com.tg04.alienfreeway.gui;
 
 import com.tg04.alienfreeway.model.Position;
+import com.tg04.alienfreeway.model.game.elements.PowerUpType;
 
 import java.io.IOException;
 
@@ -13,11 +14,11 @@ public interface GUI {
 
     void drawEnemy(Position position);
 
-    void drawPowerUp(Position position);
-
-    void drawShot(Position position);
-
     void drawText(Position position, String text, String color);
+
+    void drawShot(Position position, String shotType);
+
+    void drawPowerUp(Position position, PowerUpType type);
 
     void clear();
 
@@ -25,5 +26,5 @@ public interface GUI {
 
     void close() throws IOException;
 
-    enum ACTION {UP, RIGHT, DOWN, LEFT, NONE, QUIT, SELECT}
+    enum ACTION {UP, RIGHT, DOWN, LEFT, NONE, PAUSE, QUIT, SELECT}
 }

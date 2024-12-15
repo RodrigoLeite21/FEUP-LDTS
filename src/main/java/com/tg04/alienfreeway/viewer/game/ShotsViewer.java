@@ -2,12 +2,19 @@ package com.tg04.alienfreeway.viewer.game;
 
 import com.tg04.alienfreeway.gui.GUI;
 import com.tg04.alienfreeway.model.game.elements.Shots;
+import com.tg04.alienfreeway.viewer.Viewer;
 
-public class ShotsViewer implements ElementViewer<Shots> {
+import java.util.List;
+
+class ShotsViewer extends Viewer<List<Shots>> {
+    public ShotsViewer(List<Shots> shots) {
+        super(shots);
+    }
+
     @Override
-    public void draw(Shots shot, GUI gui) {
-        gui.drawShot(shot.getPosition());
+    protected void drawElements(GUI gui) {
+        for (Shots shot : getModel()) {
+            gui.drawShot(shot.getPosition(), shot.getType());
+        }
     }
 }
-
-

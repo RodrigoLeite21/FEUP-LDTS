@@ -3,6 +3,7 @@ package com.tg04.alienfreeway;
 
 
 import com.tg04.alienfreeway.gui.LanternaGUI;
+import com.tg04.alienfreeway.states.GameState;
 import com.tg04.alienfreeway.states.MainMenuState;
 import com.tg04.alienfreeway.states.State;
 
@@ -13,10 +14,11 @@ import java.net.URISyntaxException;
 public class Game {
     private final LanternaGUI gui;
     private State state;
+    private State previousState;
 
 
     public Game() throws IOException, FontFormatException, URISyntaxException {
-        this.gui = new LanternaGUI(80, 20);
+        this.gui = new LanternaGUI(80, 24);
         this.state = new MainMenuState();
 
     }
@@ -29,7 +31,19 @@ public class Game {
 
 
     public void setState(State state) {
+        if(state instanceof GameState){
+            previousState = state;
+        }
+
         this.state = state;
+    }
+
+    public State getCurrentState() {
+        return this.state;
+    }
+
+    public State getPreviousState() {
+        return this.previousState;
     }
 
 

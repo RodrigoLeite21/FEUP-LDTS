@@ -1,19 +1,28 @@
 package com.tg04.alienfreeway.model.game.elements;
 
-public class Shots extends Element{
-    private int damage;
-    private String name;
-    private int speed;
-    public Shots(int x, int y, String name) {
+import com.tg04.alienfreeway.model.Position;
+
+public class Shots extends Element {
+    private final int damage;
+    private final int speed;
+    private final ShotType type;
+
+    public Shots(int x, int y, ShotType type) {
         super(x, y);
-        this.name = name;
-        if(name.equals("Bullet")) {
-            this.damage = 1;
-            this.speed = 2;
-        }
-        else {
-            this.damage = 2;
-            this.speed = 1;
-        }
+        this.type = type;
+        this.damage = type.getDamage();
+        this.speed = type.getSpeed();
+    }
+
+    public int getDamage() {
+        return damage;
+    }
+
+    public int getSpeed() {
+        return speed;
+    }
+
+    public ShotType getType() {
+        return type;
     }
 }

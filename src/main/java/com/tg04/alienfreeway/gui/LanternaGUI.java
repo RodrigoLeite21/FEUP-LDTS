@@ -11,6 +11,7 @@ import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
 import com.googlecode.lanterna.terminal.swing.AWTTerminalFontConfiguration;
+import com.tg04.alienfreeway.model.game.elements.PowerUpType;
 
 import java.awt.*;
 import java.io.File;
@@ -32,7 +33,9 @@ public class LanternaGUI implements GUI {
     }
 
     private Screen createScreen(Terminal terminal) throws IOException {
-        Screen screen = new TerminalScreen(terminal);
+        final Screen screen;
+        screen = new TerminalScreen(terminal);
+
         screen.setCursorPosition(null);
         screen.startScreen();
         screen.doResizeIfNecessary();
@@ -42,75 +45,58 @@ public class LanternaGUI implements GUI {
     private Terminal createTerminal(int width, int height, AWTTerminalFontConfiguration fontConfig) throws IOException {
         TerminalSize terminalSize = new TerminalSize(width, height + 1);
         DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory()
-                .setInitialTerminalSize(terminalSize)
-                .setForceAWTOverSwing(true)
-                .setTerminalEmulatorFontConfiguration(fontConfig);
-        return terminalFactory.createTerminal();
+                .setInitialTerminalSize(terminalSize);
+        terminalFactory.setForceAWTOverSwing(true);
+        terminalFactory.setTerminalEmulatorFontConfiguration(fontConfig);
+        Terminal terminal = terminalFactory.createTerminal();
+        return terminal;
     }
 
     private AWTTerminalFontConfiguration loadSquareFont() throws URISyntaxException, FontFormatException, IOException {
         URL resource = getClass().getClassLoader().getResource("fonts/square.ttf");
-        if (resource == null) {
-            throw new IOException("Font file not found");
-        }
         File fontFile = new File(resource.toURI());
         Font font = Font.createFont(Font.TRUETYPE_FONT, fontFile);
 
         GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
         ge.registerFont(font);
 
-        return AWTTerminalFontConfiguration.newInstance(font.deriveFont(Font.PLAIN, 25));
+        Font loadedFont = font.deriveFont(Font.PLAIN, 25);
+        AWTTerminalFontConfiguration fontConfig = AWTTerminalFontConfiguration.newInstance(loadedFont);
+        return fontConfig;
     }
 
-    @Override
     public ACTION getNextAction() throws IOException {
         KeyStroke keyStroke = screen.pollInput();
         if (keyStroke == null) return ACTION.NONE;
 
-        if (keyStroke.getKeyType() == KeyType.EOF ||
-                (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'q')) {
-            return ACTION.QUIT;
-        }
+        if (keyStroke.getKeyType() == KeyType.EOF) return ACTION.QUIT;
+        if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'q') return ACTION.QUIT;
 
-        switch (keyStroke.getKeyType()) {
-            case ArrowUp:
-                return ACTION.UP;
-            case ArrowRight:
-                return ACTION.RIGHT;
-            case ArrowDown:
-                return ACTION.DOWN;
-            case ArrowLeft:
-                return ACTION.LEFT;
-            case Enter:
-                return ACTION.SELECT;
-            default:
-                return ACTION.NONE;
-        }
+        if (keyStroke.getKeyType() == KeyType.ArrowUp) return ACTION.UP;
+        if (keyStroke.getKeyType() == KeyType.ArrowRight) return ACTION.RIGHT;
+        if (keyStroke.getKeyType() == KeyType.ArrowDown) return ACTION.DOWN;
+        if (keyStroke.getKeyType() == KeyType.ArrowLeft) return ACTION.LEFT;
+
+        if (keyStroke.getKeyType() == KeyType.Enter) return ACTION.SELECT;
+
+        if(keyStroke.getKeyType() == KeyType.Escape) return ACTION.PAUSE;
+
+        return ACTION.NONE;
     }
 
     @Override
     public void drawPlayer(Position position) {
-        drawCharacter(position.getX(), position.getY(), '@', "#00FF00"); // Verde
+        drawCharacter(position.getX(), position.getY(), 'P', "#FFD700");
     }
 
     @Override
     public void drawWall(Position position) {
-        drawCharacter(position.getX(), position.getY(), '#', "#3333FF"); // Azul
+        drawCharacter(position.getX(), position.getY(), '#', "#3333FF");
     }
 
     @Override
     public void drawEnemy(Position position) {
-        drawCharacter(position.getX(), position.getY(), 'X', "#FF0000"); // Vermelho
-    }
-
-    @Override
-    public void drawPowerUp(Position position) {
-        drawCharacter(position.getX(), position.getY(), '*', "#FFFF00"); // Amarelo
-    }
-
-    @Override
-    public void drawShot(Position position) {
-        drawCharacter(position.getX(), position.getY(), '-', "#FFFFFF"); // Branco
+        drawCharacter(position.getX(), position.getY(), '@', "#CC0000");
     }
 
     @Override
@@ -123,8 +109,79 @@ public class LanternaGUI implements GUI {
     private void drawCharacter(int x, int y, char c, String color) {
         TextGraphics tg = screen.newTextGraphics();
         tg.setForegroundColor(TextColor.Factory.fromString(color));
-        tg.putString(x, y, String.valueOf(c));
+        tg.putString(x, y + 1, "" + c);
     }
+
+    @Override
+    public void drawShot(Position position, String shotType) {
+        String color;
+        switch (shotType) {
+            case "Bullet":
+                color = "#FFD700"; // Gold for bullets
+                break;
+            case "Missile":
+                color = "#FF4500"; // Orange for missiles
+                break;
+            case "Laser":
+                color = "#00FFFF"; // Cyan for lasers
+                break;
+            case "Power Shot":
+                color = "#FF0000"; // Red for power shots
+                break;
+            default:
+                color = "#FFFFFF"; // Default white
+        }
+        drawCharacter(position.getX(), position.getY(), '*', color);
+    }
+
+    @Override
+    public void drawPowerUp(Position position, PowerUpType type) {
+        String color;
+        char symbol;
+
+        switch (type) {
+            case DOUBLE_SHOT_SPEED:
+                color = "#00FFFF"; // Cyan for Double Shot Speed
+                symbol = 'S';      // 'S' for Speed
+                break;
+            case TEMPORARY_IMMUNITY:
+                color = "#FFD700"; // Gold for Temporary Immunity
+                symbol = 'I';      // 'I' for Immunity
+                break;
+            case DOUBLE_MONEY:
+                color = "#00FF00"; // Green for Double Money
+                symbol = '$';      // '$' for Money
+                break;
+            default:
+                color = "#FFFFFF"; // White as fallback
+                symbol = '?';
+        }
+
+        drawCharacter(position.getX(), position.getY(), symbol, color);
+    }
+
+
+    public void drawBackground(int width, int height) {
+        for (int x = 0; x < width; x++) {
+            drawCharacter(x, 0, '#', "#FFFFFF"); // Top wall
+            drawCharacter(x, height - 1, '#', "#FFFFFF"); // Bottom wall
+        }
+
+        for (int y = 1; y < height - 1; y++) {
+            if (y == 1 || y == height - 2) {
+                for (int x = 0; x < width; x += 2) {
+                    drawCharacter(x, y, '/', "#FFFFFF"); // Diagonal slashes
+                }
+            } else if (y % 4 == 0) {
+                for (int x = 5; x < width - 5; x += 6) {
+                    drawCharacter(x, y, '-', "#FFFFFF"); // Lane dividers
+                }
+            }
+        }
+    }
+
+
+
 
     @Override
     public void clear() {

@@ -30,9 +30,14 @@ public abstract class Menu {
         return entries.get(currentEntry);
     }
 
+    public int getSelectedIndex() {
+        return currentEntry;
+    }
+
     public int getNumberEntries() {
         return entries.size();
     }
 
     public abstract boolean isSelectedSpecific(String action);
+
 }

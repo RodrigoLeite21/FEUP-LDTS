@@ -20,6 +20,7 @@ public class MainMenuState implements State {
     public void step(Game game, GUI gui, long time) throws IOException {
         GUI.ACTION action = gui.getNextAction();
         mainMenuController.step(game, action, time);
+        mainMenuController.render(gui);
     }
 
 
