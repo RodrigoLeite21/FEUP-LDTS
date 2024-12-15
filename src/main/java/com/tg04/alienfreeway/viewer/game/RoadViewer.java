@@ -12,6 +12,7 @@ public class RoadViewer extends Viewer<Road> {
     private final PowerUpsViewer powerUpsViewer;
     private final ShotsViewer shotsViewer;
     private final WallViewer wallViewer;
+    private final BackgroundViewer backgroundViewer;
 
     public RoadViewer(Road road) {
         super(road);
@@ -20,6 +21,7 @@ public class RoadViewer extends Viewer<Road> {
         this.powerUpsViewer = new PowerUpsViewer(road.getPowerUps());
         this.shotsViewer = new ShotsViewer(road.getShots());
         this.wallViewer = new WallViewer(road);
+        this.backgroundViewer = new BackgroundViewer(road);
     }
 
     @Override
@@ -29,6 +31,7 @@ public class RoadViewer extends Viewer<Road> {
         enemyViewer.draw(gui);    // Draw enemies
         shotsViewer.draw(gui);    // Draw shots
         playerViewer.draw(gui);   // Draw player
+        backgroundViewer.draw(gui);
     }
 }
 

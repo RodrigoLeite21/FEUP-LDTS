@@ -163,23 +163,21 @@ public class LanternaGUI implements GUI {
 
 
     public void drawBackground(int width, int height) {
+        // Draw top and bottom boundary walls
         for (int x = 0; x < width; x++) {
             drawCharacter(x, 0, '#', "#FFFFFF"); // Top wall
             drawCharacter(x, height - 1, '#', "#FFFFFF"); // Bottom wall
         }
 
-        for (int y = 1; y < height - 1; y++) {
-            if (y == 1 || y == height - 2) {
-                for (int x = 0; x < width; x += 2) {
-                    drawCharacter(x, y, '/', "#FFFFFF"); // Diagonal slashes
-                }
-            } else if (y % 4 == 0) {
-                for (int x = 5; x < width - 5; x += 6) {
-                    drawCharacter(x, y, '-', "#FFFFFF"); // Lane dividers
-                }
+        // Draw the middle separation line
+        int middleY = height / 2; // Middle of the road
+        for (int x = 0; x < width; x++) {
+            if (x % 2 == 0) { // Dashed effect
+                drawCharacter(x, middleY, '-', "#FFFFFF");
             }
         }
     }
+
 
 
 
