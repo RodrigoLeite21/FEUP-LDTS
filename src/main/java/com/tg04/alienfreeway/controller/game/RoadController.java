@@ -12,23 +12,20 @@ import com.tg04.alienfreeway.model.game.elements.Shots;
 import com.tg04.alienfreeway.model.game.road.Road;
 import com.tg04.alienfreeway.states.GameOverState;
 import com.tg04.alienfreeway.states.MidGameMenuState;
-import com.tg04.alienfreeway.viewer.game.PowerUpsViewer;
+
 
 import java.io.IOException;
 import java.util.Iterator;
-import java.util.List;
-import java.util.Random;
+
 
 public class RoadController extends GameController {
     private final PlayerController playerController;
     private final EnemyController enemyController;
-    private final List<PowerUps> powerUpsList;
-    private long lastPowerUpSpawnTime = 0; // Track the last spawn time
-    private final Random random = new Random();
+    private final PowerUpsController powerUpsController;
 
     public RoadController(Road road) {
         super(road);
-        this.powerUpsList = road.getPowerUps();
+        this.powerUpsController = new PowerUpsController(road);
         this.playerController = new PlayerController(road);
         this.enemyController = new EnemyController(road);
     }
@@ -58,36 +55,7 @@ public class RoadController extends GameController {
         }
     }
 
-    private void updatePowerUps() {
-        Iterator<PowerUps> iterator = powerUpsList.iterator();
-        while (iterator.hasNext()) {
-            PowerUps powerUp = iterator.next();
-            Position newPosition = new Position(powerUp.getPosition().getX() - 1, powerUp.getPosition().getY()); // Move left
 
-            if (newPosition.getX() < 0) {
-                iterator.remove(); // Remove PowerUps that go off the screen
-            } else {
-                powerUp.setPosition(newPosition);
-            }
-
-            // Check for collision with the player
-            if (getModel().getPlayer().getPosition().equals(powerUp.getPosition())) {
-                getModel().getPlayer().activatePowerUp(powerUp.getType(), powerUp.getDuration());
-                iterator.remove();
-            }
-        }
-    }
-
-    private void spawnPowerUps(long time) {
-        if (time - lastPowerUpSpawnTime >= 5000) { // Spawn every 5 seconds
-            int spawnX = getModel().getWidth() - 1; // Rightmost X position
-            int spawnY = random.nextInt(getModel().getHeight() - 2) + 1; // Random Y position (avoiding walls)
-            PowerUpType type = PowerUpType.values()[random.nextInt(PowerUpType.values().length)];
-            PowerUps newPowerUp = new PowerUps(new Position(spawnX, spawnY), type, 10);
-            powerUpsList.add(newPowerUp);
-            lastPowerUpSpawnTime = time;
-        }
-    }
 
     @Override
     public void step(Game game, GUI.ACTION action, long time) throws IOException {
@@ -99,13 +67,11 @@ public class RoadController extends GameController {
         } else {
             playerController.step(game, action, time);
             enemyController.step(game, action, time);
+            powerUpsController.step(game, action, time);
             moveShots(); // Move shots and check collisions
-            updatePowerUps(); // Move PowerUps left and check collisions
-            spawnPowerUps(time); // Spawn new PowerUps periodically
+
         }
     }
 
-    public void renderPowerUps(GUI gui) throws IOException {
-        new PowerUpsViewer(getModel().getPowerUps()).draw(gui);
-    }
+
 }
