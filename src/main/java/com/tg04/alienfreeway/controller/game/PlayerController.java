@@ -29,15 +29,7 @@ public class PlayerController extends GameController {
         this.playerViewer = new PlayerViewer(road.getPlayer());
     }
 
-    public void movePlayerLeft() {
-        Player player = getModel().getPlayer();
-        movePlayer(player.getPosition().getLeft());
-    }
 
-    public void movePlayerRight() {
-        Player player = getModel().getPlayer();
-        movePlayer(player.getPosition().getRight());
-    }
 
     public void movePlayerUp() {
         Player player = getModel().getPlayer();
@@ -90,12 +82,6 @@ public class PlayerController extends GameController {
     @Override
     public void step(Game game, GUI.ACTION action, long time) {
         switch (action) {
-            case LEFT:
-                movePlayerLeft();
-                break;
-            case RIGHT:
-                movePlayerRight();
-                break;
             case UP:
                 movePlayerUp();
                 break;
