@@ -90,10 +90,7 @@ public class LanternaGUI implements GUI {
         drawCharacter(position.getX(), position.getY(), 'P', "#FFD700");
     }
 
-    @Override
-    public void drawWall(Position position) {
-        drawCharacter(position.getX(), position.getY(), '#', "#3333FF");
-    }
+
 
     @Override
     public void drawEnemy(Position position) {
@@ -163,20 +160,19 @@ public class LanternaGUI implements GUI {
 
 
     public void drawBackground(int width, int height) {
-        // Draw top and bottom boundary walls
+        // Draw top and bottom walls
         for (int x = 0; x < width; x++) {
             drawCharacter(x, 0, '#', "#FFFFFF"); // Top wall
             drawCharacter(x, height - 1, '#', "#FFFFFF"); // Bottom wall
         }
 
-        // Draw the middle separation line
-        int middleY = height / 2; // Middle of the road
-        for (int x = 0; x < width; x++) {
-            if (x % 2 == 0) { // Dashed effect
-                drawCharacter(x, middleY, '-', "#FFFFFF");
-            }
+        // Draw a single dashed separation line in the middle
+        int middleY = height / 2; // Calculate the middle row
+        for (int x = 0; x < width; x += 2) { // Step by 2 for dashed effect
+            drawCharacter(x, middleY, '-', "#FFFFFF");
         }
     }
+
 
 
 

@@ -6,7 +6,7 @@ import com.tg04.alienfreeway.model.game.elements.Wall;
 import com.tg04.alienfreeway.model.game.road.Road;
 import com.tg04.alienfreeway.viewer.Viewer;
 
-class BackgroundViewer extends Viewer<Road> {
+public class BackgroundViewer extends Viewer<Road> {
     public BackgroundViewer(Road road) {
         super(road);
     }

@@ -10,6 +10,8 @@ import com.tg04.alienfreeway.model.game.elements.Shots;
 import com.tg04.alienfreeway.model.game.road.Road;
 import com.tg04.alienfreeway.states.GameOverState;
 import com.tg04.alienfreeway.states.MidGameMenuState;
+import com.tg04.alienfreeway.viewer.game.BackgroundViewer;
+import com.tg04.alienfreeway.viewer.game.RoadElementsViewer;
 import com.tg04.alienfreeway.viewer.game.RoadViewer;
 
 
@@ -24,6 +26,7 @@ public class RoadController extends GameController {
     private final ShotsController shotsController;
 
     private final RoadViewer roadViewer;
+    private final RoadElementsViewer roadElementsViewer;
 
     public RoadController(Road road) {
         super(road);
@@ -33,6 +36,7 @@ public class RoadController extends GameController {
         this.enemyController = new EnemyController(road);
         this.shotsController = new ShotsController(road);
 
+        this.roadElementsViewer = new RoadElementsViewer(road);
         this.roadViewer = new RoadViewer(road);
     }
 
@@ -59,6 +63,9 @@ public class RoadController extends GameController {
 
     @Override
     public void render(GUI gui) throws IOException {
+        gui.clear();
         roadViewer.draw(gui);
+        roadElementsViewer.draw(gui);
+        gui.refresh();
     }
 }

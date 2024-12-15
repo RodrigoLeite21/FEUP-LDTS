@@ -13,8 +13,6 @@ public interface GUI {
 
     void drawPlayer(Position position);
 
-    void drawWall(Position position);
-
     void drawEnemy(Position position);
 
     void drawText(Position position, String text, String color);
