@@ -8,7 +8,9 @@ import com.tg04.alienfreeway.model.game.elements.PowerUps;
 import com.tg04.alienfreeway.model.game.elements.Shots;
 import com.tg04.alienfreeway.model.game.elements.ShotType;
 import com.tg04.alienfreeway.model.game.road.Road;
+import com.tg04.alienfreeway.viewer.game.PlayerViewer;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,12 +19,14 @@ public class PlayerController extends GameController {
     private final List<Shots> activeShots;
     private final List<PowerUps> powerUpsList;
     private static final long DEFAULT_SHOT_COOLDOWN = 500; // Default cooldown for firing bullets
+    private PlayerViewer playerViewer;
 
     public PlayerController(Road road) {
         super(road);
         this.lastShotTime = 0;
         this.activeShots = new ArrayList<>();
         this.powerUpsList = road.getPowerUps();
+        this.playerViewer = new PlayerViewer(road.getPlayer());
     }
 
     public void movePlayerLeft() {
@@ -83,6 +87,7 @@ public class PlayerController extends GameController {
         return activeShots;
     }
 
+    @Override
     public void step(Game game, GUI.ACTION action, long time) {
         switch (action) {
             case LEFT:
@@ -101,5 +106,10 @@ public class PlayerController extends GameController {
         fireShots(time); // Continuously fire BULLET shots
         checkPowerUpCollision(); // Check for PowerUps collected
         getModel().getPlayer().updatePowerUpTimers(); // Update active PowerUps
+    }
+
+    @Override
+    public void render(GUI gui) throws IOException {
+        playerViewer.draw(gui);
     }
 }

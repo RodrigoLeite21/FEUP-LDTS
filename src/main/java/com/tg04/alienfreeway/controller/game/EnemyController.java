@@ -6,12 +6,14 @@ import com.tg04.alienfreeway.model.Position;
 import com.tg04.alienfreeway.model.game.elements.Enemy;
 import com.tg04.alienfreeway.model.game.elements.Player;
 import com.tg04.alienfreeway.model.game.road.Road;
+import com.tg04.alienfreeway.viewer.game.EnemyViewer;
 
 import java.io.IOException;
 import java.util.Iterator;
 
 public class EnemyController extends GameController {
     private long lastMovement;
+    private EnemyViewer enemyViewer;
 
     public EnemyController(Road road) {
         super(road);
@@ -23,7 +25,13 @@ public class EnemyController extends GameController {
         if (time - lastMovement > 500) { // Move enemies every 500ms
             moveEnemies();
             this.lastMovement = time;
+            this.enemyViewer = new EnemyViewer(getModel().getEnemies());
         }
+    }
+
+    @Override
+    public void render(GUI gui) throws IOException {
+        enemyViewer.draw(gui);
     }
 
     private void moveEnemies() {

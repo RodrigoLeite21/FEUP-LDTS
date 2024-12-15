@@ -6,6 +6,7 @@ import com.tg04.alienfreeway.model.Position;
 import com.tg04.alienfreeway.model.game.elements.PowerUpType;
 import com.tg04.alienfreeway.model.game.elements.PowerUps;
 import com.tg04.alienfreeway.model.game.road.Road;
+import com.tg04.alienfreeway.viewer.game.PowerUpsViewer;
 
 import java.io.IOException;
 import java.util.Iterator;
@@ -15,10 +16,12 @@ public class PowerUpsController extends GameController {
     private long lastMovement;
     private long lastPowerUpSpawnTime = 0; // Track the last spawn time
     private final Random random = new Random();
+    private PowerUpsViewer powerUpsViewer;
 
     public PowerUpsController(Road road) {
         super(road);
         this.lastMovement = 0;
+        this.powerUpsViewer = new PowerUpsViewer(road.getPowerUps());
     }
 
     @Override
@@ -29,6 +32,11 @@ public class PowerUpsController extends GameController {
             updatePowerUps();
             this.lastMovement = time;
         }
+    }
+
+    @Override
+    public void render(GUI gui) throws IOException {
+        powerUpsViewer.draw(gui);
     }
 
     private void movePowerUps() {

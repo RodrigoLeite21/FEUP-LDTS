@@ -7,7 +7,7 @@ import com.tg04.alienfreeway.viewer.Viewer;
 
 import java.util.List;
 
-class EnemyViewer extends Viewer<List<Enemy>> {
+public class EnemyViewer extends Viewer<List<Enemy>> {
     public EnemyViewer(List<Enemy> enemies) {
         super(enemies);
     }

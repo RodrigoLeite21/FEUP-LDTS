@@ -7,6 +7,7 @@ import com.tg04.alienfreeway.model.Position;
 import com.tg04.alienfreeway.model.game.elements.Enemy;
 import com.tg04.alienfreeway.model.game.elements.Shots;
 import com.tg04.alienfreeway.model.game.road.Road;
+import com.tg04.alienfreeway.viewer.game.ShotsViewer;
 
 import java.io.IOException;
 import java.util.Iterator;
@@ -14,16 +15,23 @@ import java.util.List;
 
 public class ShotsController extends GameController {
     private final List<Shots> activeShots;
+    private ShotsViewer shotsViewer;
 
     public ShotsController(Road road) {
         super(road);
         this.activeShots = road.getShots();
+        this.shotsViewer = new ShotsViewer(activeShots);
     }
 
     @Override
     public void step(Game game, GUI.ACTION action, long time) throws IOException {
         moveShots();
         checkCollisions();
+    }
+
+    @Override
+    public void render(GUI gui) throws IOException {
+        shotsViewer.draw(gui);
     }
 
     // Move shots according to their speed and remove off-screen shots

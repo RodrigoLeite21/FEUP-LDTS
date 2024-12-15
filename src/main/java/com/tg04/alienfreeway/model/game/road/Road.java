@@ -64,6 +64,8 @@ public class Road {
         return shots;
     }
 
+    public void setShots(List<Shots> shots) {this.shots = shots;}
+
     public boolean isEmpty(Position position) {
         for (Wall wall : walls)
             if (wall.getPosition().equals(position))

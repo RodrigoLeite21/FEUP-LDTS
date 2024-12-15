@@ -4,7 +4,7 @@ import com.tg04.alienfreeway.gui.GUI;
 import com.tg04.alienfreeway.model.game.elements.Player;
 import com.tg04.alienfreeway.viewer.Viewer;
 
-class PlayerViewer extends Viewer<Player> {
+public class PlayerViewer extends Viewer<Player> {
     public PlayerViewer(Player player) {
         super(player);
     }

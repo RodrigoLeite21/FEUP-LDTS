@@ -3,9 +3,8 @@ package com.tg04.alienfreeway.states;
 import com.tg04.alienfreeway.Game;
 import com.tg04.alienfreeway.controller.game.RoadController;
 import com.tg04.alienfreeway.gui.GUI;
-import com.tg04.alienfreeway.model.game.road.LoaderRoadBuilder;
 import com.tg04.alienfreeway.model.game.road.Road;
-
+import com.tg04.alienfreeway.model.game.road.RoadBuilder;
 
 import java.io.IOException;
 
@@ -13,11 +12,10 @@ public class GameState implements State {
     private final RoadController roadController;
 
     public GameState() throws IOException {
-        LoaderRoadBuilder roadBuilder = new LoaderRoadBuilder();
+        RoadBuilder roadBuilder = new RoadBuilder();
         Road road = roadBuilder.createRoad(); // Initialize the game road model with the builder
         this.roadController = new RoadController(road);
     }
-
 
     @Override
     public void step(Game game, GUI gui, long time) throws IOException {

@@ -10,6 +10,7 @@ import com.tg04.alienfreeway.model.game.elements.Shots;
 import com.tg04.alienfreeway.model.game.road.Road;
 import com.tg04.alienfreeway.states.GameOverState;
 import com.tg04.alienfreeway.states.MidGameMenuState;
+import com.tg04.alienfreeway.viewer.game.RoadViewer;
 
 
 import java.io.IOException;
@@ -22,6 +23,8 @@ public class RoadController extends GameController {
     private final PowerUpsController powerUpsController;
     private final ShotsController shotsController;
 
+    private final RoadViewer roadViewer;
+
     public RoadController(Road road) {
         super(road);
         System.out.println("RoadController initialized");
@@ -29,6 +32,8 @@ public class RoadController extends GameController {
         this.playerController = new PlayerController(road);
         this.enemyController = new EnemyController(road);
         this.shotsController = new ShotsController(road);
+
+        this.roadViewer = new RoadViewer(road);
     }
 
 
@@ -38,9 +43,12 @@ public class RoadController extends GameController {
         Player player = getModel().getPlayer();
         if (action == GUI.ACTION.QUIT || player.getHealth() <= 0) {
             game.setState(new GameOverState(player));
+            return;
         } else if (action == GUI.ACTION.PAUSE) {
             game.setState(new MidGameMenuState(player));
+            return;
         } else {
+
             playerController.step(game, action, time);
             enemyController.step(game, action, time);
             powerUpsController.step(game, action, time);
@@ -49,5 +57,8 @@ public class RoadController extends GameController {
         }
     }
 
-
+    @Override
+    public void render(GUI gui) throws IOException {
+        roadViewer.draw(gui);
+    }
 }

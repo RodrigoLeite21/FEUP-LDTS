@@ -6,7 +6,7 @@ import com.tg04.alienfreeway.viewer.Viewer;
 
 import java.util.List;
 
-class ShotsViewer extends Viewer<List<Shots>> {
+public class ShotsViewer extends Viewer<List<Shots>> {
     public ShotsViewer(List<Shots> shots) {
         super(shots);
     }
