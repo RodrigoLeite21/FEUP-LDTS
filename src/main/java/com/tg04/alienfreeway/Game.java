@@ -52,7 +52,7 @@ public class Game {
 
 
     private void start() throws IOException {
-        int FPS = 10;
+        int FPS = 60;
         int frameTime = 1000 / FPS;
 
         try {
@@ -63,6 +63,8 @@ public class Game {
 
                 long elapsedTime = System.currentTimeMillis() - startTime;
                 long sleepTime = frameTime - elapsedTime;
+
+
 
                 if (sleepTime > 0) {
                     Thread.sleep(sleepTime);

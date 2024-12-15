@@ -63,9 +63,16 @@ public class RoadController extends GameController {
 
     @Override
     public void render(GUI gui) throws IOException {
-        gui.clear();
+        gui.clear(); // Limpa a tela apenas UMA vez
+
+        // Renderize o fundo primeiro
         roadViewer.draw(gui);
+
+        // Renderize os elementos do jogo
         roadElementsViewer.draw(gui);
+
+        // Atualize a tela apenas UMA vez no final
         gui.refresh();
     }
+
 }

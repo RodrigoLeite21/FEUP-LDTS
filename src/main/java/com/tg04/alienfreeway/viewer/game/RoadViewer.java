@@ -19,7 +19,6 @@ public class RoadViewer extends Viewer<Road> {
     @Override
     protected void drawElements(GUI gui) throws IOException {
         backgroundViewer.draw(gui);
-
     }
 }
 

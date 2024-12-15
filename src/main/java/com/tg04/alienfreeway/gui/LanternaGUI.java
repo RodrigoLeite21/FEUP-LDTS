@@ -90,8 +90,6 @@ public class LanternaGUI implements GUI {
         drawCharacter(position.getX(), position.getY(), 'P', "#FFD700");
     }
 
-
-
     @Override
     public void drawEnemy(Position position) {
         drawCharacter(position.getX(), position.getY(), '@', "#CC0000");
@@ -105,9 +103,12 @@ public class LanternaGUI implements GUI {
     }
 
     private void drawCharacter(int x, int y, char c, String color) {
-        TextGraphics tg = screen.newTextGraphics();
-        tg.setForegroundColor(TextColor.Factory.fromString(color));
-        tg.putString(x, y + 1, "" + c);
+        if (x >= 0 && x < screen.getTerminalSize().getColumns() &&
+                y >= 0 && y < screen.getTerminalSize().getRows()) {
+            TextGraphics tg = screen.newTextGraphics();
+            tg.setForegroundColor(TextColor.Factory.fromString(color));
+            tg.putString(x, y, String.valueOf(c));
+        }
     }
 
     @Override
