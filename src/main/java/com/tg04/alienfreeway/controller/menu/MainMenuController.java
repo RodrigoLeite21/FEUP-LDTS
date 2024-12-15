@@ -1,6 +1,7 @@
 package com.tg04.alienfreeway.controller.menu;
 
 import com.tg04.alienfreeway.Game;
+import com.tg04.alienfreeway.gui.GUI;
 import com.tg04.alienfreeway.model.menu.MainMenu;
 import com.tg04.alienfreeway.states.GameState;
 import com.tg04.alienfreeway.viewer.menu.MainMenuViewer;
@@ -22,6 +23,22 @@ public class MainMenuController extends MenuController {
             game.setState(new GameState());
         } else if (menu.isSelectedSpecific("quit")) {
             game.setState(null); // End the game
+        }
+    }
+
+    @Override
+    public void step(Game game, GUI.ACTION action, long time) throws IOException {
+        switch (action) {
+            case UP: getModel().previousEntry(); break;
+            case DOWN: getModel().nextEntry(); break;
+            case SELECT: executeSelectedOption(game); break;
+        }
+    }
+
+    @Override
+    public void render(GUI gui) throws IOException {
+        if (menuViewer != null) {
+            menuViewer.draw(gui);
         }
     }
 }
