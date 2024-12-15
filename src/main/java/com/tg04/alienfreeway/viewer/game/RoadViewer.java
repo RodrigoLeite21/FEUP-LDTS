@@ -11,14 +11,14 @@ import com.tg04.alienfreeway.viewer.Viewer;
 import java.io.IOException;
 import java.util.List;
 
-class GameViewer extends Viewer<Road> {
+class RoadViewer extends Viewer<Road> {
     private final PlayerViewer playerViewer;
     private final EnemyViewer enemyViewer;
     private final ShotsViewer shotsViewer;
     private final PowerUpsViewer powerUpsViewer;
     private final BackgroundViewer backgroundViewer;
 
-    public GameViewer(Road road, Player player, List<Enemy> enemies, List<Shots> shots, List<PowerUps> powerUps) {
+    public RoadViewer(Road road, Player player, List<Enemy> enemies, List<Shots> shots, List<PowerUps> powerUps) {
         super(road);
         this.playerViewer = new PlayerViewer(player);
         this.enemyViewer = new EnemyViewer(enemies);

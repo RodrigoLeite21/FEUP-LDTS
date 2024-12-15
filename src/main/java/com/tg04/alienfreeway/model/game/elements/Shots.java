@@ -1,7 +1,5 @@
 package com.tg04.alienfreeway.model.game.elements;
 
-import com.tg04.alienfreeway.model.Position;
-
 public class Shots extends Element {
     private final int damage;
     private final int speed;

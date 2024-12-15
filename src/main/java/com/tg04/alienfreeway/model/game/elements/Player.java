@@ -35,7 +35,7 @@ public class Player extends Element {
         return this.health;
     }
 
-    public Shots shoot(String shotType) {
+    public Shots shoot(ShotType shotType) {
         if (doubleShotSpeed) {
             return new Shots(getPosition().getX() + 2, getPosition().getY(), shotType); // Double speed
         }
