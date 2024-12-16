@@ -6,7 +6,7 @@ public class ShopMenu extends MidGameMenu {
     public ShopMenu() {
         super();
         // Add weapons and extra life to the shop menu
-        super.entries = Arrays.asList("Laser - 100 coins", "Missile - 200 coins", "Power Shot - 300 coins", "Extra Life - 150 coins");
+        super.entries = Arrays.asList("Laser - 1000 coins", "Missile - 500 coins", "Power Shot - 200 coins", "Extra Life - 10000 coins");
     }
 
     @Override
