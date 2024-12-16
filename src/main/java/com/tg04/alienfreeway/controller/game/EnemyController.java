@@ -80,21 +80,28 @@ public class EnemyController extends GameController {
 
     private void checkCollisions() {
         Player player = getModel().getPlayer();
-        List<Enemy> currentEnemies = new ArrayList<>(getModel().getEnemies()); // Create a copy of the list
-        List<Enemy> enemiesToRemove = new ArrayList<>(); // Track enemies to remove
+        List<Enemy> currentEnemies = new ArrayList<>(getModel().getEnemies());
+        boolean collisionDetected = false; // Ensures damage is applied only once per step
 
         for (Enemy enemy : currentEnemies) {
-            // Check for collision (same position)
             if (player.getPosition().equals(enemy.getPosition())) {
-                player.decreaseHealth(enemy.getDamage()); // Player takes damage
-                enemiesToRemove.add(enemy); // Mark enemy for removal
-                System.out.println("Collision detected! Player health: " + player.getHealth());
+                if (!collisionDetected) {
+                    // Apply damage only for the first detected collision
+                    System.out.println("Collision detected with " + enemy.getClass().getSimpleName() +
+                            ". Dealing " + enemy.getDamage() + " damage.");
+                    player.decreaseHealth(enemy.getDamage());
+                    collisionDetected = true;
+                }
+                System.out.println("Removing enemy: " + enemy.getClass().getSimpleName());
+                getModel().getEnemies().remove(enemy); // Remove the enemy after collision
             }
         }
 
-        // Safely remove all colliding enemies
-        getModel().getEnemies().removeAll(enemiesToRemove);
+        // Log the player's health for debugging
+        System.out.println("Player health after collision: " + player.getHealth());
     }
+
+
 
 
 

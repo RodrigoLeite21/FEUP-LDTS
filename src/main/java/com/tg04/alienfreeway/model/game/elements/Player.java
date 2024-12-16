@@ -23,11 +23,16 @@ public class Player extends Element {
     }
 
 
-    public void decreaseHealth(int x) {
+    public void decreaseHealth(int damage) {
         if (!temporaryImmunity) {
-            this.health -= x;
+            this.health -= damage;
+            if (this.health <= 0) {
+                this.health = 0; // Clamp health to 0
+            }
         }
+        System.out.println("Player health decreased by " + damage + ". Current health: " + this.health);
     }
+
 
     private ShotType currentShotType = ShotType.BULLET;
 
