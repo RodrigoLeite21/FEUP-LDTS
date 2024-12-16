@@ -21,6 +21,7 @@ public class ShopMenuState implements State {
     public void step(Game game, GUI gui, long time) throws IOException {
         GUI.ACTION action = gui.getNextAction();
         shopMenuController.step(game, action, time);
+        gui.clear();
         shopMenuController.render(gui);
     }
 

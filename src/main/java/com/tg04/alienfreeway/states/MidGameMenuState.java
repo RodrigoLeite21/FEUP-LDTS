@@ -21,6 +21,7 @@ public class MidGameMenuState implements State {
     public void step(Game game, GUI gui, long time) throws IOException {
         GUI.ACTION action = gui.getNextAction();
         midGameMenuController.step(game, action, time);
+        gui.clear();
         midGameMenuController.render(gui);
     }
 
