@@ -54,7 +54,7 @@ public class LanternaGUI implements GUI {
     }
 
     private AWTTerminalFontConfiguration loadSquareFont() throws URISyntaxException, FontFormatException, IOException {
-        URL resource = getClass().getClassLoader().getResource("fonts/square.ttf");
+        URL resource = getClass().getClassLoader().getResource("fonts/synemono.ttf");
         File fontFile = new File(resource.toURI());
         Font font = Font.createFont(Font.TRUETYPE_FONT, fontFile);
 
@@ -87,12 +87,12 @@ public class LanternaGUI implements GUI {
 
     @Override
     public void drawPlayer(Position position) {
-        drawCharacter(position.getX(), position.getY(), 'P', "#FFD700");
+        drawCharacter(position.getX(), position.getY(), "[8=8]", "#FFD700");
     }
 
     @Override
     public void drawEnemy(Position position) {
-        drawCharacter(position.getX(), position.getY(), '@', "#CC0000");
+        drawCharacter(position.getX(), position.getY(), "@", "#CC0000");
     }
 
     @Override
@@ -102,7 +102,7 @@ public class LanternaGUI implements GUI {
         tg.putString(position.getX(), position.getY(), text);
     }
 
-    private void drawCharacter(int x, int y, char c, String color) {
+    private void drawCharacter(int x, int y, String c, String color) {
         if (x >= 0 && x < screen.getTerminalSize().getColumns() &&
                 y >= 0 && y < screen.getTerminalSize().getRows()) {
             TextGraphics tg = screen.newTextGraphics();
@@ -130,7 +130,7 @@ public class LanternaGUI implements GUI {
             default:
                 color = "#FFFFFF"; // Default white
         }
-        drawCharacter(position.getX(), position.getY(), '*', color);
+        drawCharacter(position.getX(), position.getY(), "-", color);
     }
 
     @Override
@@ -156,21 +156,21 @@ public class LanternaGUI implements GUI {
                 symbol = '?';
         }
 
-        drawCharacter(position.getX(), position.getY(), symbol, color);
+        drawCharacter(position.getX(), position.getY(), String.valueOf(symbol), color);
     }
 
 
     public void drawBackground(int width, int height) {
         // Draw top and bottom walls
         for (int x = 0; x < width; x++) {
-            drawCharacter(x, 0, '#', "#FFFFFF"); // Top wall
-            drawCharacter(x, height - 1, '#', "#FFFFFF"); // Bottom wall
+            drawCharacter(x, 0, "#", "#FFFFFF"); // Top wall
+            drawCharacter(x, height - 1, "#", "#FFFFFF"); // Bottom wall
         }
 
         // Draw a single dashed separation line in the middle
         int middleY = height / 2; // Calculate the middle row
         for (int x = 0; x < width; x += 2) { // Step by 2 for dashed effect
-            drawCharacter(x, middleY, '-', "#FFFFFF");
+            drawCharacter(x, middleY, "-", "#FFFFFF");
         }
     }
 

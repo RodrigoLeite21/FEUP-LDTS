@@ -1,3 +1,4 @@
+
 package com.tg04.alienfreeway.controller.game;
 
 import com.tg04.alienfreeway.Game;
@@ -9,10 +10,14 @@ import com.tg04.alienfreeway.viewer.game.EnemyViewer;
 
 import java.io.IOException;
 import java.util.Iterator;
+import java.util.List;
+import java.util.Random;
 
 public class EnemyController extends GameController {
     private long lastUpdateTime = 0;
-    private EnemyViewer enemyViewer;
+    private final EnemyViewer enemyViewer;
+    private final Random random = new Random();
+    private static final int ENEMY_RESPAWN_INTERVAL = 3000; // 3 seconds for enemy respawn
 
     public EnemyController(Road road) {
         super(road);
@@ -23,6 +28,7 @@ public class EnemyController extends GameController {
     public void step(Game game, GUI.ACTION action, long time) {
         if (time - lastUpdateTime > 500) { // Update every 500ms
             moveEnemies();
+            checkAndRespawnEnemies(time);
             lastUpdateTime = time;
         }
     }
@@ -48,5 +54,33 @@ public class EnemyController extends GameController {
                 enemy.setPosition(newPosition); // Update position
             }
         }
+    }
+
+    private void checkAndRespawnEnemies(long time) {
+        if (getModel().getEnemies().size() < 3) { // Keep enemies always at least 3
+            respawnEnemies();
+        }
+    }
+
+    private void respawnEnemies() {
+        List<Enemy> enemies = getModel().getEnemies();
+        int spawnX = getModel().getWidth() - 1;
+        int spawnY = random.nextInt(getModel().getHeight() - 2) + 1; // Avoid walls
+
+        // Add a new random enemy type
+        int type = random.nextInt(3);
+        Enemy enemy;
+        switch (type) {
+            case 0:
+                enemy = new Enemy(spawnX, spawnY, 1, 10); // Basic Enemy
+                break;
+            case 1:
+                enemy = new Enemy(spawnX, spawnY, 2, 15); // Faster Enemy
+                break;
+            default:
+                enemy = new Enemy(spawnX, spawnY, 1, 20); // Tanky Enemy
+                break;
+        }
+        enemies.add(enemy);
     }
 }
