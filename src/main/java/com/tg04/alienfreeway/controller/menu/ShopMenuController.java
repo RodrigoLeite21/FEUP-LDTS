@@ -5,6 +5,7 @@ import com.tg04.alienfreeway.gui.GUI;
 import com.tg04.alienfreeway.model.menu.ShopMenu;
 import com.tg04.alienfreeway.model.game.elements.Player;
 import com.tg04.alienfreeway.states.GameState;
+import com.tg04.alienfreeway.states.MidGameMenuState;
 import com.tg04.alienfreeway.viewer.menu.MenuViewer;
 import com.tg04.alienfreeway.viewer.menu.ShopMenuViewer;
 
@@ -17,7 +18,7 @@ public class ShopMenuController extends MenuController {
     public ShopMenuController(ShopMenu model, Player player) {
         super(model);
         this.player = player;
-        menuViewer = new ShopMenuViewer(model);
+        this.menuViewer = new ShopMenuViewer(model);
     }
 
     @Override
@@ -25,32 +26,48 @@ public class ShopMenuController extends MenuController {
         ShopMenu menu = (ShopMenu) getModel();
         int selectedIndex = menu.getSelectedIndex();
 
+        // Weapons and Extra Life logic
         switch (selectedIndex) {
-            case 0: // Extra Life
-                if (player.getWallet() >= 150) {
-                    player.buyExtraLife();
-                    player.deductWallet(150);
-                    System.out.println("Extra Life purchased!");
-                } else {
-                    System.out.println("Not enough points for Extra Life.");
-                }
+            case 0: // Buy Weapon 1
+                buyItem(game, 100, "Weapon 1 purchased!");
                 break;
-
-            case 2: // Exit Shop
-                game.setState(game.getPrevious_previous_State()); // Return to the game
+            case 1: // Buy Weapon 2
+                buyItem(game, 200, "Weapon 2 purchased!");
                 break;
-
+            case 2: // Buy Extra Life
+                buyItem(game, 150, "Extra Life purchased!");
+                break;
             default:
                 System.out.println("Invalid option.");
+        }
+    }
+
+    private void buyItem(Game game, int cost, String successMessage) throws IOException {
+        if (player.getWallet() >= cost) {
+            player.deductWallet(cost);
+            System.out.println(successMessage);
+            game.setState(game.getPreviousState()); // Return to the game
+        } else {
+            System.out.println("Not enough coins!");
         }
     }
 
     @Override
     public void step(Game game, GUI.ACTION action, long time) throws IOException {
         switch (action) {
-            case UP: getModel().previousEntry(); break;
-            case DOWN: getModel().nextEntry(); break;
-            case SELECT: executeSelectedOption(game); break;
+            case UP:
+                getModel().previousEntry();
+                break;
+            case DOWN:
+                getModel().nextEntry();
+                break;
+            case SELECT:
+                executeSelectedOption(game);
+                break;
+            case PAUSE:
+                game.setState(new MidGameMenuState(player), false); // Do not overwrite previous state
+                break;
+
         }
     }
 
@@ -60,6 +77,5 @@ public class ShopMenuController extends MenuController {
             menuViewer.draw(gui);
         }
     }
-
-
 }
+

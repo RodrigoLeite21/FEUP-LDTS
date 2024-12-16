@@ -31,13 +31,17 @@ public class Game {
 
     }
 
-
     public void setState(State state) {
-        if (this.state != null) { // Ensure previousState gets updated
-            this.previousState = this.state;
+        setState(state, true); // Default behavior saves previous state
+    }
+
+    public void setState(State state, boolean savePrevious) {
+        if (savePrevious && this.state != null) {
+            this.previousState = this.state; // Save the previous state only if required
         }
         this.state = state;
     }
+
 
     public State getPreviousState() {
         return this.previousState;
