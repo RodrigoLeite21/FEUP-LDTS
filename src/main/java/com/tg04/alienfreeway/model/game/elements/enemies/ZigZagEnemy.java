@@ -10,7 +10,7 @@ public class ZigZagEnemy extends Enemy {
     private final Random random = new Random();
 
     public ZigZagEnemy(int x, int y) {
-        super(x, y, 3, 1, 20); // Health: 1, Speed: 1
+        super(x, y, 3, 1, 20, 2); // Health: 1, Speed: 1
         this.movingDown = random.nextBoolean(); // Randomize initial direction
     }
 
