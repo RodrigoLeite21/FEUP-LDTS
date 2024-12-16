@@ -24,8 +24,8 @@ public class GameOverMenuController extends MenuController {
     @Override
     protected void executeSelectedOption(Game game) throws IOException {
         GameOverMenu menu = (GameOverMenu) getModel();
-        if (menu.isSelectedSpecific("play again")) {
-            game.setState(new MainMenuState()); // Restart the game
+        if (menu.isSelectedSpecific("Restart")) {
+            game.setState(new GameState()); // Restart the game
         } else if (menu.isSelectedSpecific("use extra life")) {
             if(player.hasExtraLife()){
                 player.addExtraLife(); // Add extra life to the player (if it's)
