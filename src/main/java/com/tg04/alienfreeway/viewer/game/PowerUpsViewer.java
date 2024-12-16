@@ -9,7 +9,7 @@ import java.util.List;
 
 public class PowerUpsViewer extends Viewer<List<PowerUps>> {
     private static final int HUD_HEIGHT = 1;
-    private static final int LAST_LINE = 23;
+    private static final int LAST_LINE = 22;
 
     public PowerUpsViewer(List<PowerUps> powerUps) {
         super(powerUps);
