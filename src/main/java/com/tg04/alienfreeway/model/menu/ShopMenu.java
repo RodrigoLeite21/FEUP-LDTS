@@ -6,7 +6,7 @@ public class ShopMenu extends MidGameMenu {
     public ShopMenu() {
         super();
         // Add weapons and extra life to the shop menu
-        super.entries = Arrays.asList("Weapon 1 - 100 coins", "Weapon 2 - 200 coins", "Extra Life - 150 coins");
+        super.entries = Arrays.asList("Laser - 100 coins", "Missile - 200 coins", "Power Shot - 300 coins", "Extra Life - 150 coins");
     }
 
     @Override
@@ -14,7 +14,8 @@ public class ShopMenu extends MidGameMenu {
         // Allow checks for specific options if needed
         return action.equalsIgnoreCase("weapon1") ? isSelected(0) :
                 action.equalsIgnoreCase("weapon2") ? isSelected(1) :
-                        action.equalsIgnoreCase("extralife") && isSelected(2);
+                        action.equalsIgnoreCase("weapon3") ? isSelected(2) :
+                        action.equalsIgnoreCase("extralife") && isSelected(3);
     }
 }
 

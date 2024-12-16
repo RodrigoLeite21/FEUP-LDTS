@@ -2,6 +2,7 @@ package com.tg04.alienfreeway.controller.menu;
 
 import com.tg04.alienfreeway.Game;
 import com.tg04.alienfreeway.gui.GUI;
+import com.tg04.alienfreeway.model.game.elements.ShotType;
 import com.tg04.alienfreeway.model.menu.ShopMenu;
 import com.tg04.alienfreeway.model.game.elements.Player;
 import com.tg04.alienfreeway.states.GameState;
@@ -29,12 +30,18 @@ public class ShopMenuController extends MenuController {
         // Weapons and Extra Life logic
         switch (selectedIndex) {
             case 0: // Buy Weapon 1
-                buyItem(game, 100, "Weapon 1 purchased!");
+                buyItem(game, 0, "Weapon Laser purchased!");
+                player.setShotType(ShotType.LASER);
                 break;
             case 1: // Buy Weapon 2
-                buyItem(game, 200, "Weapon 2 purchased!");
+                buyItem(game, 0, "Weapon Missile purchased!");
+                player.setShotType(ShotType.MISSILE);
                 break;
-            case 2: // Buy Extra Life
+            case 2: // Buy Weapon 2
+                buyItem(game, 0, "Weapon Power Shot purchased!");
+                player.setShotType(ShotType.POWER_SHOT);
+                break;
+            case 3: // Buy Extra Life
                 buyItem(game, 150, "Extra Life purchased!");
                 break;
             default:

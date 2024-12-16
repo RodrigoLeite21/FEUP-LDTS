@@ -31,6 +31,19 @@ public class Player extends Element {
         }
     }
 
+    private ShotType currentShotType = ShotType.BULLET;
+
+    public void setShotType(ShotType newShotType) {
+        this.currentShotType = newShotType;
+    }
+
+    public Shots shoot() {
+        if (doubleShotSpeed) {
+            return new Shots(getPosition().getX() + 2, getPosition().getY(), currentShotType);
+        }
+        return new Shots(getPosition().getX() + 1, getPosition().getY(), currentShotType);
+    }
+
     public int getHealth() {
         return this.health;
     }

@@ -153,24 +153,35 @@ public class LanternaGUI implements GUI {
     @Override
     public void drawShot(Position position, ShotType shotType) {
         String color;
+        String character; // Agora character é uma String
+
         switch (shotType) {
             case BULLET:
                 color = "#FFD700"; // Gold for bullets
+                character = "-";   // Vertical bullet
                 break;
             case MISSILE:
                 color = "#FF4500"; // Orange for missiles
+                character = ">";   // Missile shape
                 break;
             case LASER:
                 color = "#00FFFF"; // Cyan for lasers
+                character = "===========";   // Laser beam
                 break;
             case POWER_SHOT:
                 color = "#FF0000"; // Red for power shots
+                character = "*";   // Power shot with star shape
                 break;
             default:
                 color = "#FFFFFF"; // Default white
+                character = "->";   // Default character
         }
-        drawCharacter(position.getX(), position.getY(), "-", color);
+
+        // Chame o método drawCharacter com uma String válida
+        drawCharacter(position.getX(), position.getY(), character, color);
     }
+
+
 
     @Override
     public void drawPowerUp(Position position, PowerUpType type) {
