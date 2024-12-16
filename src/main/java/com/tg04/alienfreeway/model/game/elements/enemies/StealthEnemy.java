@@ -8,14 +8,13 @@ public class StealthEnemy extends Enemy {
     private boolean visible;
 
     public StealthEnemy(int x, int y) {
-        super(x, y, 2, 1); // Health: 2, Speed: 1
+        super(x, y, 2, 1, 30); // Health: 2, Speed: 1, Value: 30
         this.visible = false;
     }
 
-    // Check visibility based on player's position
     public void updateVisibility(Element player) {
         int dx = Math.abs(getPosition().getX() - player.getPosition().getX());
-        this.visible = dx <= 5; // Visible if within 5 units horizontally
+        this.visible = dx <= 5;
     }
 
     public boolean isVisible() {
@@ -24,10 +23,7 @@ public class StealthEnemy extends Enemy {
 
     @Override
     public void decreaseEnemyHealth() {
-        // Only take damage if visible
-        if (visible) {
-            super.decreaseEnemyHealth();
-        }
+        if (visible) super.decreaseEnemyHealth();
     }
 
     @Override

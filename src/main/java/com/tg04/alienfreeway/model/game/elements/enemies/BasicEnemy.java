@@ -4,7 +4,7 @@ import com.tg04.alienfreeway.model.game.elements.Enemy;
 
 public class BasicEnemy extends Enemy {
     public BasicEnemy(int x, int y) {
-        super(x, y, 1, 1); // Health: 1, Speed: 1
+        super(x, y, 3, 1, 10); // Health: 3, Speed: 1, Value: 10
     }
 
     @Override

@@ -7,6 +7,7 @@ import com.tg04.alienfreeway.model.game.elements.Enemy;
 import com.tg04.alienfreeway.model.game.elements.Shots;
 import com.tg04.alienfreeway.model.game.road.Road;
 import com.tg04.alienfreeway.viewer.game.ShotsViewer;
+import com.tg04.alienfreeway.model.game.elements.Player;
 
 import java.io.IOException;
 import java.util.Iterator;
@@ -53,6 +54,7 @@ public class ShotsController extends GameController {
     private void checkCollisions() {
         Iterator<Shots> shotIterator = activeShots.iterator();
         List<Enemy> enemies = getModel().getEnemies();
+        Player player = getModel().getPlayer();
 
         while (shotIterator.hasNext()) {
             Shots shot = shotIterator.next();
@@ -65,6 +67,7 @@ public class ShotsController extends GameController {
                     hit = true;
 
                     if (enemy.getEnemyHealth() <= 0) {
+                        player.addWallet(enemy.getValue()); // Add enemy value to wallet
                         enemyIterator.remove();
                     }
                     break;
@@ -76,4 +79,5 @@ public class ShotsController extends GameController {
             }
         }
     }
+
 }

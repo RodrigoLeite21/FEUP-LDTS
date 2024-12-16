@@ -3,6 +3,8 @@ package com.tg04.alienfreeway.controller.game;
 import com.tg04.alienfreeway.Game;
 import com.tg04.alienfreeway.gui.GUI;
 import com.tg04.alienfreeway.model.Position;
+import com.tg04.alienfreeway.model.game.elements.Enemy;
+import com.tg04.alienfreeway.model.game.elements.Player;
 import com.tg04.alienfreeway.model.game.elements.PowerUpType;
 import com.tg04.alienfreeway.model.game.elements.PowerUps;
 import com.tg04.alienfreeway.model.game.road.Road;
@@ -58,21 +60,48 @@ public class PowerUpsController extends GameController {
         Iterator<PowerUps> iterator = getModel().getPowerUps().iterator();
         while (iterator.hasNext()) {
             PowerUps powerUp = iterator.next();
-            Position newPosition = new Position(powerUp.getPosition().getX() - 1, powerUp.getPosition().getY()); // Move left
 
+            // Move the power-up left
+            Position newPosition = new Position(powerUp.getPosition().getX() - 1, powerUp.getPosition().getY());
             if (newPosition.getX() < 0) {
-                iterator.remove(); // Remove PowerUps that go off the screen
-            } else {
-                powerUp.setPosition(newPosition);
+                iterator.remove(); // Remove off-screen power-ups
+                continue;
             }
+            powerUp.setPosition(newPosition);
 
             // Check for collision with the player
             if (getModel().getPlayer().getPosition().equals(powerUp.getPosition())) {
-                getModel().getPlayer().activatePowerUp(powerUp.getType(), powerUp.getDuration());
+                applyPowerUp(powerUp.getType());
                 iterator.remove();
             }
         }
     }
+
+    private void applyPowerUp(PowerUpType type) {
+        Player player = getModel().getPlayer();
+
+        switch (type) {
+            case DOUBLE_SHOT_SPEED:
+                player.activatePowerUp(PowerUpType.DOUBLE_SHOT_SPEED, 10);
+                break;
+            case TEMPORARY_IMMUNITY:
+                player.activatePowerUp(PowerUpType.TEMPORARY_IMMUNITY, 10);
+                break;
+            case DOUBLE_MONEY:
+                player.activatePowerUp(PowerUpType.DOUBLE_MONEY, 10);
+                break;
+            case SLOW_ENEMIES:
+                slowDownEnemies();
+                break;
+        }
+    }
+
+    private void slowDownEnemies() {
+        for (Enemy enemy : getModel().getEnemies()) {
+            enemy.setSpeed(Math.max(1, enemy.getSpeed() - 1)); // Reduce speed, but don't go below 1
+        }
+    }
+
 
     private void spawnPowerUps(long time) {
         if (time - lastPowerUpSpawnTime >= 10000) { // Spawn every 10 seconds

@@ -201,6 +201,14 @@ public class LanternaGUI implements GUI {
                 color = "#00FF00"; // Green for Double Money
                 symbol = "CASH";      // '$' for Money
                 break;
+            case SLOW_ENEMIES:
+                color = "#808080"; // Gray for Slow Enemies
+                symbol = "SLOW";      // 'S' for Slow
+                break;
+            case FULL_HEALTH:
+                color = "#FF0000"; // Red for Full Health
+                symbol = "HEAL";      // 'H' for Health
+                break;
             default:
                 color = "#FFFFFF"; // White as fallback
                 symbol = "??";

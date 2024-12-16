@@ -3,15 +3,18 @@ package com.tg04.alienfreeway.model.game.elements;
 public class Player extends Element {
     private int health;
     private int wallet;
+
     private boolean extra_life = false;
 
     private boolean doubleShotSpeed = false;
     private boolean temporaryImmunity = false;
     private boolean doubleMoney = false;
+    private boolean slowEnemies = false; // New flag for slowing enemies
 
     private int doubleShotTimer = 0;
     private int immunityTimer = 0;
     private int doubleMoneyTimer = 0;
+    private int slowEnemiesTimer = 0;
 
     public Player(int x, int y) {
         super(x, y);
@@ -19,11 +22,6 @@ public class Player extends Element {
         this.wallet = 0;
     }
 
-    public void decreaseHealth() {
-        if (!temporaryImmunity) {
-            this.health--;
-        }
-    }
 
     public void decreaseHealth(int x) {
         if (!temporaryImmunity) {
@@ -59,12 +57,9 @@ public class Player extends Element {
         return wallet;
     }
 
-    public void addWallet(int x) {
-        if (doubleMoney) {
-            this.wallet += x * 2; // Double money effect
-        } else {
-            this.wallet += x;
-        }
+    public void addWallet(int amount) {
+        if (doubleMoney) this.wallet += amount * 2; // Double money effect
+        else this.wallet += amount;
     }
 
     public void deductWallet(int x) {
@@ -102,6 +97,13 @@ public class Player extends Element {
                 doubleMoney = true;
                 doubleMoneyTimer = duration;
                 break;
+            case SLOW_ENEMIES:
+                slowEnemies = true;
+                slowEnemiesTimer = duration;
+                break;
+            case FULL_HEALTH:
+                this.health = 10; // Restore full health
+                break;
         }
     }
 
@@ -109,6 +111,7 @@ public class Player extends Element {
         if (doubleShotSpeed && --doubleShotTimer <= 0) doubleShotSpeed = false;
         if (temporaryImmunity && --immunityTimer <= 0) temporaryImmunity = false;
         if (doubleMoney && --doubleMoneyTimer <= 0) doubleMoney = false;
+        if (slowEnemies && --slowEnemiesTimer <= 0) slowEnemies = false;
     }
 
     public boolean hasDoubleShotSpeed() {
@@ -121,5 +124,9 @@ public class Player extends Element {
 
     public boolean hasDoubleMoney() {
         return doubleMoney;
+    }
+
+    public boolean hasSlowEnemies() {
+        return slowEnemies;
     }
 }

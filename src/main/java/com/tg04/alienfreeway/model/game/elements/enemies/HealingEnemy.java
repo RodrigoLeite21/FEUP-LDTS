@@ -5,7 +5,8 @@ import com.tg04.alienfreeway.model.game.elements.Enemy;
 public class HealingEnemy extends Enemy {
     private int heal_rate;
     public HealingEnemy(int x, int y) {
-        super(x, y, 5, 2);
+        super(x, y, 4, 1, 25); // Health: 4, Speed: 1, Value: 25
+
         this.heal_rate = 1;
     }
 
