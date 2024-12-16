@@ -29,17 +29,20 @@ public class ShopMenuController extends MenuController {
 
         // Weapons and Extra Life logic
         switch (selectedIndex) {
-            case 0: // Buy Weapon 1
-                buyItem(game, 1000, "Weapon Laser purchased!");
-                player.setShotType(ShotType.LASER);
+            case 0: // Buy Weapon Laser
+                if (buyItem(game, 1000, "Weapon Laser purchased!")) {
+                    player.setShotType(ShotType.LASER);
+                }
                 break;
-            case 1: // Buy Weapon 2
-                buyItem(game, 500, "Weapon Missile purchased!");
-                player.setShotType(ShotType.MISSILE);
+            case 1: // Buy Weapon Missile
+                if (buyItem(game, 500, "Weapon Missile purchased!")) {
+                    player.setShotType(ShotType.MISSILE);
+                }
                 break;
-            case 2: // Buy Weapon 2
-                buyItem(game, 200, "Weapon Power Shot purchased!");
-                player.setShotType(ShotType.POWER_SHOT);
+            case 2: // Buy Weapon Power Shot
+                if (buyItem(game, 200, "Weapon Power Shot purchased!")) {
+                    player.setShotType(ShotType.POWER_SHOT);
+                }
                 break;
             case 3: // Buy Extra Life
                 buyItem(game, 10000, "Extra Life purchased!");
@@ -49,13 +52,15 @@ public class ShopMenuController extends MenuController {
         }
     }
 
-    private void buyItem(Game game, int cost, String successMessage) throws IOException {
+    private boolean buyItem(Game game, int cost, String successMessage) throws IOException {
         if (player.getWallet() >= cost) {
             player.deductWallet(cost);
             System.out.println(successMessage);
             game.setState(game.getPreviousState()); // Return to the game
+            return true; // Successful purchase
         } else {
             System.out.println("Not enough coins!");
+            return false; // Failed purchase
         }
     }
 
