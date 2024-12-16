@@ -9,6 +9,8 @@ import java.util.List;
 
 public class PowerUpsViewer extends Viewer<List<PowerUps>> {
     private static final int HUD_HEIGHT = 1;
+    private static final int LAST_LINE = 22;
+
     public PowerUpsViewer(List<PowerUps> powerUps) {
         super(powerUps);
     }
@@ -16,7 +18,8 @@ public class PowerUpsViewer extends Viewer<List<PowerUps>> {
     @Override
     protected void drawElements(GUI gui) {
         for (PowerUps powerUp : getModel()) {
-            if (powerUp.getPosition().getY() > HUD_HEIGHT) { // Avoid drawing in the HUD area
+            int y = powerUp.getPosition().getY();
+            if (y > HUD_HEIGHT && y < LAST_LINE) { // Avoid drawing in the HUD area and the last line
                 gui.drawPowerUp(powerUp.getPosition(), powerUp.getType());
             }
         }
