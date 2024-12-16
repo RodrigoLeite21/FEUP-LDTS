@@ -177,7 +177,7 @@ public class LanternaGUI implements GUI {
                 character = "->";   // Default character
         }
 
-        // Chame o método drawCharacter com uma String válida
+        // Chame o metodo drawCharacter com uma String válida
         drawCharacter(position.getX(), position.getY(), character, color);
     }
 

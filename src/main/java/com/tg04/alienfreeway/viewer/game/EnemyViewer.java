@@ -11,10 +11,14 @@ public class EnemyViewer extends Viewer<List<Enemy>> {
         super(enemies);
     }
 
+
+
     @Override
     protected void drawElements(GUI gui) {
         for (Enemy enemy : getModel()) {
-            gui.drawEnemy(enemy.getPosition(), enemy);
+            if (enemy.getPosition().getY() > 1) {
+                gui.drawEnemy(enemy.getPosition(), enemy);
+            }
         }
     }
 }
