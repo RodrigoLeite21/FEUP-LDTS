@@ -11,6 +11,7 @@ import com.tg04.alienfreeway.model.game.road.Road;
 import com.tg04.alienfreeway.viewer.game.EnemyViewer;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
@@ -79,19 +80,23 @@ public class EnemyController extends GameController {
 
     private void checkCollisions() {
         Player player = getModel().getPlayer();
-        Iterator<Enemy> iterator = getModel().getEnemies().iterator();
+        List<Enemy> currentEnemies = new ArrayList<>(getModel().getEnemies()); // Create a copy of the list
+        List<Enemy> enemiesToRemove = new ArrayList<>(); // Track enemies to remove
 
-        while (iterator.hasNext()) {
-            Enemy enemy = iterator.next();
-
+        for (Enemy enemy : currentEnemies) {
             // Check for collision (same position)
             if (player.getPosition().equals(enemy.getPosition())) {
                 player.decreaseHealth(enemy.getDamage()); // Player takes damage
-                iterator.remove(); // Remove the enemy after collision
+                enemiesToRemove.add(enemy); // Mark enemy for removal
                 System.out.println("Collision detected! Player health: " + player.getHealth());
             }
         }
+
+        // Safely remove all colliding enemies
+        getModel().getEnemies().removeAll(enemiesToRemove);
     }
+
+
 
     private void spawnEnemyWave(long time) {
         if (time - lastWaveTime > WAVE_INTERVAL) {

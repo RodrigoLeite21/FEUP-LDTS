@@ -24,4 +24,3 @@ public class EnemyViewer extends Viewer<List<Enemy>> {
         }
     }
 }
-
