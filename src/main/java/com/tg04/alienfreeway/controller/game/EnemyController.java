@@ -5,11 +5,13 @@ import com.tg04.alienfreeway.Game;
 import com.tg04.alienfreeway.gui.GUI;
 import com.tg04.alienfreeway.model.Position;
 import com.tg04.alienfreeway.model.game.elements.Enemy;
+import com.tg04.alienfreeway.model.game.elements.Player;
 import com.tg04.alienfreeway.model.game.elements.enemies.*;
 import com.tg04.alienfreeway.model.game.road.Road;
 import com.tg04.alienfreeway.viewer.game.EnemyViewer;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
@@ -35,7 +37,7 @@ public class EnemyController extends GameController {
     public void step(Game game, GUI.ACTION action, long time) {
         if (time - lastUpdateTime > 500) { // Update enemies every 500ms
             moveEnemies();
-            checkAndRespawnEnemies();
+            checkCollisions();
             spawnEnemyWave(time);
             spawnSpecialEnemy(time);
             lastUpdateTime = time;
@@ -76,16 +78,25 @@ public class EnemyController extends GameController {
         }
     }
 
-    private void checkAndRespawnEnemies() {
-        List<Enemy> enemies = getModel().getEnemies();
+    private void checkCollisions() {
+        Player player = getModel().getPlayer();
+        List<Enemy> currentEnemies = new ArrayList<>(getModel().getEnemies()); // Create a copy of the list
+        List<Enemy> enemiesToRemove = new ArrayList<>(); // Track enemies to remove
 
-        // Ensure at least 3 enemies at all times
-        while (enemies.size() < 3) {
-            int spawnX = getModel().getWidth() - 1;
-            int spawnY = random.nextInt(getModel().getHeight() - 2) + 1; // Avoid walls
-            enemies.add(new BasicEnemy(spawnX, spawnY));
+        for (Enemy enemy : currentEnemies) {
+            // Check for collision (same position)
+            if (player.getPosition().equals(enemy.getPosition())) {
+                player.decreaseHealth(enemy.getDamage()); // Player takes damage
+                enemiesToRemove.add(enemy); // Mark enemy for removal
+                System.out.println("Collision detected! Player health: " + player.getHealth());
+            }
         }
+
+        // Safely remove all colliding enemies
+        getModel().getEnemies().removeAll(enemiesToRemove);
     }
+
+
 
     private void spawnEnemyWave(long time) {
         if (time - lastWaveTime > WAVE_INTERVAL) {
