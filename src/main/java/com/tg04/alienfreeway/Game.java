@@ -33,14 +33,11 @@ public class Game {
 
 
     public void setState(State state) {
-        if (state instanceof GameState) {
-            previous_previous_State = previousState;
-            previousState = this.state;
+        if (this.state != null) { // Ensure previousState gets updated
+            this.previousState = this.state;
         }
         this.state = state;
     }
-
-
 
     public State getPreviousState() {
         return this.previousState;

@@ -24,7 +24,11 @@ public class MidGameMenuController extends MenuController {
     protected void executeSelectedOption(Game game) throws IOException {
         MidGameMenu menu = (MidGameMenu) getModel();
         if (menu.isSelectedSpecific("resume")) {
-            game.setState(game.getPreviousState()); // Resume the game
+            if (game.getPreviousState() != null) {
+                game.setState(game.getPreviousState());
+            } else {
+                System.out.println("No previous state set!");
+            }
         } else if (menu.isSelectedSpecific("shop")) {
             game.setState(new ShopMenuState(player)); // Transition to Shop menu
         } else if (menu.isSelectedSpecific("quit")) {
