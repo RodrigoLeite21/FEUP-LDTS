@@ -1,7 +1,5 @@
 package com.tg04.alienfreeway;
 
-
-
 import com.tg04.alienfreeway.gui.LanternaGUI;
 import com.tg04.alienfreeway.states.GameState;
 import com.tg04.alienfreeway.states.MainMenuState;

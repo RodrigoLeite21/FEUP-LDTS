@@ -20,6 +20,7 @@ public class GameOverState implements State {
     public void step(Game game, GUI gui, long time) throws IOException {
         GUI.ACTION action = gui.getNextAction();
         gameOverMenuController.step(game, action, time);
+        gui.clear();
         gameOverMenuController.render(gui);
     }
 
