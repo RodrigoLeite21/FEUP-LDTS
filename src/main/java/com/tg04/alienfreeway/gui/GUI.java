@@ -4,10 +4,8 @@ import com.tg04.alienfreeway.model.Position;
 import com.tg04.alienfreeway.model.game.elements.Enemy;
 import com.tg04.alienfreeway.model.game.elements.PowerUpType;
 import com.tg04.alienfreeway.model.game.elements.ShotType;
-import com.tg04.alienfreeway.model.game.elements.Wall;
 
 import java.io.IOException;
-import java.util.List;
 
 public interface GUI {
     ACTION getNextAction() throws IOException;
@@ -29,7 +27,7 @@ public interface GUI {
 
     void close() throws IOException;
 
-    void drawBackground(int width, int height);
+    void drawBackground(int width, int height, int health, int wallet);
 
     enum ACTION {UP, RIGHT, DOWN, LEFT, NONE, PAUSE, QUIT, SELECT}
 }

@@ -49,6 +49,7 @@ public class GameOverMenuController extends MenuController {
     public void render(GUI gui) throws IOException {
         if (menuViewer != null) {
             menuViewer.draw(gui);
+
         }
     }
 

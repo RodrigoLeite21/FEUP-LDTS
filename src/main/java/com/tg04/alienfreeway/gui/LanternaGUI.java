@@ -210,12 +210,18 @@ public class LanternaGUI implements GUI {
     }
 
 
-    public void drawBackground(int width, int height) {
+    @Override
+    public void drawBackground(int width, int height, int health, int wallet) {
         // Draw top and bottom walls
         for (int x = 0; x < width; x++) {
             drawCharacter(x, 0, "#", "#FFFFFF"); // Top wall
             drawCharacter(x, height - 1, "#", "#FFFFFF"); // Bottom wall
         }
+
+        // Display player stats on the top row
+        drawText(new Position(2, 1), "Health: " + health, "#FF0000");   // Health in red
+        drawText(new Position(20, 1), "Wallet: " + wallet, "#00FF00");  // Wallet in green
+
 
         // Draw a single dashed separation line in the middle
         int middleY = height / 2; // Calculate the middle row
@@ -223,6 +229,8 @@ public class LanternaGUI implements GUI {
             drawCharacter(x, middleY, "-", "#FFFFFF");
         }
     }
+
+
 
 
 
