@@ -18,7 +18,7 @@ public class PlayerController extends GameController {
     private long lastShotTime;
     private final List<Shots> activeShots;
     private final List<PowerUps> powerUpsList;
-    private static final long DEFAULT_SHOT_COOLDOWN = 500; // Default cooldown for firing bullets
+    private static final long DEFAULT_SHOT_COOLDOWN = 100; // Default cooldown for firing bullets
     private PlayerViewer playerViewer;
 
     public PlayerController(Road road) {

@@ -1,6 +1,7 @@
 package com.tg04.alienfreeway.gui;
 
 import com.tg04.alienfreeway.model.Position;
+import com.tg04.alienfreeway.model.game.elements.Enemy;
 import com.tg04.alienfreeway.model.game.elements.PowerUpType;
 import com.tg04.alienfreeway.model.game.elements.ShotType;
 import com.tg04.alienfreeway.model.game.elements.Wall;
@@ -13,7 +14,8 @@ public interface GUI {
 
     void drawPlayer(Position position);
 
-    void drawEnemy(Position position);
+    void drawEnemy(Position position, Enemy enemy);
+
 
     void drawText(Position position, String text, String color);
 

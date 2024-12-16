@@ -1,10 +1,11 @@
-
+// Refactored EnemyController: Supports continuous special enemy spawning and waves of basic enemies
 package com.tg04.alienfreeway.controller.game;
 
 import com.tg04.alienfreeway.Game;
 import com.tg04.alienfreeway.gui.GUI;
 import com.tg04.alienfreeway.model.Position;
 import com.tg04.alienfreeway.model.game.elements.Enemy;
+import com.tg04.alienfreeway.model.game.elements.enemies.*;
 import com.tg04.alienfreeway.model.game.road.Road;
 import com.tg04.alienfreeway.viewer.game.EnemyViewer;
 
@@ -15,9 +16,15 @@ import java.util.Random;
 
 public class EnemyController extends GameController {
     private long lastUpdateTime = 0;
+    private long lastWaveTime = 0;
+    private long lastSpecialEnemySpawnTime = 0;
+
+    private static final int ENEMY_RESPAWN_INTERVAL = 3000; // 3 seconds for respawn logic
+    private static final int WAVE_INTERVAL = 20000; // 20 seconds for waves
+    private static final int SPECIAL_ENEMY_SPAWN_INTERVAL = 5000; // 7 seconds for special enemy spawn
+
     private final EnemyViewer enemyViewer;
     private final Random random = new Random();
-    private static final int ENEMY_RESPAWN_INTERVAL = 3000; // 3 seconds for enemy respawn
 
     public EnemyController(Road road) {
         super(road);
@@ -26,9 +33,11 @@ public class EnemyController extends GameController {
 
     @Override
     public void step(Game game, GUI.ACTION action, long time) {
-        if (time - lastUpdateTime > 500) { // Update every 500ms
+        if (time - lastUpdateTime > 500) { // Update enemies every 500ms
             moveEnemies();
-            checkAndRespawnEnemies(time);
+            checkAndRespawnEnemies();
+            spawnEnemyWave(time);
+            spawnSpecialEnemy(time);
             lastUpdateTime = time;
         }
     }
@@ -40,47 +49,99 @@ public class EnemyController extends GameController {
 
     private void moveEnemies() {
         Iterator<Enemy> iterator = getModel().getEnemies().iterator();
-
         while (iterator.hasNext()) {
             Enemy enemy = iterator.next();
-            Position newPosition = new Position(
-                    enemy.getPosition().getX() - enemy.getSpeed(), // Move left by speed
-                    enemy.getPosition().getY()
-            );
+            Position currentPosition = enemy.getPosition();
+            Position newPosition;
 
-            if (newPosition.getX() < 0) {
-                iterator.remove(); // Remove enemy if it goes off-screen
+            // Specialized movement for ZigZagEnemy
+            if (enemy instanceof ZigZagEnemy) {
+                ((ZigZagEnemy) enemy).moveZigZag();
+                newPosition = enemy.getPosition();
             } else {
-                enemy.setPosition(newPosition); // Update position
+                newPosition = new Position(currentPosition.getX() - enemy.getSpeed(), currentPosition.getY());
+            }
+
+            // Remove enemy if it moves off-screen
+            if (newPosition.getX() < 0) {
+                iterator.remove();
+            } else {
+                enemy.setPosition(newPosition);
+            }
+
+            // Update visibility for StealthEnemy
+            if (enemy instanceof StealthEnemy) {
+                ((StealthEnemy) enemy).updateVisibility(getModel().getPlayer());
             }
         }
     }
 
-    private void checkAndRespawnEnemies(long time) {
-        if (getModel().getEnemies().size() < 3) { // Keep enemies always at least 3
-            respawnEnemies();
+    private void checkAndRespawnEnemies() {
+        List<Enemy> enemies = getModel().getEnemies();
+
+        // Ensure at least 3 enemies at all times
+        while (enemies.size() < 3) {
+            int spawnX = getModel().getWidth() - 1;
+            int spawnY = random.nextInt(getModel().getHeight() - 2) + 1; // Avoid walls
+            enemies.add(new BasicEnemy(spawnX, spawnY));
         }
     }
 
-    private void respawnEnemies() {
-        List<Enemy> enemies = getModel().getEnemies();
-        int spawnX = getModel().getWidth() - 1;
-        int spawnY = random.nextInt(getModel().getHeight() - 2) + 1; // Avoid walls
+    private void spawnEnemyWave(long time) {
+        if (time - lastWaveTime > WAVE_INTERVAL) {
+            List<Enemy> enemies = getModel().getEnemies();
+            int spawnX = getModel().getWidth() - 1;
 
-        // Add a new random enemy type
-        int type = random.nextInt(3);
+            // Spawn a wave of BasicEnemies across the road
+            for (int y = 1; y < getModel().getHeight() - 1; y++) {
+                enemies.add(new BasicEnemy(spawnX, y));
+            }
+
+            lastWaveTime = time;
+        }
+    }
+
+    private void spawnSpecialEnemy(long time) {
+        if (time - lastSpecialEnemySpawnTime > SPECIAL_ENEMY_SPAWN_INTERVAL) {
+            List<Enemy> enemies = getModel().getEnemies();
+
+            int spawnX = getModel().getWidth() - 1;
+            int spawnY = random.nextInt(getModel().getHeight() - 2) + 1;
+
+            // Randomly generate any type of enemy, including BasicEnemy
+            Enemy enemy = generateRandomEnemy(spawnX, spawnY);
+            enemies.add(enemy);
+
+            lastSpecialEnemySpawnTime = time;
+        }
+    }
+
+    private Enemy generateRandomEnemy(int x, int y) {
+        int type = random.nextInt(6); // Now includes 6 types, BasicEnemy + 5 special types
         Enemy enemy;
         switch (type) {
             case 0:
-                enemy = new Enemy(spawnX, spawnY, 1, 10); // Basic Enemy
+                enemy = new BasicEnemy(x, y);
                 break;
             case 1:
-                enemy = new Enemy(spawnX, spawnY, 2, 15); // Faster Enemy
+                enemy = new ArmoredEnemy(x, y);
+                break;
+            case 2:
+                enemy = new FastEnemy(x, y);
+                break;
+            case 3:
+                enemy = new HealingEnemy(x, y);
+                break;
+            case 4:
+                enemy = new StealthEnemy(x, y);
+                break;
+            case 5:
+                enemy = new ZigZagEnemy(x, y);
                 break;
             default:
-                enemy = new Enemy(spawnX, spawnY, 1, 20); // Tanky Enemy
+                enemy = new BasicEnemy(x, y); // Fallback
                 break;
         }
-        enemies.add(enemy);
+        return enemy;
     }
 }

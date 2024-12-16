@@ -11,8 +11,10 @@ import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
 import com.googlecode.lanterna.terminal.swing.AWTTerminalFontConfiguration;
+import com.tg04.alienfreeway.model.game.elements.Enemy;
 import com.tg04.alienfreeway.model.game.elements.PowerUpType;
 import com.tg04.alienfreeway.model.game.elements.ShotType;
+import com.tg04.alienfreeway.model.game.elements.enemies.*;
 
 import java.awt.*;
 import java.io.File;
@@ -87,13 +89,50 @@ public class LanternaGUI implements GUI {
 
     @Override
     public void drawPlayer(Position position) {
-        drawCharacter(position.getX(), position.getY(), "[8=8]", "#FFD700");
+        drawCharacter(position.getX(), position.getY(), ">8]", "#FFD700");
     }
 
     @Override
-    public void drawEnemy(Position position) {
-        drawCharacter(position.getX(), position.getY(), "@", "#CC0000");
+    public void drawEnemy(Position position, Enemy enemy) {
+        String color = getColorForEnemy(enemy);
+        String symbol = getSymbolForEnemy(enemy);
+
+        drawCharacter(position.getX(), position.getY(), symbol, color);
     }
+    private String getColorForEnemy(Enemy enemy) {
+        if (enemy instanceof BasicEnemy) {
+            return "#FF0000"; // Red for BasicEnemy
+        } else if (enemy instanceof ArmoredEnemy) {
+            return "#808080"; // Gray for ArmoredEnemy
+        } else if (enemy instanceof FastEnemy) {
+            return "#FFA500"; // Orange for FastEnemy
+        } else if (enemy instanceof HealingEnemy) {
+            return "#00FF00"; // Green for HealingEnemy
+        } else if (enemy instanceof StealthEnemy) {
+            return ((StealthEnemy) enemy).isVisible() ? "#8A2BE2" : "#000000"; // Purple if visible, black otherwise
+        } else if (enemy instanceof ZigZagEnemy) {
+            return "#00FFFF"; // Cyan for ZigZagEnemy
+        }
+        return "#FFFFFF"; // Default white
+    }
+
+    private String getSymbolForEnemy(Enemy enemy) {
+        if (enemy instanceof BasicEnemy) {
+            return "@"; // Basic Enemy
+        } else if (enemy instanceof ArmoredEnemy) {
+            return "&"; // Armored Enemy
+        } else if (enemy instanceof FastEnemy) {
+            return "<"; // Fast Enemy
+        } else if (enemy instanceof HealingEnemy) {
+            return "+"; // Healing Enemy
+        } else if (enemy instanceof StealthEnemy) {
+            return "~"; // Stealth Enemy
+        } else if (enemy instanceof ZigZagEnemy) {
+            return "$"; // ZigZag Enemy
+        }
+        return "?"; // Default fallback
+    }
+
 
     @Override
     public void drawText(Position position, String text, String color) {
@@ -136,24 +175,24 @@ public class LanternaGUI implements GUI {
     @Override
     public void drawPowerUp(Position position, PowerUpType type) {
         String color;
-        char symbol;
+        String symbol;
 
         switch (type) {
             case DOUBLE_SHOT_SPEED:
                 color = "#00FFFF"; // Cyan for Double Shot Speed
-                symbol = 'S';      // 'S' for Speed
+                symbol = "SHOT";      // 'S' for Speed
                 break;
             case TEMPORARY_IMMUNITY:
                 color = "#FFD700"; // Gold for Temporary Immunity
-                symbol = 'I';      // 'I' for Immunity
+                symbol = "IMUN";      // 'I' for Immunity
                 break;
             case DOUBLE_MONEY:
                 color = "#00FF00"; // Green for Double Money
-                symbol = '$';      // '$' for Money
+                symbol = "CASH";      // '$' for Money
                 break;
             default:
                 color = "#FFFFFF"; // White as fallback
-                symbol = '?';
+                symbol = "??";
         }
 
         drawCharacter(position.getX(), position.getY(), String.valueOf(symbol), color);

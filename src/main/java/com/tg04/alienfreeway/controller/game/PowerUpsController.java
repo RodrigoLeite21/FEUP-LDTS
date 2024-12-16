@@ -75,7 +75,7 @@ public class PowerUpsController extends GameController {
     }
 
     private void spawnPowerUps(long time) {
-        if (time - lastPowerUpSpawnTime >= 5000) { // Spawn every 5 seconds
+        if (time - lastPowerUpSpawnTime >= 10000) { // Spawn every 10 seconds
             int spawnX = getModel().getWidth() - 1; // Rightmost X position
             int spawnY = random.nextInt(getModel().getHeight() - 2) + 1; // Random Y position (avoiding walls)
             PowerUpType type = PowerUpType.values()[random.nextInt(PowerUpType.values().length)];

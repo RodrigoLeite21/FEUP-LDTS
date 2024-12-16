@@ -2,7 +2,6 @@ package com.tg04.alienfreeway.viewer.game;
 
 import com.tg04.alienfreeway.gui.GUI;
 import com.tg04.alienfreeway.model.game.elements.Enemy;
-import com.tg04.alienfreeway.model.game.road.Road;
 import com.tg04.alienfreeway.viewer.Viewer;
 
 import java.util.List;
@@ -15,7 +14,8 @@ public class EnemyViewer extends Viewer<List<Enemy>> {
     @Override
     protected void drawElements(GUI gui) {
         for (Enemy enemy : getModel()) {
-            gui.drawEnemy(enemy.getPosition());
+            gui.drawEnemy(enemy.getPosition(), enemy);
         }
     }
 }
+
