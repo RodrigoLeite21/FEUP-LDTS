@@ -244,6 +244,28 @@ public class LanternaGUI implements GUI {
     }
 
 
+    @Override
+    public void drawTitle(Position position, String title, String color1, String color2) {
+        TextGraphics tg = screen.newTextGraphics();
+        int x = position.getX();
+        int y = position.getY();
+
+        // Split the title into three parts: before "FREE", "FREE", and after "FREE"
+        String[] parts = title.split("FREE", 2);
+
+        // Draw the first part (e.g., "[ ALIEN ")
+        tg.setForegroundColor(TextColor.Factory.fromString(color1));
+        tg.putString(x, y, parts[0]);
+
+        // Draw "FREE" in the second color
+        tg.setForegroundColor(TextColor.Factory.fromString(color2));
+        tg.putString(x + parts[0].length(), y, "FREE");
+
+        // Draw the remaining part (e.g., " WAY ]") in the first color
+        tg.setForegroundColor(TextColor.Factory.fromString(color1));
+        tg.putString(x + parts[0].length() + "FREE".length(), y, " WAY ]");
+    }
+
 
 
 

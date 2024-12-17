@@ -21,6 +21,8 @@ public interface GUI {
 
     void drawPowerUp(Position position, PowerUpType type);
 
+    void drawTitle(Position position,String title, String color1, String color2);
+
     void clear();
 
     void refresh() throws IOException;
