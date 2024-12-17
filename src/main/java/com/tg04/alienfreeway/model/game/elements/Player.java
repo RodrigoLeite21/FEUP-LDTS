@@ -74,6 +74,7 @@ public class Player extends Element {
         return new Shots(getPosition().getX() + shotSpeed, getPosition().getY(), currentShotType);
     }
 
+
     public int getHealth() {
         return this.health;
     }

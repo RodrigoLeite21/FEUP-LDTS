@@ -14,20 +14,26 @@ public class MenuViewer extends Viewer<Menu> {
     }
 
     @Override
+
     protected void drawElements(GUI gui) {
         Menu menu = getModel();
-        int y = 3; // Start drawing menu below the title
 
-        // Draw the title
-        gui.drawText(new Position(10, y), title, "#FF0000"); // Title in red
-        y += 3;
+        // Centered positions
+        int centerX = 30; // Adjust based on screen width
+        int centerY = 5;
 
-        // Draw menu options
+        // Draw the title with two colors
+        gui.drawTitle(new Position(centerX, centerY), "[ ALIEN FREE WAY ]", "#FFFFFF", "#FF0000");
+
+        // Draw menu options below
+        int y = centerY + 4; // Spacing after title
         for (int i = 0; i < menu.getNumberEntries(); i++) {
             String option = menu.getEntry(i);
-            String color = menu.isSelected(i) ? "#FFFF00" : "#FFFFFF"; // Highlight selected option
-            gui.drawText(new Position(12, y), (menu.isSelected(i) ? "-> " : "   ") + option, color);
-            y += 2; // Space out options vertically
+            String color = menu.isSelected(i) ? "#FF0000" : "#AAAAAA";
+            gui.drawText(new Position(centerX + 5, y), (menu.isSelected(i) ? "-> " : "   ") + option, color);
+            y += 2;
         }
     }
+
 }
+
