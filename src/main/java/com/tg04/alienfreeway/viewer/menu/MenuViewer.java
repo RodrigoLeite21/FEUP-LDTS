@@ -30,10 +30,9 @@ public class MenuViewer extends Viewer<Menu> {
         for (int i = 0; i < menu.getNumberEntries(); i++) {
             String option = menu.getEntry(i);
             String color = menu.isSelected(i) ? "#FF0000" : "#AAAAAA";
-            gui.drawText(new Position(centerX + 5, y), (menu.isSelected(i) ? "-> " : "   ") + option, color);
+            gui.drawText(new Position(centerX, y), (menu.isSelected(i) ? "-> " : "   ") + option, color);
             y += 2;
         }
     }
-
 }
 
