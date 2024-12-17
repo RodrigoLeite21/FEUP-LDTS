@@ -90,6 +90,11 @@ public class PlayerController extends GameController {
         }
     }
 
+    private void updateScore() {
+        Player player = getModel().getPlayer();
+        player.setScore(player.getScore() + 1);
+    }
+
     public List<Shots> getActiveShots() {
         return activeShots;
     }
@@ -104,6 +109,7 @@ public class PlayerController extends GameController {
                 movePlayerDown();
                 break;
         }
+        updateScore();
         fireShots(time); // Continuously fire shots
         checkPowerUpCollision(); // Check and apply collected power-ups
         getModel().getPlayer().updatePowerUpTimers(); // Ensure timers are updated

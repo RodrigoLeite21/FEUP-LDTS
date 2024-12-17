@@ -16,12 +16,22 @@ public class Player extends Element {
     private int doubleMoneyTimer = 0;
     private int slowEnemiesTimer = 0;
 
+    private int score;
 
 
     public Player(int x, int y) {
         super(x, y);
         this.health = 1;
         this.wallet = 0;
+        this.score = 0;
+    }
+
+    public int getScore(){
+        return score;
+    }
+
+    public void setScore(int highScore){
+        this.score = highScore;
     }
 
 
