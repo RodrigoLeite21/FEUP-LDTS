@@ -130,7 +130,11 @@ public class Player extends Element {
                 System.out.println("Power-Up: SLOW ENEMIES Activated!");
                 break;
             case HEAL:
-                this.health = 10;
+                int new_health = health + health/2;
+                if(new_health >= 10) {
+                    this.health = 10;
+                }
+                this.health += getHealth()/2;
                 System.out.println("Power-Up: FULL HEALTH Restored to Full Health!");
                 break;
         }

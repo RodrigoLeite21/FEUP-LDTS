@@ -106,7 +106,12 @@ public class PowerUpsController extends GameController {
                 System.out.println("Power-Up: SLOW ENEMIES Activated");
                 break;
             case HEAL:
-                player.setHealth(10); // Instantly restores health
+                int new_health = player.getHealth() + player.getHealth()/2;
+                if (new_health >= 10) {
+                    player.setHealth(10);
+                    break;
+                }
+                player.setHealth(player.getHealth() + player.getHealth()/2); // Instantly restores health
                 System.out.println("Power-Up: FULL HEALTH Restored Player's Health to 10");
                 break;
             default:

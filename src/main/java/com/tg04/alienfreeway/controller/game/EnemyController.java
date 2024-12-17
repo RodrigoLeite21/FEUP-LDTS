@@ -21,8 +21,8 @@ public class EnemyController extends GameController {
     private long lastWaveTime = 0;
     private long lastSpecialEnemySpawnTime = 0;
 
-    private static final int ENEMY_RESPAWN_INTERVAL = 3000; // 3 seconds for respawn logic
-    private static final int WAVE_INTERVAL = 20000; // 20 seconds for waves
+
+    private static final int WAVE_INTERVAL = 10000; // 20 seconds for waves
     private static final int SPECIAL_ENEMY_SPAWN_INTERVAL = 100; // 7 seconds for special enemy spawn
 
     private final EnemyViewer enemyViewer;
