@@ -27,7 +27,7 @@ public interface GUI {
 
     void close() throws IOException;
 
-    void drawBackground(int width, int height, int health, int wallet, String ShotType, int highScore);
+    void drawBackground(int width, int height, int health, int wallet, String ShotType, int highScore, boolean b);
 
     enum ACTION {UP, RIGHT, DOWN, LEFT, NONE, PAUSE, QUIT, SELECT}
 }

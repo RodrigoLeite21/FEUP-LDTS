@@ -219,7 +219,7 @@ public class LanternaGUI implements GUI {
 
 
     @Override
-    public void drawBackground(int width, int height, int health, int wallet, String ShotTypeTitle, int score) {
+    public void drawBackground(int width, int height, int health, int wallet, String ShotTypeTitle, int score, boolean hasExtraLife) {
         // Draw top and bottom walls
         for (int x = 0; x < width; x++) {
             drawCharacter(x, 0, "#", "#FFFFFF"); // Top wall
@@ -238,6 +238,9 @@ public class LanternaGUI implements GUI {
         for (int x = 0; x < width; x += 2) { // Step by 2 for dashed effect
             drawCharacter(x, middleY, "-", "#FFFFFF");
         }
+
+        String extraLifeText = hasExtraLife ? "Activated" : "Disabled";
+        drawText(new Position(2, height - 2), "Extra Life: " + extraLifeText, "#FFD700");
     }
 
 
