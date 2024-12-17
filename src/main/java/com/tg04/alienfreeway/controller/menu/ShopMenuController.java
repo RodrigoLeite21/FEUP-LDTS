@@ -19,7 +19,7 @@ public class ShopMenuController extends MenuController {
     public ShopMenuController(ShopMenu model, Player player) {
         super(model);
         this.player = player;
-        this.menuViewer = new ShopMenuViewer(model);
+        this.menuViewer = new ShopMenuViewer(model, player);
     }
 
     @Override
