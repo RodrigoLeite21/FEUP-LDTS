@@ -43,6 +43,9 @@ public class MidGameMenuController extends MenuController {
             case UP: getModel().previousEntry(); break;
             case DOWN: getModel().nextEntry(); break;
             case SELECT: executeSelectedOption(game); break;
+            case PAUSE:
+                game.setState(game.getPreviousState(), false);
+                break;
         }
     }
 
