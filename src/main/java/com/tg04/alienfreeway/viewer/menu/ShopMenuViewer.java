@@ -10,7 +10,7 @@ import com.tg04.alienfreeway.model.menu.Menu;
 public class ShopMenuViewer extends MenuViewer {
     private final Player player;
     public ShopMenuViewer(Menu menu, Player player) {
-        super(menu, "Shop Menu");
+        super(menu, "SHOP MENU");
         this.player = player;
     }
 

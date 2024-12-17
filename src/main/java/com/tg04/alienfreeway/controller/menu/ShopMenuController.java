@@ -35,17 +35,17 @@ public class ShopMenuController extends MenuController {
                 }
                 break;
             case 1: // Buy Weapon Laser
-                if (buyItem(game, 0, "Weapon Laser purchased!")) {
+                if (buyItem(game, 1000, "Weapon Laser purchased!")) {
                     player.setShotType(ShotType.LASER);
                 }
                 break;
             case 2: // Buy Weapon Missile
-                if (buyItem(game, 0, "Weapon Missile purchased!")) {
+                if (buyItem(game, 500, "Weapon Missile purchased!")) {
                     player.setShotType(ShotType.MISSILE);
                 }
                 break;
             case 3: // Buy Weapon Power Shot
-                if (buyItem(game, 0, "Weapon Power Shot purchased!")) {
+                if (buyItem(game, 200, "Weapon Power Shot purchased!")) {
                     player.setShotType(ShotType.POWER_SHOT);
                 }
                 break;
