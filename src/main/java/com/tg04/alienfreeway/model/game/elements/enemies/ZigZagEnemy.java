@@ -6,7 +6,7 @@ import com.tg04.alienfreeway.model.game.elements.Enemy;
 import java.util.Random;
 
 public class ZigZagEnemy extends Enemy {
-    private boolean movingDown; // Tracks the direction of movement
+    private boolean movingDown;
     private final Random random = new Random();
 
     public ZigZagEnemy(int x, int y) {

@@ -80,9 +80,6 @@ public class EnemyController extends GameController {
                 getModel().getEnemies().remove(enemy); // Remove the enemy after collision
             }
         }
-
-        // Log the player's health for debugging
-        System.out.println("Player health after collision: " + player.getHealth());
     }
 
 
