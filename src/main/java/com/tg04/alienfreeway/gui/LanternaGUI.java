@@ -25,10 +25,6 @@ import java.net.URL;
 public class LanternaGUI implements GUI {
     private final Screen screen;
 
-    public LanternaGUI(Screen screen) {
-        this.screen = screen;
-    }
-
     public LanternaGUI(int width, int height) throws IOException, FontFormatException, URISyntaxException {
         AWTTerminalFontConfiguration fontConfig = loadSquareFont();
         Terminal terminal = createTerminal(width, height, fontConfig);
@@ -274,13 +270,6 @@ public class LanternaGUI implements GUI {
     }
 
 
-
-    @Override
-    public void drawTitle(Position position, String title, String color1, String color2) {
-        TextGraphics tg = screen.newTextGraphics();
-        tg.setForegroundColor(TextColor.Factory.fromString(color1));
-        tg.putString(position.getX(), position.getY(), title);
-    }
 
     @Override
     public void drawBox(Position topLeft, int width, int height, String color) {

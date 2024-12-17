@@ -165,17 +165,6 @@ public class Player extends Element {
         return doubleShotSpeed;
     }
 
-    public boolean hasTemporaryImmunity() {
-        return temporaryImmunity;
-    }
-
-    public boolean hasDoubleMoney() {
-        return doubleMoney;
-    }
-
-    public boolean hasSlowEnemies() {
-        return slowEnemies;
-    }
 
     public void setHealth(int health) {
         this.health = Math.min(10, health); // Clamp health to 10
@@ -193,7 +182,4 @@ public class Player extends Element {
         }, 10, TimeUnit.SECONDS);
     }
 
-    public void stopScheduler() {
-        scheduler.shutdown();
-    }
 }

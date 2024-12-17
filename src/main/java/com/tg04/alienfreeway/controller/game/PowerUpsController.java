@@ -28,23 +28,6 @@ public class PowerUpsController extends GameController {
         this.powerUpsViewer = new PowerUpsViewer(road.getPowerUps());
     }
 
-    @Override
-    public void step(Game game, GUI.ACTION action, long time) throws IOException {
-        // Spawn new power-ups at intervals
-        spawnPowerUps(time);
-
-        // Move power-ups and check collisions at intervals
-        if (time - lastPowerUpMovementTime >= POWERUP_MOVE_INTERVAL) {
-            updatePowerUps();
-            lastPowerUpMovementTime = time;
-        }
-    }
-
-    @Override
-    public void render(GUI gui) throws IOException {
-        powerUpsViewer.draw(gui);
-    }
-
     private void updatePowerUps() {
         Iterator<PowerUps> iterator = getModel().getPowerUps().iterator();
         Player player = getModel().getPlayer();
@@ -124,5 +107,22 @@ public class PowerUpsController extends GameController {
             enemy.setSpeed(Math.max(1, enemy.getSpeed() - 1)); // Reduce speed, but don't go below 1
         }
         System.out.println("Enemies slowed down!");
+    }
+
+    @Override
+    public void step(Game game, GUI.ACTION action, long time) throws IOException {
+        // Spawn new power-ups at intervals
+        spawnPowerUps(time);
+
+        // Move power-ups and check collisions at intervals
+        if (time - lastPowerUpMovementTime >= POWERUP_MOVE_INTERVAL) {
+            updatePowerUps();
+            lastPowerUpMovementTime = time;
+        }
+    }
+
+    @Override
+    public void render(GUI gui) throws IOException {
+        powerUpsViewer.draw(gui);
     }
 }

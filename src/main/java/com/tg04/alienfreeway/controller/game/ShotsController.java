@@ -23,16 +23,7 @@ public class ShotsController extends GameController {
         this.shotsViewer = new ShotsViewer(activeShots);
     }
 
-    @Override
-    public void step(Game game, GUI.ACTION action, long time) throws IOException {
-        moveShots();
-        checkCollisions();
-    }
 
-    @Override
-    public void render(GUI gui) throws IOException {
-        shotsViewer.draw(gui);
-    }
 
     private void moveShots() {
         Iterator<Shots> iterator = activeShots.iterator();
@@ -78,6 +69,17 @@ public class ShotsController extends GameController {
                 shotIterator.remove();
             }
         }
+    }
+
+    @Override
+    public void step(Game game, GUI.ACTION action, long time) throws IOException {
+        moveShots();
+        checkCollisions();
+    }
+
+    @Override
+    public void render(GUI gui) throws IOException {
+        shotsViewer.draw(gui);
     }
 
 }

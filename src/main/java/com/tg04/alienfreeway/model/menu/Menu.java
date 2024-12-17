@@ -26,10 +26,6 @@ public abstract class Menu {
         return currentEntry == index;
     }
 
-    public String getSelectedEntry() {
-        return entries.get(currentEntry);
-    }
-
     public int getSelectedIndex() {
         return currentEntry;
     }

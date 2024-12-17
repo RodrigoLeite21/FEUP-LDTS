@@ -22,15 +22,13 @@ public interface GUI {
 
     void drawTitleWithHighlight(Position position, String title, String color1, String color2);
 
-    void drawTitle(Position position,String title, String color1, String color2);
-
     void clear();
 
     void refresh() throws IOException;
 
     void close() throws IOException;
 
-    public void drawBox(Position topLeft, int width, int height, String color);
+    void drawBox(Position topLeft, int width, int height, String color);
 
     void drawBackground(int width, int height, int health, int wallet, String ShotType, int highScore, boolean b);
 

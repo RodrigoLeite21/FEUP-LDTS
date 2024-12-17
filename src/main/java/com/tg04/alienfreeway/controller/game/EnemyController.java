@@ -33,22 +33,6 @@ public class EnemyController extends GameController {
         this.enemyViewer = new EnemyViewer(road.getEnemies());
     }
 
-    @Override
-    public void step(Game game, GUI.ACTION action, long time) {
-        if (time - lastUpdateTime > 500) { // Update enemies every 500ms
-            moveEnemies();
-            checkCollisions();
-            spawnEnemyWave(time);
-            spawnSpecialEnemy(time);
-            lastUpdateTime = time;
-        }
-    }
-
-    @Override
-    public void render(GUI gui) throws IOException {
-        enemyViewer.draw(gui);
-    }
-
     private void moveEnemies() {
         Iterator<Enemy> iterator = getModel().getEnemies().iterator();
         while (iterator.hasNext()) {
@@ -161,5 +145,21 @@ public class EnemyController extends GameController {
                 break;
         }
         return enemy;
+    }
+
+    @Override
+    public void step(Game game, GUI.ACTION action, long time) {
+        if (time - lastUpdateTime > 500) { // Update enemies every 500ms
+            moveEnemies();
+            checkCollisions();
+            spawnEnemyWave(time);
+            spawnSpecialEnemy(time);
+            lastUpdateTime = time;
+        }
+    }
+
+    @Override
+    public void render(GUI gui) throws IOException {
+        enemyViewer.draw(gui);
     }
 }

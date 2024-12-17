@@ -12,14 +12,6 @@ public class ArmoredEnemy extends Enemy {
         this.armor = 10;
     }
 
-    public int getArmor() {
-        return this.armor;
-    }
-
-    public void setArmor(int armor) {
-        this.armor = armor;
-    }
-
     @Override
     public void decreaseEnemyHealth() {
         if (armor > 0) {

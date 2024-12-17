@@ -73,11 +73,4 @@ public class Road {
         return true;
     }
 
-    public boolean isEnemy(Position position) {
-        for (Enemy enemy : enemies)
-            if (enemy.getPosition().equals(position))
-                return true;
-        return false;
-    }
-
 }

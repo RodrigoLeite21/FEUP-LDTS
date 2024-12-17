@@ -20,9 +20,6 @@ public class Enemy extends Element {
         this.health -= x;
     }
 
-    public void increaseEnemyHealth(int health_rate){
-        this.health += health_rate;
-    }
 
     public int getEnemyHealth() {
         return this.health;
