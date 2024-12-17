@@ -219,7 +219,7 @@ public class LanternaGUI implements GUI {
 
 
     @Override
-    public void drawBackground(int width, int height, int health, int wallet) {
+    public void drawBackground(int width, int height, int health, int wallet, String ShotTypeTitle) {
         // Draw top and bottom walls
         for (int x = 0; x < width; x++) {
             drawCharacter(x, 0, "#", "#FFFFFF"); // Top wall
@@ -229,6 +229,7 @@ public class LanternaGUI implements GUI {
         // Display player stats on the top row
         drawText(new Position(2, 1), "Health: " + health, "#FF0000");   // Health in red
         drawText(new Position(20, 1), "Wallet: " + wallet, "#00FF00");  // Wallet in green
+        drawText(new Position(40, 1), "Shot Type: " + ShotTypeTitle, "#00FFFF");  // Shot Type in cyan
 
 
         // Draw a single dashed separation line in the middle

@@ -16,6 +16,8 @@ public class Player extends Element {
     private int doubleMoneyTimer = 0;
     private int slowEnemiesTimer = 0;
 
+
+
     public Player(int x, int y) {
         super(x, y);
         this.health = 1;
@@ -36,6 +38,18 @@ public class Player extends Element {
 
     private ShotType currentShotType = ShotType.BULLET;
 
+    public String getCurrentShotType() {
+        if(currentShotType == ShotType.BULLET) {
+            return "BULLET";
+        } else if(currentShotType == ShotType.MISSILE) {
+            return "MISSILE";
+        } else if(currentShotType == ShotType.LASER) {
+            return "LASER";
+        } else {
+            return "POWER_SHOT";
+        }
+    }
+
     public void setShotType(ShotType newShotType) {
         this.currentShotType = newShotType;
     }
@@ -49,13 +63,6 @@ public class Player extends Element {
 
     public int getHealth() {
         return this.health;
-    }
-
-    public Shots shoot(ShotType shotType) {
-        if (doubleShotSpeed) {
-            return new Shots(getPosition().getX() + 2, getPosition().getY(), shotType); // Double speed
-        }
-        return new Shots(getPosition().getX() + 1, getPosition().getY(), shotType); // Normal speed
     }
 
     public int getWallet() {
