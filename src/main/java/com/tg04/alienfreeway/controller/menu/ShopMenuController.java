@@ -30,22 +30,22 @@ public class ShopMenuController extends MenuController {
         // Weapons and Extra Life logic
         switch (selectedIndex) {
             case 0: // Buy Weapon Laser
-                if (buyItem(game, 1000, "Weapon Laser purchased!")) {
+                if (buyItem(game, 0, "Weapon Laser purchased!")) {
                     player.setShotType(ShotType.LASER);
                 }
                 break;
             case 1: // Buy Weapon Missile
-                if (buyItem(game, 500, "Weapon Missile purchased!")) {
+                if (buyItem(game, 0, "Weapon Missile purchased!")) {
                     player.setShotType(ShotType.MISSILE);
                 }
                 break;
             case 2: // Buy Weapon Power Shot
-                if (buyItem(game, 200, "Weapon Power Shot purchased!")) {
+                if (buyItem(game, 0, "Weapon Power Shot purchased!")) {
                     player.setShotType(ShotType.POWER_SHOT);
                 }
                 break;
             case 3: // Buy Extra Life
-                buyItem(game, 10000, "Extra Life purchased!");
+                buyItem(game, 0, "Extra Life purchased!");
                 break;
             default:
                 System.out.println("Invalid option.");
@@ -55,6 +55,9 @@ public class ShopMenuController extends MenuController {
     private boolean buyItem(Game game, int cost, String successMessage) throws IOException {
         if (player.getWallet() >= cost) {
             player.deductWallet(cost);
+            if(successMessage == "Extra Life purchased!"){
+                player.buyExtraLife();
+            }
             System.out.println(successMessage);
             game.setState(game.getPreviousState()); // Return to the game
             return true; // Successful purchase

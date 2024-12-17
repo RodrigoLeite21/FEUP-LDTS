@@ -18,7 +18,7 @@ public class Player extends Element {
 
     public Player(int x, int y) {
         super(x, y);
-        this.health = 10;
+        this.health = 1;
         this.wallet = 0;
     }
 
@@ -83,10 +83,6 @@ public class Player extends Element {
 
     public void useExtraLife() {
         this.extra_life = false;
-    }
-
-    public void addExtraLife() {
-        this.health += 100;
     }
 
     public boolean hasExtraLife() {
