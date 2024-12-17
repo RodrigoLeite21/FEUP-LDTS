@@ -227,10 +227,10 @@ public class LanternaGUI implements GUI {
         }
 
         // Display player stats on the top row
-        drawText(new Position(2, 1), "Health: " + health, "#FF0000");   // Health in red
-        drawText(new Position(20, 1), "Wallet: " + wallet, "#00FF00");  // Wallet in green
-        drawText(new Position(40, 1), "Weapon: " + ShotTypeTitle, "#00FFFF");  // Shot Type in cyan
-        drawText(new Position(60, 1), "Score: " + score, "#FFFF00");  // Score in yellow
+        drawText(new Position(6, 1), "Health: " + health, "#FF0000");   // Health in red
+        drawText(new Position(24, 1), "Wallet: " + wallet, "#00FF00");  // Wallet in green
+        drawText(new Position(44, 1), "Weapon: " + ShotTypeTitle, "#00FFFF");  // Shot Type in cyan
+        drawText(new Position(64, 1), "Score: " + score, "#FFFF00");  // Score in yellow
 
 
         // Draw a single dashed separation line in the middle
@@ -240,7 +240,7 @@ public class LanternaGUI implements GUI {
         }
 
         String extraLifeText = hasExtraLife ? "Activated" : "Disabled";
-        drawText(new Position(2, height - 2), "Extra Life: " + extraLifeText, "#FFD700");
+        drawText(new Position(58, height - 2), "Extra Life: " + extraLifeText, "#FFD700");
     }
 
 
