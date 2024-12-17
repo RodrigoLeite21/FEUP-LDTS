@@ -29,6 +29,8 @@ public class MidGameMenuController extends MenuController {
             } else {
                 System.out.println("No previous state set!");
             }
+        } else if (menu.isSelectedSpecific("restart")) {
+            game.setState(new GameState());
         } else if (menu.isSelectedSpecific("shop")) {
             game.setState(new ShopMenuState(player), false); // Transition to Shop menu
         } else if (menu.isSelectedSpecific("quit")) {
