@@ -7,7 +7,7 @@ public class ArmoredEnemy extends Enemy {
     private int armor;
 
     public ArmoredEnemy(int x, int y) {
-        super(x, y, 7, 1, 20, 3); // Health: 5, Speed: 1, Value: 20
+        super(x, y, 5, 1, 20, 3); // Health: 5, Speed: 1, Value: 20
 
         this.armor = 10;
     }
