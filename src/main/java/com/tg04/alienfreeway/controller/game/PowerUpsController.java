@@ -90,15 +90,15 @@ public class PowerUpsController extends GameController {
 
         switch (type) {
             case DOUBLE_SHOT_SPEED:
-                player.activatePowerUp(PowerUpType.DOUBLE_SHOT_SPEED, 20);
+                player.activatePowerUp(PowerUpType.DOUBLE_SHOT_SPEED, 200);
                 System.out.println("Power-Up: DOUBLE SHOT SPEED Activated");
                 break;
             case TEMPORARY_IMMUNITY:
-                player.activatePowerUp(PowerUpType.TEMPORARY_IMMUNITY, 20);
+                player.activatePowerUp(PowerUpType.TEMPORARY_IMMUNITY, 200);
                 System.out.println("Power-Up: TEMPORARY IMMUNITY Activated");
                 break;
             case DOUBLE_MONEY:
-                player.activatePowerUp(PowerUpType.DOUBLE_MONEY, 20);
+                player.activatePowerUp(PowerUpType.DOUBLE_MONEY, 200);
                 System.out.println("Power-Up: DOUBLE MONEY Activated");
                 break;
             case SLOW_ENEMIES:
