@@ -13,12 +13,27 @@ public class SoundPlayer {
                 return;
             }
 
+            // Abrir o fluxo de áudio e criar o Clip
             AudioInputStream audioStream = AudioSystem.getAudioInputStream(soundFile);
             Clip clip = AudioSystem.getClip();
             clip.open(audioStream);
-            clip.start(); // Play the sound
-        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
+
+            // Adicionar um Listener para garantir que o som toca até o fim
+            clip.addLineListener(event -> {
+                if (event.getType() == LineEvent.Type.STOP) {
+                    clip.close();
+                }
+            });
+
+            clip.start();
+
+            // Manter a thread ativa enquanto o som estiver tocando
+            while (clip.isRunning()) {
+                Thread.sleep(50);
+            }
+        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException | InterruptedException e) {
             e.printStackTrace();
         }
     }
 }
+
