@@ -56,6 +56,20 @@ public class PlayerController extends GameController {
             Shots newShot = player.shoot();
             getModel().getShots().add(newShot);
 
+            if(newShot.getType() == ShotType.POWER_SHOT) {
+                Position playerPos = player.getPosition();
+                int shotSpeed = newShot.getSpeed();
+
+                // Diagonal upward shot
+                Shots upperShot = new Shots(playerPos.getX() + shotSpeed, playerPos.getY() - 1, ShotType.POWER_SHOT);
+                // Diagonal downward shot
+                Shots lowerShot = new Shots(playerPos.getX() + shotSpeed, playerPos.getY() + 1, ShotType.POWER_SHOT);
+
+                // Add the diagonal shots to the game
+                getModel().getShots().add(upperShot);
+                getModel().getShots().add(lowerShot);
+            }
+
             // Play corresponding sound based on shot type
             switch (newShot.getType()) {
                 case BULLET:

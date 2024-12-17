@@ -1,7 +1,7 @@
 package com.tg04.alienfreeway;
 
 import com.tg04.alienfreeway.gui.LanternaGUI;
-import com.tg04.alienfreeway.states.GameState;
+import com.tg04.alienfreeway.sound.SoundPlayer;
 import com.tg04.alienfreeway.states.MainMenuState;
 import com.tg04.alienfreeway.states.State;
 
@@ -15,18 +15,14 @@ public class Game {
     private State previousState;
     private State previous_previous_State;
 
-
     public Game() throws IOException, FontFormatException, URISyntaxException {
         this.gui = new LanternaGUI(80, 24);
         this.state = new MainMenuState();
         System.out.println("Game initialized with MainMenuState");
-
     }
-
 
     public static void main(String[] args) throws IOException, FontFormatException, URISyntaxException {
         new Game().start();
-
     }
 
     public void setState(State state) {
@@ -40,21 +36,22 @@ public class Game {
         this.state = state;
     }
 
-
     public State getPreviousState() {
         return this.previousState;
     }
 
-    public State getPrevious_previous_State(){
+    public State getPrevious_previous_State() {
         return this.previous_previous_State;
     }
-
 
     private void start() throws IOException {
         int FPS = 50;
         int frameTime = 1000 / FPS;
 
         try {
+            // Start background music
+            SoundPlayer.playBackgroundMusic("sounds/background.wav");
+
             while (this.state != null) {
                 long startTime = System.currentTimeMillis();
 
@@ -63,8 +60,6 @@ public class Game {
                 long elapsedTime = System.currentTimeMillis() - startTime;
                 long sleepTime = frameTime - elapsedTime;
 
-
-
                 if (sleepTime > 0) {
                     Thread.sleep(sleepTime);
                 }
@@ -72,10 +67,9 @@ public class Game {
         } catch (InterruptedException e) {
             e.printStackTrace();
         } finally {
-            gui.close(); // Ensure the GUI is closed when the game exits
+            // Stop background music and close GUI when the game exits
+            SoundPlayer.stopBackgroundMusic();
+            gui.close();
         }
     }
-
-
-
 }

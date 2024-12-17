@@ -40,7 +40,7 @@ public class ShopMenuController extends MenuController {
                 }
                 break;
             case 2: // Buy Weapon Power Shot
-                if (buyItem(game, 200, "Weapon Power Shot purchased!")) {
+                if (buyItem(game, 0, "Weapon Power Shot purchased!")) {
                     player.setTemporaryWeapon(ShotType.POWER_SHOT);
                 }
                 break;
