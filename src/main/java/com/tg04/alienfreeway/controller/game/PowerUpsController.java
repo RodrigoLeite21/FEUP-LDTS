@@ -105,7 +105,7 @@ public class PowerUpsController extends GameController {
                 slowDownEnemies();
                 System.out.println("Power-Up: SLOW ENEMIES Activated");
                 break;
-            case FULL_HEALTH:
+            case HEAL:
                 player.setHealth(10); // Instantly restores health
                 System.out.println("Power-Up: FULL HEALTH Restored Player's Health to 10");
                 break;

@@ -65,9 +65,6 @@ public class Player extends Element {
         }
     }
 
-    public void setShotType(ShotType newShotType) {
-        this.currentShotType = newShotType;
-    }
 
     public Shots shoot() {
         int shotSpeed = doubleShotSpeed ? 2 : 1;
@@ -132,7 +129,7 @@ public class Player extends Element {
                 slowEnemiesTimer = duration;
                 System.out.println("Power-Up: SLOW ENEMIES Activated!");
                 break;
-            case FULL_HEALTH:
+            case HEAL:
                 this.health = 10;
                 System.out.println("Power-Up: FULL HEALTH Restored to Full Health!");
                 break;

@@ -205,7 +205,7 @@ public class LanternaGUI implements GUI {
                 color = "#808080"; // Gray for Slow Enemies
                 symbol = "SLOW";      // 'S' for Slow
                 break;
-            case FULL_HEALTH:
+            case HEAL:
                 color = "#FF0000"; // Red for Full Health
                 symbol = "HEAL";      // 'H' for Health
                 break;

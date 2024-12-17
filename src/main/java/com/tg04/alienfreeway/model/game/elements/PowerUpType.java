@@ -5,6 +5,6 @@ public enum PowerUpType {
     TEMPORARY_IMMUNITY,
     DOUBLE_MONEY,
     SLOW_ENEMIES,
-    FULL_HEALTH
+    HEAL
 }
 
