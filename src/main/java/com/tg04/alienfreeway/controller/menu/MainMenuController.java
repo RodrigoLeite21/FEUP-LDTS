@@ -3,6 +3,7 @@ package com.tg04.alienfreeway.controller.menu;
 import com.tg04.alienfreeway.Game;
 import com.tg04.alienfreeway.gui.GUI;
 import com.tg04.alienfreeway.model.menu.MainMenu;
+import com.tg04.alienfreeway.sound.SoundPlayer;
 import com.tg04.alienfreeway.states.GameState;
 import com.tg04.alienfreeway.viewer.menu.MainMenuViewer;
 import com.tg04.alienfreeway.viewer.menu.MenuViewer;
@@ -29,9 +30,9 @@ public class MainMenuController extends MenuController {
     @Override
     public void step(Game game, GUI.ACTION action, long time) throws IOException {
         switch (action) {
-            case UP: getModel().previousEntry(); break;
-            case DOWN: getModel().nextEntry(); break;
-            case SELECT: executeSelectedOption(game); break;
+            case UP: SoundPlayer.playSound("sounds/menu_navigate.wav"); getModel().previousEntry(); break;
+            case DOWN: SoundPlayer.playSound("sounds/menu_navigate.wav"); getModel().nextEntry(); break;
+            case SELECT: SoundPlayer.playSound("sounds/menu_select.wav"); executeSelectedOption(game); break;
         }
     }
 

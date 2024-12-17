@@ -5,6 +5,7 @@ import com.tg04.alienfreeway.gui.GUI;
 import com.tg04.alienfreeway.model.game.elements.ShotType;
 import com.tg04.alienfreeway.model.menu.ShopMenu;
 import com.tg04.alienfreeway.model.game.elements.Player;
+import com.tg04.alienfreeway.sound.SoundPlayer;
 import com.tg04.alienfreeway.states.MidGameMenuState;
 import com.tg04.alienfreeway.viewer.menu.MenuViewer;
 import com.tg04.alienfreeway.viewer.menu.ShopMenuViewer;
@@ -58,7 +59,8 @@ public class ShopMenuController extends MenuController {
                 player.buyExtraLife();
             }
             System.out.println(successMessage);
-            game.setState(game.getPreviousState());
+            SoundPlayer.playSound("sounds/buy_item.wav"); // Play purchase sound
+            game.setState(game.getPreviousState()); // Return to the game
             return true; // Successful purchase
         } else {
             System.out.println("Not enough coins!");
@@ -70,16 +72,20 @@ public class ShopMenuController extends MenuController {
     public void step(Game game, GUI.ACTION action, long time) throws IOException {
         switch (action) {
             case UP:
+                SoundPlayer.playSound("sounds/menu_navigate.wav");
                 getModel().previousEntry();
                 break;
             case DOWN:
+                SoundPlayer.playSound("sounds/menu_navigate.wav");
                 getModel().nextEntry();
                 break;
             case SELECT:
+                SoundPlayer.playSound("sounds/menu_select.wav");
                 executeSelectedOption(game);
                 break;
             case PAUSE:
-                game.setState(new MidGameMenuState(player), false);
+                SoundPlayer.playSound("sounds/menu_pause.wav");
+                game.setState(new MidGameMenuState(player), false); // Do not overwrite previous state
                 break;
 
         }
