@@ -2,7 +2,6 @@ package com.tg04.alienfreeway.viewer.game;
 
 import com.tg04.alienfreeway.gui.GUI;
 import com.tg04.alienfreeway.model.game.elements.PowerUps;
-import com.tg04.alienfreeway.model.game.road.Road;
 import com.tg04.alienfreeway.viewer.Viewer;
 
 import java.util.List;

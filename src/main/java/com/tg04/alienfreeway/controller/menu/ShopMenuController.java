@@ -5,7 +5,6 @@ import com.tg04.alienfreeway.gui.GUI;
 import com.tg04.alienfreeway.model.game.elements.ShotType;
 import com.tg04.alienfreeway.model.menu.ShopMenu;
 import com.tg04.alienfreeway.model.game.elements.Player;
-import com.tg04.alienfreeway.states.GameState;
 import com.tg04.alienfreeway.states.MidGameMenuState;
 import com.tg04.alienfreeway.viewer.menu.MenuViewer;
 import com.tg04.alienfreeway.viewer.menu.ShopMenuViewer;
@@ -14,7 +13,7 @@ import java.io.IOException;
 
 public class ShopMenuController extends MenuController {
     private final Player player;
-    MenuViewer menuViewer;
+    final MenuViewer menuViewer;
 
     public ShopMenuController(ShopMenu model, Player player) {
         super(model);
@@ -30,32 +29,32 @@ public class ShopMenuController extends MenuController {
         // Weapons and Extra Life logic
         switch (selectedIndex) {
             case 0: // Buy Weapon Laser
-                if (buyItem(game, 0, "Weapon Laser purchased!")) {
+                if (buyItem(game, 500, "Weapon Laser purchased!")) {
                     player.setTemporaryWeapon(ShotType.LASER);
                 }
                 break;
             case 1: // Buy Weapon Missile
-                if (buyItem(game, 0, "Weapon Missile purchased!")) {
+                if (buyItem(game, 1000, "Weapon Missile purchased!")) {
                     player.setTemporaryWeapon(ShotType.MISSILE);
                 }
                 break;
             case 2: // Buy Weapon Power Shot
-                if (buyItem(game, 0, "Weapon Power Shot purchased!")) {
+                if (buyItem(game, 1500, "Weapon Power Shot purchased!")) {
                     player.setTemporaryWeapon(ShotType.POWER_SHOT);
                 }
                 break;
             case 3: // Buy Extra Life
-                buyItem(game, 0, "Extra Life purchased!");
+                buyItem(game, 10000, "Extra Life purchased!");
                 break;
             default:
                 System.out.println("Invalid option.");
         }
     }
 
-    private boolean buyItem(Game game, int cost, String successMessage) throws IOException {
+    private boolean buyItem(Game game, int cost, String successMessage) {
         if (player.getWallet() >= cost) {
             player.deductWallet(cost);
-            if(successMessage == "Extra Life purchased!"){
+            if(successMessage.equals("Extra Life purchased!")){
                 player.buyExtraLife();
             }
             System.out.println(successMessage);

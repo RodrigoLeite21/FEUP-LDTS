@@ -2,7 +2,6 @@ package com.tg04.alienfreeway.controller;
 
 import com.tg04.alienfreeway.Game;
 import com.tg04.alienfreeway.gui.GUI;
-import com.tg04.alienfreeway.viewer.Viewer;
 
 import java.io.IOException;
 

@@ -5,7 +5,6 @@ import com.tg04.alienfreeway.gui.GUI;
 import com.tg04.alienfreeway.model.game.elements.Player;
 import com.tg04.alienfreeway.model.menu.GameOverMenu;
 import com.tg04.alienfreeway.states.GameState;
-import com.tg04.alienfreeway.states.MainMenuState;
 import com.tg04.alienfreeway.viewer.menu.GameOverMenuViewer;
 import com.tg04.alienfreeway.viewer.menu.MenuViewer;
 
@@ -14,7 +13,7 @@ import java.io.IOException;
 
 public class GameOverMenuController extends MenuController {
     private final MenuViewer menuViewer;
-    private Player player;
+    private final  Player player;
     public GameOverMenuController(GameOverMenu model, Player player) {
         super(model);
         this.menuViewer = new GameOverMenuViewer(model, player);

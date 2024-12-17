@@ -1,6 +1,5 @@
 package com.tg04.alienfreeway.model.game.road;
 
-import com.tg04.alienfreeway.model.Position;
 import com.tg04.alienfreeway.model.game.elements.*;
 import com.tg04.alienfreeway.model.game.elements.enemies.ArmoredEnemy;
 import com.tg04.alienfreeway.model.game.elements.enemies.HealingEnemy;

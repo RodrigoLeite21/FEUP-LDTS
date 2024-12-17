@@ -11,7 +11,7 @@ import java.io.IOException;
 public class GameState implements State {
     private final RoadController roadController;
 
-    public GameState() throws IOException {
+    public GameState() {
         RoadBuilder roadBuilder = new RoadBuilder();
         Road road = roadBuilder.createRoad(); // Initialize the game road model with the builder
         this.roadController = new RoadController(road);

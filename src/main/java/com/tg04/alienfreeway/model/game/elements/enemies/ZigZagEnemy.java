@@ -7,10 +7,10 @@ import java.util.Random;
 
 public class ZigZagEnemy extends Enemy {
     private boolean movingDown; // Tracks the direction of movement
-    private final Random random = new Random();
 
     public ZigZagEnemy(int x, int y) {
         super(x, y, 3, 2, 20, 2); // Health: 1, Speed: 1
+        Random random = new Random();
         this.movingDown = random.nextBoolean(); // Randomize initial direction
     }
 
