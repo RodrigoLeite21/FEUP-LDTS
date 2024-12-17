@@ -5,7 +5,6 @@ import com.tg04.alienfreeway.gui.GUI;
 import com.tg04.alienfreeway.model.game.elements.ShotType;
 import com.tg04.alienfreeway.model.menu.ShopMenu;
 import com.tg04.alienfreeway.model.game.elements.Player;
-import com.tg04.alienfreeway.states.GameState;
 import com.tg04.alienfreeway.states.MidGameMenuState;
 import com.tg04.alienfreeway.viewer.menu.MenuViewer;
 import com.tg04.alienfreeway.viewer.menu.ShopMenuViewer;
@@ -14,7 +13,7 @@ import java.io.IOException;
 
 public class ShopMenuController extends MenuController {
     private final Player player;
-    MenuViewer menuViewer;
+    final MenuViewer menuViewer;
 
     public ShopMenuController(ShopMenu model, Player player) {
         super(model);
@@ -52,10 +51,10 @@ public class ShopMenuController extends MenuController {
         }
     }
 
-    private boolean buyItem(Game game, int cost, String successMessage) throws IOException {
+    private boolean buyItem(Game game, int cost, String successMessage) {
         if (player.getWallet() >= cost) {
             player.deductWallet(cost);
-            if(successMessage == "Extra Life purchased!"){
+            if(successMessage.equals("Extra Life purchased!")){
                 player.buyExtraLife();
             }
             System.out.println(successMessage);

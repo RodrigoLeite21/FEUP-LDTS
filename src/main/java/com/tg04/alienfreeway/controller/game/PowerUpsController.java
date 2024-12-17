@@ -110,7 +110,7 @@ public class PowerUpsController extends GameController {
     }
 
     @Override
-    public void step(Game game, GUI.ACTION action, long time) throws IOException {
+    public void step(Game game, GUI.ACTION action, long time) {
         // Spawn new power-ups at intervals
         spawnPowerUps(time);
 

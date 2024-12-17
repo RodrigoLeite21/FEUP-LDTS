@@ -5,7 +5,7 @@ import java.util.Arrays;
 public class ShopMenu extends MidGameMenu {
     public ShopMenu() {
         super();
-        super.entries = Arrays.asList("Laser - 500 coins", "Missile - 1000 coins", "Power Shot - 1500 coins", "Extra Life - 10 000 coins");
+        super.entries = Arrays.asList("Laser - 700 coins", "Missile - 1000 coins", "Power Shot - 1500 coins", "Extra Life - 10 000 coins");
     }
 
     @Override

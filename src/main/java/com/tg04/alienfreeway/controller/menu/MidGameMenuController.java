@@ -12,7 +12,7 @@ import com.tg04.alienfreeway.viewer.menu.MidGameMenuViewer;
 import java.io.IOException;
 
 public class MidGameMenuController extends MenuController {
-    MenuViewer menuViewer;
+    final MenuViewer menuViewer;
     private final Player player;
     public MidGameMenuController(MidGameMenu model, Player player) {
         super(model);

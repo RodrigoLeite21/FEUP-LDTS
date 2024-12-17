@@ -1,6 +1,5 @@
 package com.tg04.alienfreeway.viewer.menu;
 
-import com.tg04.alienfreeway.gui.GUI;
 import com.tg04.alienfreeway.model.Position;
 import com.tg04.alienfreeway.model.menu.Menu;
 

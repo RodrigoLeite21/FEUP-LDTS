@@ -6,7 +6,6 @@ import com.tg04.alienfreeway.model.game.elements.Player;
 import com.tg04.alienfreeway.model.game.road.Road;
 import com.tg04.alienfreeway.states.GameOverState;
 import com.tg04.alienfreeway.states.MidGameMenuState;
-import com.tg04.alienfreeway.viewer.game.BackgroundViewer;
 import com.tg04.alienfreeway.viewer.game.RoadElementsViewer;
 import com.tg04.alienfreeway.viewer.game.RoadViewer;
 
