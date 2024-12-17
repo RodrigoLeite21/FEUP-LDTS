@@ -13,7 +13,6 @@ public class Game {
     private final LanternaGUI gui;
     private State state;
     private State previousState;
-    private State previous_previous_State;
 
     public Game() throws IOException, FontFormatException, URISyntaxException {
         this.gui = new LanternaGUI(80, 24);
@@ -40,9 +39,6 @@ public class Game {
         return this.previousState;
     }
 
-    public State getPrevious_previous_State() {
-        return this.previous_previous_State;
-    }
 
     private void start() throws IOException {
         int FPS = 50;

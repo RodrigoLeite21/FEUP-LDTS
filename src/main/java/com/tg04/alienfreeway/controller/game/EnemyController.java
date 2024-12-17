@@ -40,7 +40,6 @@ public class EnemyController extends GameController {
             Position currentPosition = enemy.getPosition();
             Position newPosition;
 
-            // Specialized movement for ZigZagEnemy
             if (enemy instanceof ZigZagEnemy) {
                 ((ZigZagEnemy) enemy).moveZigZag();
                 newPosition = enemy.getPosition();
