@@ -60,6 +60,7 @@ public class PlayerController extends GameController {
 
 
 
+
     private void checkPowerUpCollision() {
         Player player = getModel().getPlayer();
         for (int i = 0; i < powerUpsList.size(); i++) {
@@ -86,10 +87,11 @@ public class PlayerController extends GameController {
                 movePlayerDown();
                 break;
         }
-        fireShots(time); // Continuously fire BULLET shots
-        checkPowerUpCollision(); // Check for PowerUps collected
-        getModel().getPlayer().updatePowerUpTimers(); // Update active PowerUps
+        fireShots(time); // Continuously fire shots
+        checkPowerUpCollision(); // Check and apply collected power-ups
+        getModel().getPlayer().updatePowerUpTimers(); // Ensure timers are updated
     }
+
 
     @Override
     public void render(GUI gui) throws IOException {

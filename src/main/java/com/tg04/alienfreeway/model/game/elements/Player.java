@@ -63,9 +63,15 @@ public class Player extends Element {
     }
 
     public void addWallet(int amount) {
-        if (doubleMoney) this.wallet += amount * 2; // Double money effect
-        else this.wallet += amount;
+        if (doubleMoney) {
+            this.wallet += amount * 2;
+            System.out.println("DOUBLE MONEY: Wallet increased by " + (amount * 2) + ". Current wallet: " + this.wallet);
+        } else {
+            this.wallet += amount;
+            System.out.println("Wallet increased by " + amount + ". Current wallet: " + this.wallet);
+        }
     }
+
 
     public void deductWallet(int x) {
         this.wallet -= x;
@@ -113,11 +119,33 @@ public class Player extends Element {
     }
 
     public void updatePowerUpTimers() {
-        if (doubleShotSpeed && --doubleShotTimer <= 0) doubleShotSpeed = false;
-        if (temporaryImmunity && --immunityTimer <= 0) temporaryImmunity = false;
-        if (doubleMoney && --doubleMoneyTimer <= 0) doubleMoney = false;
-        if (slowEnemies && --slowEnemiesTimer <= 0) slowEnemies = false;
+        if (doubleShotSpeed) {
+            if (--doubleShotTimer <= 0) {
+                doubleShotSpeed = false;
+                System.out.println("DOUBLE SHOT SPEED expired.");
+            }
+        }
+        if (temporaryImmunity) {
+            if (--immunityTimer <= 0) {
+                temporaryImmunity = false;
+                System.out.println("TEMPORARY IMMUNITY expired.");
+            }
+        }
+        if (doubleMoney) {
+            if (--doubleMoneyTimer <= 0) {
+                doubleMoney = false;
+                System.out.println("DOUBLE MONEY expired.");
+            }
+        }
+        if (slowEnemies) {
+            if (--slowEnemiesTimer <= 0) {
+                slowEnemies = false;
+                System.out.println("SLOW ENEMIES expired.");
+            }
+        }
     }
+
+
 
     public boolean hasDoubleShotSpeed() {
         return doubleShotSpeed;
@@ -133,5 +161,10 @@ public class Player extends Element {
 
     public boolean hasSlowEnemies() {
         return slowEnemies;
+    }
+
+    public void setHealth(int health) {
+        this.health = Math.min(10, health);
+        System.out.println("Player Health: " + this.health);
     }
 }

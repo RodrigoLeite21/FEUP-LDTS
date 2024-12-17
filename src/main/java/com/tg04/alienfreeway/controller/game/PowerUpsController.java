@@ -60,22 +60,24 @@ public class PowerUpsController extends GameController {
         Iterator<PowerUps> iterator = getModel().getPowerUps().iterator();
         while (iterator.hasNext()) {
             PowerUps powerUp = iterator.next();
-
-            // Move the power-up left
             Position newPosition = new Position(powerUp.getPosition().getX() - 1, powerUp.getPosition().getY());
+
             if (newPosition.getX() < 0) {
-                iterator.remove(); // Remove off-screen power-ups
+                iterator.remove();
                 continue;
             }
+
             powerUp.setPosition(newPosition);
 
-            // Check for collision with the player
+            // Check for collision with player
             if (getModel().getPlayer().getPosition().equals(powerUp.getPosition())) {
+                System.out.println("Power-Up Collected: " + powerUp.getType());
                 applyPowerUp(powerUp.getType());
                 iterator.remove();
             }
         }
     }
+
 
     private void applyPowerUp(PowerUpType type) {
         Player player = getModel().getPlayer();
@@ -83,24 +85,38 @@ public class PowerUpsController extends GameController {
         switch (type) {
             case DOUBLE_SHOT_SPEED:
                 player.activatePowerUp(PowerUpType.DOUBLE_SHOT_SPEED, 10);
+                System.out.println("Power-Up: DOUBLE SHOT SPEED Activated");
                 break;
             case TEMPORARY_IMMUNITY:
                 player.activatePowerUp(PowerUpType.TEMPORARY_IMMUNITY, 10);
+                System.out.println("Power-Up: TEMPORARY IMMUNITY Activated");
                 break;
             case DOUBLE_MONEY:
                 player.activatePowerUp(PowerUpType.DOUBLE_MONEY, 10);
+                System.out.println("Power-Up: DOUBLE MONEY Activated");
                 break;
             case SLOW_ENEMIES:
                 slowDownEnemies();
+                System.out.println("Power-Up: SLOW ENEMIES Activated");
                 break;
+            case FULL_HEALTH:
+                player.setHealth(10); // Instantly restores health
+                System.out.println("Power-Up: FULL HEALTH Restored Player's Health to 10");
+                break;
+            default:
+                System.out.println("Unknown Power-Up: " + type);
         }
     }
 
+
+
     private void slowDownEnemies() {
         for (Enemy enemy : getModel().getEnemies()) {
-            enemy.setSpeed(Math.max(1, enemy.getSpeed() - 1)); // Reduce speed, but don't go below 1
+            enemy.setSpeed(Math.max(1, enemy.getSpeed() - 1)); // Reduce speed, minimum is 1
         }
+        System.out.println("Enemies slowed down!");
     }
+
 
 
     private void spawnPowerUps(long time) {
