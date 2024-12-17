@@ -17,7 +17,7 @@ public class GameOverMenuController extends MenuController {
     private Player player;
     public GameOverMenuController(GameOverMenu model, Player player) {
         super(model);
-        this.menuViewer = new GameOverMenuViewer(model);
+        this.menuViewer = new GameOverMenuViewer(model, player);
         this.player = player;
     }
 
