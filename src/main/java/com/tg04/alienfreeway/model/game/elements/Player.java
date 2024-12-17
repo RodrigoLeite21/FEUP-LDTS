@@ -9,7 +9,7 @@ public class Player extends Element {
     private boolean doubleShotSpeed = false;
     private boolean temporaryImmunity = false;
     private boolean doubleMoney = false;
-    private boolean slowEnemies = false; // New flag for slowing enemies
+    private boolean slowEnemies = false;
 
     private int doubleShotTimer = 0;
     private int immunityTimer = 0;
@@ -18,22 +18,22 @@ public class Player extends Element {
 
     private int score;
 
+    private ShotType currentShotType = ShotType.BULLET;
 
     public Player(int x, int y) {
         super(x, y);
-        this.health = 1;
+        this.health = 10; // Start with full health
         this.wallet = 0;
         this.score = 0;
     }
 
-    public int getScore(){
+    public int getScore() {
         return score;
     }
 
-    public void setScore(int highScore){
+    public void setScore(int highScore) {
         this.score = highScore;
     }
-
 
     public void decreaseHealth(int damage) {
         if (!temporaryImmunity) {
@@ -41,19 +41,18 @@ public class Player extends Element {
             if (this.health <= 0) {
                 this.health = 0; // Clamp health to 0
             }
+            System.out.println("Player health decreased by " + damage + ". Current health: " + this.health);
+        } else {
+            System.out.println("Player is IMMUNE! No damage taken.");
         }
-        System.out.println("Player health decreased by " + damage + ". Current health: " + this.health);
     }
 
-
-    private ShotType currentShotType = ShotType.BULLET;
-
     public String getCurrentShotType() {
-        if(currentShotType == ShotType.BULLET) {
+        if (currentShotType == ShotType.BULLET) {
             return "BULLET";
-        } else if(currentShotType == ShotType.MISSILE) {
+        } else if (currentShotType == ShotType.MISSILE) {
             return "MISSILE";
-        } else if(currentShotType == ShotType.LASER) {
+        } else if (currentShotType == ShotType.LASER) {
             return "LASER";
         } else {
             return "POWER_SHOT";
@@ -65,10 +64,8 @@ public class Player extends Element {
     }
 
     public Shots shoot() {
-        if (doubleShotSpeed) {
-            return new Shots(getPosition().getX() + 2, getPosition().getY(), currentShotType);
-        }
-        return new Shots(getPosition().getX() + 1, getPosition().getY(), currentShotType);
+        int shotSpeed = doubleShotSpeed ? 2 : 1;
+        return new Shots(getPosition().getX() + shotSpeed, getPosition().getY(), currentShotType);
     }
 
     public int getHealth() {
@@ -89,7 +86,6 @@ public class Player extends Element {
         }
     }
 
-
     public void deductWallet(int x) {
         this.wallet -= x;
     }
@@ -106,60 +102,57 @@ public class Player extends Element {
         return this.extra_life;
     }
 
-    // PowerUp Activation Methods
+    // PowerUp Activation Method
     public void activatePowerUp(PowerUpType type, int duration) {
         switch (type) {
             case DOUBLE_SHOT_SPEED:
                 doubleShotSpeed = true;
                 doubleShotTimer = duration;
+                System.out.println("Power-Up: DOUBLE SHOT SPEED Activated!");
                 break;
             case TEMPORARY_IMMUNITY:
                 temporaryImmunity = true;
                 immunityTimer = duration;
+                System.out.println("Power-Up: TEMPORARY IMMUNITY Activated!");
                 break;
             case DOUBLE_MONEY:
                 doubleMoney = true;
                 doubleMoneyTimer = duration;
+                System.out.println("Power-Up: DOUBLE MONEY Activated!");
                 break;
             case SLOW_ENEMIES:
                 slowEnemies = true;
                 slowEnemiesTimer = duration;
+                System.out.println("Power-Up: SLOW ENEMIES Activated!");
                 break;
             case FULL_HEALTH:
-                this.health = 10; // Restore full health
+                this.health = 10;
+                System.out.println("Power-Up: FULL HEALTH Restored to Full Health!");
                 break;
         }
     }
 
+    // Update power-up timers
     public void updatePowerUpTimers() {
-        if (doubleShotSpeed) {
-            if (--doubleShotTimer <= 0) {
-                doubleShotSpeed = false;
-                System.out.println("DOUBLE SHOT SPEED expired.");
-            }
+        if (doubleShotSpeed && --doubleShotTimer <= 0) {
+            doubleShotSpeed = false;
+            System.out.println("Power-Up: DOUBLE SHOT SPEED Expired.");
         }
-        if (temporaryImmunity) {
-            if (--immunityTimer <= 0) {
-                temporaryImmunity = false;
-                System.out.println("TEMPORARY IMMUNITY expired.");
-            }
+        if (temporaryImmunity && --immunityTimer <= 0) {
+            temporaryImmunity = false;
+            System.out.println("Power-Up: TEMPORARY IMMUNITY Expired.");
         }
-        if (doubleMoney) {
-            if (--doubleMoneyTimer <= 0) {
-                doubleMoney = false;
-                System.out.println("DOUBLE MONEY expired.");
-            }
+        if (doubleMoney && --doubleMoneyTimer <= 0) {
+            doubleMoney = false;
+            System.out.println("Power-Up: DOUBLE MONEY Expired.");
         }
-        if (slowEnemies) {
-            if (--slowEnemiesTimer <= 0) {
-                slowEnemies = false;
-                System.out.println("SLOW ENEMIES expired.");
-            }
+        if (slowEnemies && --slowEnemiesTimer <= 0) {
+            slowEnemies = false;
+            System.out.println("Power-Up: SLOW ENEMIES Expired.");
         }
     }
 
-
-
+    // Check active power-ups
     public boolean hasDoubleShotSpeed() {
         return doubleShotSpeed;
     }
@@ -177,7 +170,7 @@ public class Player extends Element {
     }
 
     public void setHealth(int health) {
-        this.health = Math.min(10, health);
+        this.health = Math.min(10, health); // Clamp health to 10
         System.out.println("Player Health: " + this.health);
     }
 }
