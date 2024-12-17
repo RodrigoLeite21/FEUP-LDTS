@@ -8,7 +8,7 @@ public class StealthEnemy extends Enemy {
     private boolean visible;
 
     public StealthEnemy(int x, int y) {
-        super(x, y, 2, 1, 30, 3); // Health: 2, Speed: 1, Value: 30
+        super(x, y, 2, 2, 30, 3); // Health: 2, Speed: 1, Value: 30
         this.visible = false;
     }
 
