@@ -14,12 +14,13 @@ public interface GUI {
 
     void drawEnemy(Position position, Enemy enemy);
 
-
     void drawText(Position position, String text, String color);
 
     void drawShot(Position position, ShotType shotType);
 
     void drawPowerUp(Position position, PowerUpType type);
+
+    void drawTitleWithHighlight(Position position, String title, String color1, String color2);
 
     void drawTitle(Position position,String title, String color1, String color2);
 
@@ -28,6 +29,8 @@ public interface GUI {
     void refresh() throws IOException;
 
     void close() throws IOException;
+
+    public void drawBox(Position topLeft, int width, int height, String color);
 
     void drawBackground(int width, int height, int health, int wallet, String ShotType, int highScore, boolean b);
 

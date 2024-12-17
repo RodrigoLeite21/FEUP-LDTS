@@ -82,7 +82,7 @@ public class LanternaGUI implements GUI {
 
         if (keyStroke.getKeyType() == KeyType.Enter) return ACTION.SELECT;
 
-        if(keyStroke.getKeyType() == KeyType.Escape) return ACTION.PAUSE;
+        if (keyStroke.getKeyType() == KeyType.Escape) return ACTION.PAUSE;
 
         return ACTION.NONE;
     }
@@ -99,6 +99,7 @@ public class LanternaGUI implements GUI {
 
         drawCharacter(position.getX(), position.getY(), symbol, color);
     }
+
     private String getColorForEnemy(Enemy enemy) {
         if (enemy instanceof BasicEnemy) {
             return "#FF0000"; // Red for BasicEnemy
@@ -182,7 +183,6 @@ public class LanternaGUI implements GUI {
     }
 
 
-
     @Override
     public void drawPowerUp(Position position, PowerUpType type) {
         String color;
@@ -243,34 +243,58 @@ public class LanternaGUI implements GUI {
         drawText(new Position(58, height - 2), "Extra Life: " + extraLifeText, "#FFD700");
     }
 
-
     @Override
-    public void drawTitle(Position position, String title, String color1, String color2) {
+    public void drawTitleWithHighlight(Position position, String title, String color1, String color2) {
         TextGraphics tg = screen.newTextGraphics();
         int x = position.getX();
         int y = position.getY();
 
-        // Split the title into three parts: before "FREE", "FREE", and after "FREE"
-        String[] parts = title.split("FREE", 2);
+        if (title.contains("FREE")) {
+            // Se o título contiver "FREE", destacamos essa parte
+            String[] parts = title.split("FREE", 2);
 
-        // Draw the first part (e.g., "[ ALIEN ")
-        tg.setForegroundColor(TextColor.Factory.fromString(color1));
-        tg.putString(x, y, parts[0]);
+            // Primeira parte
+            tg.setForegroundColor(TextColor.Factory.fromString(color1));
+            tg.putString(x, y, parts[0]);
 
-        // Draw "FREE" in the second color
-        tg.setForegroundColor(TextColor.Factory.fromString(color2));
-        tg.putString(x + parts[0].length(), y, "FREE");
+            // "FREE" com a cor de destaque
+            tg.setForegroundColor(TextColor.Factory.fromString(color2));
+            tg.putString(x + parts[0].length(), y, "FREE");
 
-        // Draw the remaining part (e.g., " WAY ]") in the first color
-        tg.setForegroundColor(TextColor.Factory.fromString(color1));
-        tg.putString(x + parts[0].length() + "FREE".length(), y, " WAY ]");
+            // Parte restante
+            if (parts.length > 1) {
+                tg.setForegroundColor(TextColor.Factory.fromString(color1));
+                tg.putString(x + parts[0].length() + "FREE".length(), y, parts[1]);
+            }
+        } else {
+            // Se o título não contiver "FREE", desenha o texto inteiro na cor principal
+            tg.setForegroundColor(TextColor.Factory.fromString(color1));
+            tg.putString(x, y, title);
+        }
     }
 
 
 
+    @Override
+    public void drawTitle(Position position, String title, String color1, String color2) {
+        TextGraphics tg = screen.newTextGraphics();
+        tg.setForegroundColor(TextColor.Factory.fromString(color1));
+        tg.putString(position.getX(), position.getY(), title);
+    }
 
+    @Override
+    public void drawBox(Position topLeft, int width, int height, String color) {
+        String horizontalLine = "+" + new String(new char[width - 2]).replace('\0', '-') + "+";
+        String sideSpace = "|" + new String(new char[width - 2]).replace('\0', ' ') + "|";
 
+        drawText(topLeft, horizontalLine, color);
 
+        for (int i = 1; i < height - 1; i++) {
+            drawText(new Position(topLeft.getX(), topLeft.getY() + i), sideSpace, color);
+        }
+
+        drawText(new Position(topLeft.getX(), topLeft.getY() + height - 1), horizontalLine, color);
+    }
 
     @Override
     public void clear() {

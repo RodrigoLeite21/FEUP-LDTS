@@ -28,7 +28,7 @@ public class Player extends Element {
 
     public Player(int x, int y) {
         super(x, y);
-        this.health = 10; // Start with full health
+        this.health = 1; // Start with full health
         this.wallet = 0;
         this.score = 0;
     }
