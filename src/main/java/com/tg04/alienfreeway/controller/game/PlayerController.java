@@ -8,6 +8,7 @@ import com.tg04.alienfreeway.model.game.elements.PowerUps;
 import com.tg04.alienfreeway.model.game.elements.Shots;
 import com.tg04.alienfreeway.model.game.elements.ShotType;
 import com.tg04.alienfreeway.model.game.road.Road;
+import com.tg04.alienfreeway.sound.SoundPlayer;
 import com.tg04.alienfreeway.viewer.game.PlayerViewer;
 
 import java.io.IOException;
@@ -54,6 +55,22 @@ public class PlayerController extends GameController {
         if (time - lastShotTime >= cooldown) {
             Shots newShot = player.shoot();
             getModel().getShots().add(newShot);
+
+            // Play corresponding sound based on shot type
+            switch (newShot.getType()) {
+                case BULLET:
+                    SoundPlayer.playSound("sounds/bullet.wav");
+                    break;
+                case LASER:
+                    SoundPlayer.playSound("sounds/laser.wav");
+                    break;
+                case MISSILE:
+                    SoundPlayer.playSound("sounds/missile.wav");
+                    break;
+                case POWER_SHOT:
+                    SoundPlayer.playSound("sounds/power_shot.wav");
+                    break;
+            }
             lastShotTime = time;
         }
     }
