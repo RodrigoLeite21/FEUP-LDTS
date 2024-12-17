@@ -29,27 +29,22 @@ public class ShopMenuController extends MenuController {
 
         // Weapons and Extra Life logic
         switch (selectedIndex) {
-            case 0:
-                if (buyItem(game, 0, "Weapon Bullet purchased!")) {
-                    player.setShotType(ShotType.BULLET);
+            case 0: // Buy Weapon Laser
+                if (buyItem(game, 0, "Weapon Laser purchased!")) {
+                    player.setTemporaryWeapon(ShotType.LASER);
                 }
                 break;
-            case 1: // Buy Weapon Laser
-                if (buyItem(game, 1000, "Weapon Laser purchased!")) {
-                    player.setShotType(ShotType.LASER);
+            case 1: // Buy Weapon Missile
+                if (buyItem(game, 0, "Weapon Missile purchased!")) {
+                    player.setTemporaryWeapon(ShotType.MISSILE);
                 }
                 break;
-            case 2: // Buy Weapon Missile
-                if (buyItem(game, 500, "Weapon Missile purchased!")) {
-                    player.setShotType(ShotType.MISSILE);
-                }
-                break;
-            case 3: // Buy Weapon Power Shot
+            case 2: // Buy Weapon Power Shot
                 if (buyItem(game, 200, "Weapon Power Shot purchased!")) {
-                    player.setShotType(ShotType.POWER_SHOT);
+                    player.setTemporaryWeapon(ShotType.POWER_SHOT);
                 }
                 break;
-            case 4: // Buy Extra Life
+            case 3: // Buy Extra Life
                 buyItem(game, 0, "Extra Life purchased!");
                 break;
             default:

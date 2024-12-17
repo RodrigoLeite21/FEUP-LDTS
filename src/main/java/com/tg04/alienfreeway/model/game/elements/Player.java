@@ -1,5 +1,9 @@
 package com.tg04.alienfreeway.model.game.elements;
 
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+
 public class Player extends Element {
     private int health;
     private int wallet;
@@ -19,6 +23,8 @@ public class Player extends Element {
     private int score;
 
     private ShotType currentShotType = ShotType.BULLET;
+
+    private final ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);
 
     public Player(int x, int y) {
         super(x, y);
@@ -172,5 +178,20 @@ public class Player extends Element {
     public void setHealth(int health) {
         this.health = Math.min(10, health); // Clamp health to 10
         System.out.println("Player Health: " + this.health);
+    }
+
+    public void setTemporaryWeapon(ShotType newWeapon) {
+        this.currentShotType = newWeapon;
+        System.out.println("Weapon changed to: " + newWeapon);
+
+        // Schedule reverting to default weapon
+        scheduler.schedule(() -> {
+            this.currentShotType = ShotType.BULLET;
+            System.out.println("Weapon reverted to default: BULLET");
+        }, 10, TimeUnit.SECONDS);
+    }
+
+    public void stopScheduler() {
+        scheduler.shutdown();
     }
 }
