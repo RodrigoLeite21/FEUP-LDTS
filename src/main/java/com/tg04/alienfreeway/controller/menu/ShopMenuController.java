@@ -30,7 +30,7 @@ public class ShopMenuController extends MenuController {
         // Weapons and Extra Life logic
         switch (selectedIndex) {
             case 0: // Buy Weapon Laser
-                if (buyItem(game, 100, "Weapon Laser purchased!")) {
+                if (buyItem(game, 0, "Weapon Laser purchased!")) {
                     player.setTemporaryWeapon(ShotType.LASER);
                 }
                 break;
