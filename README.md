@@ -2,7 +2,7 @@
 
 ## Game Description 
 
-In a post-apocalyptic world, the player controls a powerful armed tank battling relentless hordes of alien enemies determined to halt their progress. The player navigates the tank vertically, dodging or engaging enemies in a test of skill and strategy. Starting with a basic weapon, 10 health points, and an empty wallet, the goal is to survive as long as possible while collecting rewards and making tactical decisions to adapt to escalating challenges.
+In a post-apocalyptic world, the player controls a powerful armed tank battling relentless hordes of alien enemies determined to halt their progress. The player navigates the tank vertically, dodging or engaging enemies in a test of skill and strategy. Starting with a basic weapon, 10 health points, and an empty wallet, the goal is to survive as long as possible while collecting rewards and making tactical decisions.
 
 Defeating enemies earns coins, which can be used in a store to purchase upgraded shots or an extra life. Upgraded shots temporarily enhance the tank’s firepower for 10 seconds before reverting to the default shot. Since there is no shot inventory, players must carefully plan the timing of their purchases to maximize their effectiveness in combat.
 
