@@ -7,6 +7,7 @@ import com.tg04.alienfreeway.model.Position;
 import com.tg04.alienfreeway.model.game.elements.Enemy;
 import com.tg04.alienfreeway.model.game.elements.Player;
 import com.tg04.alienfreeway.model.game.elements.enemies.*;
+import com.tg04.alienfreeway.model.game.elements.enemies.*;
 import com.tg04.alienfreeway.model.game.road.Road;
 import com.tg04.alienfreeway.viewer.game.EnemyViewer;
 
@@ -22,11 +23,13 @@ public class EnemyController extends GameController {
     private long lastSpecialEnemySpawnTime = 0;
 
 
-    private static final int WAVE_INTERVAL = 12000; // time for waves
-    private static final int SPECIAL_ENEMY_SPAWN_INTERVAL = 120; // time for special enemy spawn
+    private static final int WAVE_INTERVAL = 12000; // 20 seconds for waves
+    private static final int SPECIAL_ENEMY_SPAWN_INTERVAL = 120; // 7 seconds for special enemy spawn
 
     private final EnemyViewer enemyViewer;
     private final Random random = new Random();
+
+
 
     public EnemyController(Road road) {
         super(road);
@@ -61,7 +64,7 @@ public class EnemyController extends GameController {
         }
     }
 
-    private void checkCollisions() {
+    public void checkCollisions() {
         Player player = getModel().getPlayer();
         List<Enemy> currentEnemies = new ArrayList<>(getModel().getEnemies());
         boolean collisionDetected = false; // Ensures damage is applied only once per step
@@ -104,15 +107,20 @@ public class EnemyController extends GameController {
             List<Enemy> enemies = getModel().getEnemies();
 
             int spawnX = getModel().getWidth() - 1;
-            int spawnY = random.nextInt(getModel().getHeight() - 2) + 1;
+            int roadHeight = getModel().getHeight();
 
-            // Randomly generate any type of enemy, including BasicEnemy
-            Enemy enemy = generateRandomEnemy(spawnX, spawnY);
-            enemies.add(enemy);
+            if (roadHeight > 2) { // Ensure height is valid for spawning
+                int spawnY = random.nextInt(roadHeight - 2) + 1;
 
-            lastSpecialEnemySpawnTime = time;
+                // Randomly generate any type of enemy, including BasicEnemy
+                Enemy enemy = generateRandomEnemy(spawnX, spawnY);
+                enemies.add(enemy);
+
+                lastSpecialEnemySpawnTime = time;
+            }
         }
     }
+
 
     private Enemy generateRandomEnemy(int x, int y) {
         int type = random.nextInt(6); // Now includes 6 types, BasicEnemy + 5 special types
@@ -158,4 +166,5 @@ public class EnemyController extends GameController {
     public void render(GUI gui) throws IOException {
         enemyViewer.draw(gui);
     }
+
 }

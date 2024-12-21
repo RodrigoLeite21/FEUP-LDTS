@@ -8,7 +8,7 @@ public class Player extends Element {
     private int health;
     private int wallet;
 
-    private boolean extra_life = false;
+    public boolean extra_life = false;
 
     private boolean doubleShotSpeed = false;
     private boolean temporaryImmunity = false;
@@ -163,6 +163,18 @@ public class Player extends Element {
     // Check active power-ups
     public boolean hasDoubleShotSpeed() {
         return doubleShotSpeed;
+    }
+
+    public boolean hasTemporaryImmunity() {
+        return temporaryImmunity;
+    }
+
+    public boolean hasDoubleMoney() {
+        return doubleMoney;
+    }
+
+    public boolean hasSlowEnemies() {
+        return slowEnemies;
     }
 
 

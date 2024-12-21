@@ -110,8 +110,20 @@ The following screenshots illustrate the general look of our game, as well as th
 </p>
 
 ## Design Patterns
+### MVC (Model-View-Controller)
+- **Classes Involved**:
+  - **Model**: Classes in the model package, such as Player, Enemy, Road, and PowerUps.<br>
+  - **View**: Classes in the viewer package, such as PlayerViewer, RoadViewer, and MenuViewer.<br>
+  - **Controller**: Classes in the controller package, such as PlayerController, RoadController, and ShopMenuController.<br>
 
-We opted to use the **Model-View-Controller** architectural pattern, which divide the implementation into three distinct parts: the model (which holds the data), the controller (which modifies the data of the model) and the view (which show the data and receives user input). These parts interact like this:
+The MVC architecture is used to separate the game logic (Model), user interaction logic (Controller), and rendering logic (View).
+For example, PlayerController manages the player's interactions, Player stores the player's state, and PlayerViewer handles how the player is displayed.
+
+- **Advantages**:
+  - **Separation of Concerns**: Each part of the game logic is modular and easier to manage or extend.
+  - **Testability**: Controllers can be tested independently of the rendering logic.
+  - **Flexibility**: Changes to the view (e.g., graphics library) don't affect the model or controller.
+
 <p style="text-align: center;"> 
   <img src="docs/MVC.png"/>
 </p>
@@ -119,6 +131,85 @@ We opted to use the **Model-View-Controller** architectural pattern, which divid
   <b><i>Fig 8. Model, View and Controller design pattern </i></b>
 </p>
 
-#### **Consequences:**
-- Easy to manage and maintain code
-- Separation of concerns
+### State Pattern
+- **Classes Involved**:
+  - Classes in the states package, such as MainMenuState, GameState, MidGameMenuState, and ShopMenuState.
+
+The game uses a State interface to represent various states (e.g., main menu, gameplay, shop menu).
+The Game class manages the current state and transitions between states using the setState method.
+
+- **Advantages**:
+  - **Ease of Transition**: Simplifies the logic for switching between different states of the game.
+  - **Scalability**: Adding new states (e.g., pause menu) only requires implementing a new class.
+  - **Code Organization**: Each state has its logic encapsulated, reducing complexity. 
+
+<p style="text-align: center;"> 
+  <img src="docs/State.png"/>
+</p>
+<p style="text-align: center;">
+  <b><i>Fig 9. State design pattern </i></b>
+</p>
+
+### Observer Pattern
+- **Classes Involved**:
+  - Not directly implemented as a library utility, but implied in event handling mechanisms like listening for ACTION inputs in LanternaGUI or managing player power-ups.
+Player class uses methods like activatePowerUp and updatePowerUpTimers to manage temporary power-up effects.
+
+This pattern is implicitly used for managing inputs and reactions, such as key presses triggering corresponding actions in the game.
+
+- **Advantages**:
+  - **Decoupling**: Separates the input logic from the actions triggered.
+  - **Extensibility**: New interactions can be added without modifying the existing structure.
+
+<p style="text-align: center;"> 
+  <img src="docs/Observer.png"/>
+</p>
+<p style="text-align: center;">
+  <b><i>Fig 10. Observer design pattern </i></b>
+</p>
+
+### Builder Pattern
+- **Classes Involved**:
+  - RoadBuilder.
+
+The RoadBuilder class encapsulates the construction logic for creating the Road object, including walls, enemies, and power-ups.
+This pattern abstracts the complexity of assembling a complete Road.
+
+- **Advantages**:
+  - **Modularity**: Simplifies the creation of complex objects by breaking down the construction process.
+  - **Readability**: The construction process is more readable and maintainable.
+  
+### Strategy Pattern
+- **Classes Involved**:
+  - Enemy subclasses (e.g., ArmoredEnemy, StealthEnemy, ZigZagEnemy).
+
+Different enemy types implement unique behavior (e.g., movement patterns, health properties) while inheriting from a common Enemy class.
+
+- **Advantages**:
+  - **Behavior Flexibility**: Allows easily swapping or adding new enemy behaviors.
+  - **Code Reuse**: Shared logic resides in the Enemy superclass.
+
+<p style="text-align: center;"> 
+  <img src="docs/Strategy.png"/>
+</p>
+<p style="text-align: center;">
+  <b><i>Fig 12. Strategy design pattern </i></b>
+</p>
+
+### Singleton Pattern
+- **Classes Involved**:
+  - SoundPlayer (if configured as a single utility for sound management).
+
+SoundPlayer handles background music and sound effects, and it can be treated as a singleton to ensure a single point of audio control.
+
+- **Advantages**:
+  - **Resource Efficiency**: Ensures that only one instance of the sound manager exists.
+  - **Global Access**: Centralizes sound control for easy management.
+
+<p style="text-align: center;"> 
+  <img src="docs/Singleton.png"/>
+</p>
+<p style="text-align: center;">
+  <b><i>Fig 13. Singleton design pattern </i></b>
+</p>
+
