@@ -56,10 +56,10 @@ This project was developed by *Afonso Pereira* (*up202305652*@fe.up.pt), *João 
 The following screenshots illustrate the general look of our game, as well as the divergent functionalities:
 
 ### Game Preview
-<p style="text-align: center;">  
+<p align="center" justify="center">  
   <img src="docs/GamePlay1.png"/>  
 </p>  
-<p style="text-align: center;">  
+<p align="center">  
   <b><i>Fig 1. Gameplay of Alien Free Way</i></b>  
 </p>
 
