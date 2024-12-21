@@ -76,14 +76,14 @@ The following screenshots illustrate the general look of our game, as well as th
   <img src="docs/MainMenu.png"/>  
 </p>  
 <p style="text-align: center;">  
-  <b><i>Fig 4. Main Menu</i></b>  
+  <b><i>Fig 3. Main Menu</i></b>  
 </p>
 
 <p style="text-align: center;">  
   <img src="docs/MidGameMenu.png"/>  
 </p>  
 <p style="text-align: center;">  
-  <b><i>Fig 5. Mid Game Menu</i></b>  
+  <b><i>Fig 4. Mid Game Menu</i></b>  
 </p>
 
 <p style="text-align: center;">  
@@ -97,7 +97,7 @@ The following screenshots illustrate the general look of our game, as well as th
   <img src="docs/GameOverMenu.png"/>  
 </p>  
 <p style="text-align: center;">  
-  <b><i>Fig 5. Game Over Menu</i></b>  
+  <b><i>Fig 6. Game Over Menu</i></b>  
 </p>
 
 ## UML Schema
@@ -106,7 +106,7 @@ The following screenshots illustrate the general look of our game, as well as th
   <img src="docs/UML.png"/>  
 </p>  
 <p style="text-align: center;">  
-  <b><i>Fig 6. UML Schema</i></b>  
+  <b><i>Fig 7. UML Schema</i></b>  
 </p>
 
 ## Design Patterns
@@ -116,7 +116,7 @@ We opted to use the **Model-View-Controller** architectural pattern, which divid
   <img src="docs/MVC.png"/>
 </p>
 <p style="text-align: center;">
-  <b><i>Fig 7. Model, View and Controller design pattern </i></b>
+  <b><i>Fig 8. Model, View and Controller design pattern </i></b>
 </p>
 
 #### **Consequences:**
