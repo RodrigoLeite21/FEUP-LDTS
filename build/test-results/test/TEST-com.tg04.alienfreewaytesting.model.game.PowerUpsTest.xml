@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.model.game.PowerUpsTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2024-12-22T16:12:30" hostname="MacBookAir.Home" time="0.005">
+<testsuite name="com.tg04.alienfreewaytesting.model.game.PowerUpsTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2024-12-22T19:36:06" hostname="MacBookAir.Home" time="0.003">
   <properties/>
   <testcase name="testDifferentPowerUpTypes()" classname="com.tg04.alienfreewaytesting.model.game.PowerUpsTest" time="0.002"/>
-  <testcase name="testPowerUpsInitialization()" classname="com.tg04.alienfreewaytesting.model.game.PowerUpsTest" time="0.001"/>
-  <testcase name="testNegativeDurationClampedToZero()" classname="com.tg04.alienfreewaytesting.model.game.PowerUpsTest" time="0.0"/>
+  <testcase name="testPowerUpsInitialization()" classname="com.tg04.alienfreewaytesting.model.game.PowerUpsTest" time="0.0"/>
+  <testcase name="testNegativeDurationClampedToZero()" classname="com.tg04.alienfreewaytesting.model.game.PowerUpsTest" time="0.001"/>
   <testcase name="testInvalidDuration()" classname="com.tg04.alienfreewaytesting.model.game.PowerUpsTest" time="0.0"/>
   <testcase name="testPositionConsistency()" classname="com.tg04.alienfreewaytesting.model.game.PowerUpsTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>

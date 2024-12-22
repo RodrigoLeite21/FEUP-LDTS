@@ -14,8 +14,14 @@ public class Game {
     private State state;
     private State previousState;
 
+    // Default constructor
     public Game() throws IOException, FontFormatException, URISyntaxException {
-        this.gui = new LanternaGUI(80, 24);
+        this(new LanternaGUI(80, 24));
+    }
+
+    // Constructor with GUI injection
+    public Game(LanternaGUI gui) {
+        this.gui = gui;
         this.state = new MainMenuState();
         System.out.println("Game initialized with MainMenuState");
     }
@@ -35,12 +41,16 @@ public class Game {
         this.state = state;
     }
 
+    public State getState() {
+        return this.state;
+    }
+
     public State getPreviousState() {
         return this.previousState;
     }
 
 
-    private void start() throws IOException {
+    public void start() throws IOException {
         int FPS = 50;
         int frameTime = 1000 / FPS;
 
@@ -68,4 +78,6 @@ public class Game {
             gui.close();
         }
     }
+
+
 }

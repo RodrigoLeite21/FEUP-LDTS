@@ -1,4 +1,4 @@
-package com.tg04.alienfreewaytesting.gui;
+package com.tg04.alienfreewaytesting.view;
 
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
