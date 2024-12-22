@@ -56,56 +56,56 @@ This project was developed by *Afonso Pereira* (*up202305652*@fe.up.pt), *João 
 The following screenshots illustrate the general look of our game, as well as the divergent functionalities:
 
 ### Game Preview
-<p style="text-align: center;">  
+<p align="center" justify="center">  
   <img src="docs/GamePlay1.png"/>  
 </p>  
-<p style="text-align: center;">  
+<p align="center">  
   <b><i>Fig 1. Gameplay of Alien Free Way</i></b>  
 </p>
 
 ### Laser Shot
-<p style="text-align: center;">  
+<p align="center" justify="center">  
   <img src="docs/GamePlay2.png"/>  
 </p>  
-<p style="text-align: center;">  
+<p align="center">   
   <b><i>Fig 2. Gameplay of Alien Free Way with laser shot</i></b>    
 </p>
 
 #### Menus
-<p style="text-align: center;">  
+<p align="center" justify="center"> 
   <img src="docs/MainMenu.png"/>  
 </p>  
-<p style="text-align: center;">  
+<p align="center"> 
   <b><i>Fig 3. Main Menu</i></b>  
 </p>
 
-<p style="text-align: center;">  
+<p align="center" justify="center">   
   <img src="docs/MidGameMenu.png"/>  
 </p>  
-<p style="text-align: center;">  
+<p align="center"> 
   <b><i>Fig 4. Mid Game Menu</i></b>  
 </p>
 
-<p style="text-align: center;">  
+<p align="center" justify="center">   
   <img src="docs/ShopMenu.png"/>  
 </p>  
-<p style="text-align: center;">  
+<p align="center"> 
   <b><i>Fig 5. Shop Menu</i></b>  
 </p>
 
-<p style="text-align: center;">  
+<p align="center" justify="center">   
   <img src="docs/GameOverMenu.png"/>  
 </p>  
-<p style="text-align: center;">  
+<p align="center">   
   <b><i>Fig 6. Game Over Menu</i></b>  
 </p>
 
 ## UML Schema
 
-<p style="text-align: center;">  
+<p align="center" justify="center">  
   <img src="docs/UML.png"/>  
 </p>  
-<p style="text-align: center;">  
+<p align="center">   
   <b><i>Fig 7. UML Schema</i></b>  
 </p>
 
@@ -124,10 +124,10 @@ For example, PlayerController manages the player's interactions, Player stores t
   - **Testability**: Controllers can be tested independently of the rendering logic.
   - **Flexibility**: Changes to the view (e.g., graphics library) don't affect the model or controller.
 
-<p style="text-align: center;"> 
+<p align="center" justify="center">  
   <img src="docs/MVC.png"/>
 </p>
-<p style="text-align: center;">
+<p align="center"> 
   <b><i>Fig 8. Model, View and Controller design pattern </i></b>
 </p>
 
@@ -143,10 +143,10 @@ The Game class manages the current state and transitions between states using th
   - **Scalability**: Adding new states (e.g., pause menu) only requires implementing a new class.
   - **Code Organization**: Each state has its logic encapsulated, reducing complexity. 
 
-<p style="text-align: center;"> 
+<p align="center" justify="center"> 
   <img src="docs/State.png"/>
 </p>
-<p style="text-align: center;">
+<p align="center"> 
   <b><i>Fig 9. State design pattern </i></b>
 </p>
 
@@ -161,10 +161,10 @@ This pattern is implicitly used for managing inputs and reactions, such as key p
   - **Decoupling**: Separates the input logic from the actions triggered.
   - **Extensibility**: New interactions can be added without modifying the existing structure.
 
-<p style="text-align: center;"> 
+<p align="center" justify="center">
   <img src="docs/Observer.png"/>
 </p>
-<p style="text-align: center;">
+<p align="center"> 
   <b><i>Fig 10. Observer design pattern </i></b>
 </p>
 
@@ -178,6 +178,13 @@ This pattern abstracts the complexity of assembling a complete Road.
 - **Advantages**:
   - **Modularity**: Simplifies the creation of complex objects by breaking down the construction process.
   - **Readability**: The construction process is more readable and maintainable.
+
+<p align="center" justify="center">
+  <img src="docs/Builder.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 11. Builder design pattern </i></b>
+</p>
   
 ### Strategy Pattern
 - **Classes Involved**:
@@ -189,10 +196,10 @@ Different enemy types implement unique behavior (e.g., movement patterns, health
   - **Behavior Flexibility**: Allows easily swapping or adding new enemy behaviors.
   - **Code Reuse**: Shared logic resides in the Enemy superclass.
 
-<p style="text-align: center;"> 
+<p align="center" justify="center"> 
   <img src="docs/Strategy.png"/>
 </p>
-<p style="text-align: center;">
+<p align="center"> 
   <b><i>Fig 12. Strategy design pattern </i></b>
 </p>
 
@@ -206,10 +213,10 @@ SoundPlayer handles background music and sound effects, and it can be treated as
   - **Resource Efficiency**: Ensures that only one instance of the sound manager exists.
   - **Global Access**: Centralizes sound control for easy management.
 
-<p style="text-align: center;"> 
+<p align="center" justify="center">
   <img src="docs/Singleton.png"/>
 </p>
-<p style="text-align: center;">
+<p align="center">
   <b><i>Fig 13. Singleton design pattern </i></b>
 </p>
 
