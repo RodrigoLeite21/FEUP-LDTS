@@ -3,8 +3,8 @@ package com.tg04.alienfreeway.model;
 import java.util.Objects;
 
 public class Position {
-    private final int x;
-    private final int y;
+    private int x;
+    private int y;
 
     public Position(int x, int y) {
         this.x = x;
@@ -27,19 +27,6 @@ public class Position {
         return new Position(x, y + 1);
     }
 
-    public Position getRandomNeighbour() {
-        int n = (int) (Math.random() * 4);
-        switch (n) {
-            case 0:
-                return getUp();
-            case 1:
-                return getRight();
-            case 2:
-                return getDown();
-            default:
-                return getLeft();
-        }
-    }
 
     public int getX() {
         return x;
@@ -60,5 +47,13 @@ public class Position {
     @Override
     public int hashCode() {
         return Objects.hash(x, y);
+    }
+
+    public void setX(int i) {
+        this.x = i;
+    }
+
+    public void setY(int i) {
+        this.y = i;
     }
 }

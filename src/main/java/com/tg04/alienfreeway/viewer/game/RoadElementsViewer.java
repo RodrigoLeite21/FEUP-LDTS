@@ -24,7 +24,7 @@ public class RoadElementsViewer extends Viewer<Road> {
     }
 
     @Override
-    protected void drawElements(GUI gui) throws IOException {
+    public void drawElements(GUI gui) throws IOException {
         playerViewer.draw(gui);
         enemyViewer.draw(gui);
         powerUpsViewer.draw(gui);

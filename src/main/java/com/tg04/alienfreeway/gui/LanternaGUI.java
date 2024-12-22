@@ -26,6 +26,9 @@ import java.net.URL;
 public class LanternaGUI implements GUI {
     private final Screen screen;
 
+    public LanternaGUI(Screen screen) {
+        this.screen = screen;
+    }
     public LanternaGUI(int width, int height) throws IOException, FontFormatException, URISyntaxException {
         AWTTerminalFontConfiguration fontConfig = loadSquareFont();
         Terminal terminal = createTerminal(width, height, fontConfig);

@@ -15,7 +15,7 @@ public class EnemyViewer extends Viewer<List<Enemy>> {
     private static final int LAST_LINE = 22;
 
     @Override
-    protected void drawElements(GUI gui) {
+    public void drawElements(GUI gui) {
         for (Enemy enemy : getModel()) {
             int y = enemy.getPosition().getY();
             if (y > HUD_HEIGHT && y < LAST_LINE) {

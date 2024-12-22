@@ -61,6 +61,7 @@ public class EnemyController extends GameController {
             if (enemy instanceof StealthEnemy) {
                 ((StealthEnemy) enemy).updateVisibility(getModel().getPlayer());
             }
+
         }
     }
 

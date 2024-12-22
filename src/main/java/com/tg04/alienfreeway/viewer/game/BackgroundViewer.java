@@ -10,7 +10,7 @@ public class BackgroundViewer extends Viewer<Road> {
     }
 
     @Override
-    protected void drawElements(GUI gui) {
+    public void drawElements(GUI gui) {
         gui.drawBackground(
                 80,
                 24,

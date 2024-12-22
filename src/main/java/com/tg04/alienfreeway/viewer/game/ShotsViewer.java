@@ -12,7 +12,7 @@ public class ShotsViewer extends Viewer<List<Shots>> {
     }
 
     @Override
-    protected void drawElements(GUI gui) {
+    public void drawElements(GUI gui) {
         for (Shots shot : getModel()) {
             gui.drawShot(shot.getPosition(), shot.getType());
         }

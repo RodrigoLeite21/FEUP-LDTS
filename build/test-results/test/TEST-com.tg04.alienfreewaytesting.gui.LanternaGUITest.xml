@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.tg04.alienfreewaytesting.gui.LanternaGUITest" tests="9" skipped="0" failures="0" errors="0" timestamp="2024-12-22T00:31:29" hostname="afonso-ASUS-TUF-Gaming-A15-FA507NV-FA507NV" time="0.298">
+  <properties/>
+  <testcase name="testDrawPowerUp()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.241"/>
+  <testcase name="testClear()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.002"/>
+  <testcase name="testClose()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.002"/>
+  <testcase name="testDrawPlayer()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.002"/>
+  <testcase name="testDrawShot()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.002"/>
+  <testcase name="testDrawText()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.001"/>
+  <testcase name="testRefresh()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.001"/>
+  <testcase name="testDrawEnemy()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.002"/>
+  <testcase name="testDrawBackground()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.041"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -24,7 +24,7 @@ public class ShopMenuViewer extends MenuViewer {
     }
 
     @Override
-    protected void drawElements(GUI gui) {
+    public void drawElements(GUI gui) {
         gui.drawBox(new Position(19, 7), 40, 11, "#FFFFFF");
         super.drawElements(gui);
         gui.drawText(new Position(34, 18), "Wallet: " + player.getWallet(), "#00FF00");

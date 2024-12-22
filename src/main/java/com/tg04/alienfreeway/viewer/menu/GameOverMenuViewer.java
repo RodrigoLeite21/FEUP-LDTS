@@ -24,7 +24,7 @@ public class GameOverMenuViewer extends MenuViewer {
     }
 
     @Override
-    protected void drawElements(GUI gui) {
+    public void drawElements(GUI gui) {
         super.drawElements(gui);
         gui.drawText(new Position(30, 17), "High Score: " + player.getScore(), "#00FF00");
     }

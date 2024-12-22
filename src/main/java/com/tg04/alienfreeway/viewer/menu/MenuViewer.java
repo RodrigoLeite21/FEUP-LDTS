@@ -20,14 +20,20 @@ public abstract class MenuViewer extends Viewer<Menu> {
     }
 
     @Override
-    protected void drawElements(GUI gui) {
+    public void drawElements(GUI gui) {
+        Menu menu = getModel();
         drawTitle(gui);
+        if(menu.getNumberEntries() == 0) {
+            return;
+        }
         drawOptions(gui);
     }
 
     protected void drawTitle(GUI gui) {
+        System.out.println("drawTitle called with title: " + title);
         gui.drawTitleWithHighlight(titlePosition, title, titleColor, highlightColor);
     }
+
 
     private void drawOptions(GUI gui) {
         Menu menu = getModel();

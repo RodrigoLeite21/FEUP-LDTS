@@ -9,7 +9,7 @@ public class PowerUps extends Element {
     public PowerUps(Position position, PowerUpType type, int duration) {
         super(position.getX(), position.getY()); // Pass x and y to Element
         this.type = type;
-        this.duration = duration;
+        this.duration = Math.max(0, duration);
     }
 
     public PowerUpType getType() {

@@ -4,4 +4,17 @@ public class Wall extends Element {
     public Wall(int x, int y) {
         super(x, y);
     }
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Wall wall = (Wall) obj;
+        return this.getPosition().equals(wall.getPosition());
+    }
+
+    @Override
+    public int hashCode() {
+        return getPosition().hashCode();
+    }
+
 }
