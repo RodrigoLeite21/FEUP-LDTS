@@ -1,9 +1,8 @@
-package com.tg04.alienfreewaytesting.view.game;
+package com.tg04.alienfreewaytesting.viewer.game;
 
 import com.tg04.alienfreeway.gui.GUI;
 import com.tg04.alienfreeway.model.Position;
 import com.tg04.alienfreeway.model.game.elements.*;
-import com.tg04.alienfreeway.model.game.elements.enemies.HealingEnemy;
 import com.tg04.alienfreeway.model.game.road.Road;
 import com.tg04.alienfreeway.viewer.game.RoadElementsViewer;
 import org.junit.jupiter.api.BeforeEach;

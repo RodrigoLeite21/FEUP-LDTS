@@ -1,4 +1,4 @@
-package com.tg04.alienfreewaytesting.view.menu;
+package com.tg04.alienfreewaytesting.viewer.menu;
 
 import com.tg04.alienfreeway.gui.GUI;
 import com.tg04.alienfreeway.model.Position;
@@ -7,7 +7,6 @@ import com.tg04.alienfreeway.model.menu.Menu;
 import com.tg04.alienfreeway.viewer.menu.GameOverMenuViewer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.InOrder;
 
 import static org.mockito.Mockito.*;
 

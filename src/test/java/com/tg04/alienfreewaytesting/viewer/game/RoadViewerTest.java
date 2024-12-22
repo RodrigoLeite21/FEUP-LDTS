@@ -1,4 +1,4 @@
-package com.tg04.alienfreewaytesting.view.game;
+package com.tg04.alienfreewaytesting.viewer.game;
 
 import com.tg04.alienfreeway.gui.GUI;
 import com.tg04.alienfreeway.model.game.road.Road;
