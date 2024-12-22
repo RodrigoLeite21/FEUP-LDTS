@@ -16,6 +16,10 @@ public class GameOverState implements State {
         this.gameOverMenuController = new GameOverMenuController(gameOverMenu, player);
     }
 
+    public GameOverState(GameOverMenuController gameOverMenuController) {
+        this.gameOverMenuController = gameOverMenuController;
+    }
+
     @Override
     public void step(Game game, GUI gui, long time) throws IOException {
         GUI.ACTION action = gui.getNextAction();

@@ -1,0 +1,82 @@
+package com.tg04.alienfreewaytesting.states;
+
+import com.tg04.alienfreeway.Game;
+import com.tg04.alienfreeway.controller.menu.ShopMenuController;
+import com.tg04.alienfreeway.gui.GUI;
+import com.tg04.alienfreeway.model.game.elements.Player;
+import com.tg04.alienfreeway.states.ShopMenuState;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
+
+import static org.mockito.Mockito.*;
+
+public class ShopMenuStateTest {
+    private Game game;
+    private GUI gui;
+    private Player player;
+    private ShopMenuController shopMenuController;
+    private ShopMenuState shopMenuState;
+
+    @BeforeEach
+    public void setUp() {
+        // Mock dependencies
+        game = mock(Game.class);
+        gui = mock(GUI.class);
+        player = mock(Player.class);
+        shopMenuController = mock(ShopMenuController.class);
+
+        // Inject mocked controller into ShopMenuState
+        shopMenuState = new ShopMenuState(shopMenuController);
+    }
+
+    @Test
+    public void testStepCallsControllerMethods() throws IOException {
+        // Mock GUI behavior
+        when(gui.getNextAction()).thenReturn(GUI.ACTION.SELECT);
+
+        // Call the step method
+        shopMenuState.step(game, gui, 1000);
+
+        // Verify interactions
+        verify(gui).getNextAction();
+        verify(gui).clear();
+
+        // Verify controller methods are invoked
+        verify(shopMenuController).step(game, GUI.ACTION.SELECT, 1000);
+        verify(shopMenuController).render(gui);
+    }
+
+    @Test
+    public void testActionHandledCorrectly() throws IOException {
+        // Mock GUI behavior for UP action
+        when(gui.getNextAction()).thenReturn(GUI.ACTION.UP);
+
+        // Call the step method
+        shopMenuState.step(game, gui, 1000);
+
+        // Verify action is handled by controller
+        verify(gui).getNextAction();
+        verify(shopMenuController).step(game, GUI.ACTION.UP, 1000);
+        verify(shopMenuController).render(gui);
+    }
+
+    @Test
+    public void testNoExtraInteractions() throws IOException {
+        // Mock no action to be taken
+        when(gui.getNextAction()).thenReturn(GUI.ACTION.NONE);
+
+        // Call the step method
+        shopMenuState.step(game, gui, 1000);
+
+        // Verify key interactions
+        verify(gui).getNextAction();
+        verify(gui).clear();
+        verify(shopMenuController).step(game, GUI.ACTION.NONE, 1000);
+        verify(shopMenuController).render(gui);
+
+        // Ensure no unexpected interactions
+        verifyNoMoreInteractions(gui, shopMenuController);
+    }
+}

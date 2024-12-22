@@ -23,4 +23,8 @@ public class GameState implements State {
         roadController.step(game, action, time);
         roadController.render(gui);
     }
+
+    public RoadController getRoadController() {
+        return roadController;
+    }
 }
