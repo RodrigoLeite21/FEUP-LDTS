@@ -17,6 +17,10 @@ public class ShopMenuState implements State {
         this.shopMenuController = new ShopMenuController(shopMenu, player);
     }
 
+    public ShopMenuState(ShopMenuController shopMenuController) {
+        this.shopMenuController = shopMenuController;
+    }
+
     @Override
     public void step(Game game, GUI gui, long time) throws IOException {
         GUI.ACTION action = gui.getNextAction();

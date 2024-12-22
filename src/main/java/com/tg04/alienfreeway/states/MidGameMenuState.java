@@ -17,6 +17,10 @@ public class MidGameMenuState implements State {
         this.midGameMenuController = new MidGameMenuController(midGameMenu, player);
     }
 
+    public MidGameMenuState(MidGameMenuController midGameMenuController) {
+        this.midGameMenuController = midGameMenuController;
+    }
+
     @Override
     public void step(Game game, GUI gui, long time) throws IOException {
         GUI.ACTION action = gui.getNextAction();
