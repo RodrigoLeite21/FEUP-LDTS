@@ -42,7 +42,7 @@ This project was developed by *Afonso Pereira* (*up202305652*@fe.up.pt), *João 
   - **Shots**: Temporarily increases the player's shooting speed.
   - **Immunity**: Grants temporary immunity from damage.
   - **Cash**: Temporarily doubles the coins earned by the player.
-  - **Slow**: Temporarily reduces the speed of enemies.
+  - **Slow**: Permanently slows down already spawned enemies.
   - **Heal**: Restores a portion of the player's health.
 - **Connected menus**:
   - **Main Menu**: Start or quit the game.

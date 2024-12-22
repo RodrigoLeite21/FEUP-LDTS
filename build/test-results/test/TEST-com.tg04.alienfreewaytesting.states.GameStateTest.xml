@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.tg04.alienfreewaytesting.states.GameStateTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2024-12-22T16:12:30" hostname="MacBookAir.Home" time="0.164">
+  <properties/>
+  <testcase name="testGameStateStep()" classname="com.tg04.alienfreewaytesting.states.GameStateTest" time="0.164"/>
+  <system-out><![CDATA[Starting road creation...
+Player created at: com.tg04.alienfreeway.model.Position@3cd
+Enemies created: 3
+Walls created: 160
+Power-ups initialized as empty.
+Shots list initialized
+Road creation complete.
+RoadController initialized
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
