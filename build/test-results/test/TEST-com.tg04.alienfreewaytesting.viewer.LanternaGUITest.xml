@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.tg04.alienfreewaytesting.viewer.LanternaGUITest" tests="9" skipped="0" failures="0" errors="0" timestamp="2024-12-22T20:31:05" hostname="MacBookAir.Home" time="0.071">
+  <properties/>
+  <testcase name="testDrawPowerUp()" classname="com.tg04.alienfreewaytesting.viewer.LanternaGUITest" time="0.031"/>
+  <testcase name="testClear()" classname="com.tg04.alienfreewaytesting.viewer.LanternaGUITest" time="0.001"/>
+  <testcase name="testClose()" classname="com.tg04.alienfreewaytesting.viewer.LanternaGUITest" time="0.001"/>
+  <testcase name="testDrawPlayer()" classname="com.tg04.alienfreewaytesting.viewer.LanternaGUITest" time="0.001"/>
+  <testcase name="testDrawShot()" classname="com.tg04.alienfreewaytesting.viewer.LanternaGUITest" time="0.001"/>
+  <testcase name="testDrawText()" classname="com.tg04.alienfreewaytesting.viewer.LanternaGUITest" time="0.001"/>
+  <testcase name="testRefresh()" classname="com.tg04.alienfreewaytesting.viewer.LanternaGUITest" time="0.001"/>
+  <testcase name="testDrawEnemy()" classname="com.tg04.alienfreewaytesting.viewer.LanternaGUITest" time="0.001"/>
+  <testcase name="testDrawBackground()" classname="com.tg04.alienfreewaytesting.viewer.LanternaGUITest" time="0.032"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

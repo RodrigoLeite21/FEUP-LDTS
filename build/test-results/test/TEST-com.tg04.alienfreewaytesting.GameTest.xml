@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.GameTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2024-12-22T19:36:05" hostname="MacBookAir.Home" time="0.983">
+<testsuite name="com.tg04.alienfreewaytesting.GameTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2024-12-22T20:31:04" hostname="MacBookAir.Home" time="0.873">
   <properties/>
-  <testcase name="testMultipleTransitions()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.435"/>
+  <testcase name="testMultipleTransitions()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.387"/>
   <testcase name="testTransitionToNullState()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.001"/>
-  <testcase name="testStateStepCalledDuringGameLoop()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.224"/>
-  <testcase name="testGUIResourceManagement()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.164"/>
-  <testcase name="testSetStateUpdatesCorrectly()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.024"/>
+  <testcase name="testStateStepCalledDuringGameLoop()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.234"/>
+  <testcase name="testGUIResourceManagement()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.116"/>
+  <testcase name="testSetStateUpdatesCorrectly()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.001"/>
   <testcase name="testGeneralStateTransitions()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.001"/>
-  <testcase name="testStartEndsWhenStateIsNull()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.128"/>
+  <testcase name="testStartEndsWhenStateIsNull()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.131"/>
   <system-out><![CDATA[Game initialized with MainMenuState
 Game initialized with MainMenuState
 Game initialized with MainMenuState
