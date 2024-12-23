@@ -30,7 +30,7 @@ public class GameOverMenuControllerTest {
     }
 
     @Test
-    void testExecuteUseExtraLife() throws IOException {
+    void testExecuteUseExtraLife() {
         when(menu.isSelectedSpecific("use extra life")).thenReturn(true);
         when(player.hasExtraLife()).thenReturn(true);
 
@@ -42,7 +42,7 @@ public class GameOverMenuControllerTest {
     }
 
     @Test
-    void testExecuteUseExtraLife_NoLives() throws IOException {
+    void testExecuteUseExtraLife_NoLives() {
         when(menu.isSelectedSpecific("use extra life")).thenReturn(true);
         when(player.hasExtraLife()).thenReturn(false);
 
@@ -54,7 +54,7 @@ public class GameOverMenuControllerTest {
     }
 
     @Test
-    void testExecuteRestart() throws IOException {
+    void testExecuteRestart() {
         when(menu.isSelectedSpecific("restart")).thenReturn(true);
 
         controller.executeSelectedOption(game);
@@ -63,7 +63,7 @@ public class GameOverMenuControllerTest {
     }
 
     @Test
-    void testExecuteQuit() throws IOException {
+    void testExecuteQuit() {
         when(menu.isSelectedSpecific("quit")).thenReturn(true);
 
         controller.executeSelectedOption(game);

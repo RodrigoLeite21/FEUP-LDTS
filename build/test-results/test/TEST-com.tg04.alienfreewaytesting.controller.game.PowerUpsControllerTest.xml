@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.controller.game.PowerUpsControllerTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2024-12-23T21:04:45" hostname="RLeite-IdeaPad-3-15ALC6" time="0.064">
+<testsuite name="com.tg04.alienfreewaytesting.controller.game.PowerUpsControllerTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2024-12-23T21:27:14" hostname="RLeite-IdeaPad-3-15ALC6" time="0.079">
   <properties/>
-  <testcase name="testSpawnPowerUps()" classname="com.tg04.alienfreewaytesting.controller.game.PowerUpsControllerTest" time="0.005"/>
-  <testcase name="testSlowDownEnemiesPowerUp()" classname="com.tg04.alienfreewaytesting.controller.game.PowerUpsControllerTest" time="0.034"/>
-  <testcase name="testPowerUpCollision()" classname="com.tg04.alienfreewaytesting.controller.game.PowerUpsControllerTest" time="0.004"/>
-  <testcase name="testPowerUpMovement()" classname="com.tg04.alienfreewaytesting.controller.game.PowerUpsControllerTest" time="0.004"/>
+  <testcase name="testSpawnPowerUps()" classname="com.tg04.alienfreewaytesting.controller.game.PowerUpsControllerTest" time="0.006"/>
+  <testcase name="testSlowDownEnemiesPowerUp()" classname="com.tg04.alienfreewaytesting.controller.game.PowerUpsControllerTest" time="0.047"/>
+  <testcase name="testPowerUpCollision()" classname="com.tg04.alienfreewaytesting.controller.game.PowerUpsControllerTest" time="0.006"/>
+  <testcase name="testPowerUpMovement()" classname="com.tg04.alienfreewaytesting.controller.game.PowerUpsControllerTest" time="0.003"/>
   <testcase name="testRenderPowerUps()" classname="com.tg04.alienfreewaytesting.controller.game.PowerUpsControllerTest" time="0.015"/>
-  <system-out><![CDATA[Spawned Power-Up: HEAL at Y=1
-Spawned Power-Up: TEMPORARY_IMMUNITY at Y=2
+  <system-out><![CDATA[Spawned Power-Up: TEMPORARY_IMMUNITY at Y=2
+Spawned Power-Up: TEMPORARY_IMMUNITY at Y=1
 Power-Up Collected: SLOW_ENEMIES
 Enemies slowed down!
 Power-Up: SLOW ENEMIES Activated
-Spawned Power-Up: TEMPORARY_IMMUNITY at Y=3
+Spawned Power-Up: SLOW_ENEMIES at Y=2
 Power-Up Collected: DOUBLE_MONEY
 Power-Up: DOUBLE MONEY Activated
 ]]></system-out>

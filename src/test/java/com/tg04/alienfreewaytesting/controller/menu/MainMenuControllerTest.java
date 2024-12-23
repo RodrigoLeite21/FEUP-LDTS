@@ -32,7 +32,7 @@ public class MainMenuControllerTest {
     }
 
     @Test
-    void testExecutePlayOption() throws IOException {
+    void testExecutePlayOption() {
         when(menu.isSelectedSpecific("play")).thenReturn(true);
 
         controller.executeSelectedOption(game);
@@ -41,7 +41,7 @@ public class MainMenuControllerTest {
     }
 
     @Test
-    void testExecuteQuitOption() throws IOException {
+    void testExecuteQuitOption() {
         when(menu.isSelectedSpecific("quit")).thenReturn(true);
 
         controller.executeSelectedOption(game);
@@ -64,7 +64,7 @@ public class MainMenuControllerTest {
     @Test
     void testRender() throws IOException {
         controller.render(gui);
-        verify(menuViewer, never()).draw(gui); // Viewer is not injected in this case
+        verify(menuViewer, never()).draw(gui);
     }
 }
 

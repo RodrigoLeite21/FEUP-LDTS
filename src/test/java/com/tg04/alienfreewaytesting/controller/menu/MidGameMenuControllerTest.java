@@ -35,7 +35,7 @@ public class MidGameMenuControllerTest {
     }
 
     @Test
-    void testExecuteResumeOption() throws IOException {
+    void testExecuteResumeOption() {
         when(menu.isSelectedSpecific("resume")).thenReturn(true);
         when(game.getPreviousState()).thenReturn(Mockito.mock(GameState.class));
 
@@ -45,7 +45,7 @@ public class MidGameMenuControllerTest {
     }
 
     @Test
-    void testExecuteRestartOption() throws IOException {
+    void testExecuteRestartOption() {
         when(menu.isSelectedSpecific("restart")).thenReturn(true);
 
         controller.executeSelectedOption(game);
@@ -54,7 +54,7 @@ public class MidGameMenuControllerTest {
     }
 
     @Test
-    void testExecuteShopOption() throws IOException {
+    void testExecuteShopOption() {
         when(menu.isSelectedSpecific("shop")).thenReturn(true);
 
         controller.executeSelectedOption(game);
@@ -63,7 +63,7 @@ public class MidGameMenuControllerTest {
     }
 
     @Test
-    void testExecuteQuitOption() throws IOException {
+    void testExecuteQuitOption() {
         when(menu.isSelectedSpecific("quit")).thenReturn(true);
 
         controller.executeSelectedOption(game);

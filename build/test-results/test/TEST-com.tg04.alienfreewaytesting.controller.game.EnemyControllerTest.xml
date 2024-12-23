@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.controller.game.EnemyControllerTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2024-12-23T21:04:44" hostname="RLeite-IdeaPad-3-15ALC6" time="0.035">
+<testsuite name="com.tg04.alienfreewaytesting.controller.game.EnemyControllerTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2024-12-23T21:27:14" hostname="RLeite-IdeaPad-3-15ALC6" time="0.038">
   <properties/>
-  <testcase name="testMoveEnemies_UpdatesPositions()" classname="com.tg04.alienfreewaytesting.controller.game.EnemyControllerTest" time="0.005"/>
+  <testcase name="testMoveEnemies_UpdatesPositions()" classname="com.tg04.alienfreewaytesting.controller.game.EnemyControllerTest" time="0.006"/>
   <testcase name="testMoveEnemies_RemovesOffscreenEnemies()" classname="com.tg04.alienfreewaytesting.controller.game.EnemyControllerTest" time="0.002"/>
   <testcase name="testRenderCallsEnemyViewer()" classname="com.tg04.alienfreewaytesting.controller.game.EnemyControllerTest" time="0.028"/>
   <system-out><![CDATA[]]></system-out>

@@ -10,22 +10,18 @@ import com.tg04.alienfreeway.model.game.elements.Shots;
 import com.tg04.alienfreeway.model.game.road.Road;
 import com.tg04.alienfreeway.viewer.game.ShotsViewer;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 
 import static org.mockito.Mockito.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ShotsControllerTest {
-    private Road mockRoad;
     private Game mockGame;
     private GUI mockGUI;
-    private Player mockPlayer;
     private ShotsViewer mockShotsViewer;
     private ShotsController shotsController;
     private List<Shots> mockShots;
@@ -33,10 +29,10 @@ class ShotsControllerTest {
 
     @BeforeEach
     void setUp() {
-        mockRoad = mock(Road.class);
+        Road mockRoad = mock(Road.class);
         mockGame = mock(Game.class);
         mockGUI = mock(GUI.class);
-        mockPlayer = mock(Player.class);
+        Player mockPlayer = mock(Player.class);
         mockShotsViewer = mock(ShotsViewer.class);
         mockShots = new ArrayList<>();
         mockEnemies = new ArrayList<>();
@@ -94,24 +90,20 @@ class ShotsControllerTest {
 
         Enemy enemy = mock(Enemy.class);
         when(enemy.getPosition()).thenReturn(collisionPosition);
-        when(enemy.getEnemyHealth()).thenReturn(5).thenReturn(2); // Simulate decreasing health
+        when(enemy.getEnemyHealth()).thenReturn(5).thenReturn(2);
 
         mockShots.add(shot);
         mockEnemies.add(enemy);
 
-        // Trigger step
         shotsController.step(mockGame, GUI.ACTION.NONE, 1000);
 
-        // Verify enemy health decreased
         verify(enemy, times(1)).decreaseEnemyHealth(3);
 
-        // Ensure the shot was removed
         assertFalse(mockShots.contains(shot));
     }
 
     @Test
     void testRenderCallsShotsViewer() throws IOException, NoSuchFieldException, IllegalAccessException {
-        // Use reflection to set the private field
         java.lang.reflect.Field shotsViewerField = ShotsController.class.getDeclaredField("shotsViewer");
         shotsViewerField.setAccessible(true);
         shotsViewerField.set(shotsController, mockShotsViewer);
@@ -120,6 +112,4 @@ class ShotsControllerTest {
 
         verify(mockShotsViewer, times(1)).draw(mockGUI);
     }
-
-
 }

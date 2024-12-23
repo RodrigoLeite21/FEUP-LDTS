@@ -45,10 +45,10 @@ class PowerUpsControllerTest {
 
     @Test
     void testSpawnPowerUps() {
-        when(mockPlayer.getPosition()).thenReturn(new Position(0, 0)); // Avoid NPE
+        when(mockPlayer.getPosition()).thenReturn(new Position(0, 0));
 
         long initialTime = 0;
-        long spawnTime = initialTime + 10000; // 10 seconds later
+        long spawnTime = initialTime + 10000;
 
         powerUpsController.step(mockGame, GUI.ACTION.NONE, spawnTime);
 
@@ -61,7 +61,6 @@ class PowerUpsControllerTest {
         assertTrue(spawnedPowerUp.getPosition().getY() >= 1 && spawnedPowerUp.getPosition().getY() < 5, "Power-up Y position should be within screen bounds.");
     }
 
-    // Mock-based test: Power-up collision
     @Test
     void testPowerUpCollision() {
         List<PowerUps> powerUps = new ArrayList<>();
@@ -70,7 +69,7 @@ class PowerUpsControllerTest {
         when(mockPowerUp.getType()).thenReturn(PowerUpType.DOUBLE_MONEY);
         powerUps.add(mockPowerUp);
 
-        when(mockPlayer.getPosition()).thenReturn(new Position(2, 2)); // Player collides with power-up
+        when(mockPlayer.getPosition()).thenReturn(new Position(2, 2));
         when(mockRoad.getPowerUps()).thenReturn(powerUps);
 
         powerUpsController.step(mockGame, GUI.ACTION.NONE, 500);
@@ -81,22 +80,18 @@ class PowerUpsControllerTest {
 
     @Test
     void testSlowDownEnemiesPowerUp() {
-        // Avoid NPE
         when(mockPlayer.getPosition()).thenReturn(new Position(0, 0));
 
-        // Create mock enemies with initial speeds
         List<Enemy> enemies = new ArrayList<>();
         Enemy mockEnemy1 = mock(Enemy.class);
         Enemy mockEnemy2 = mock(Enemy.class);
         when(mockEnemy1.getSpeed()).thenReturn(3);
         when(mockEnemy2.getSpeed()).thenReturn(2);
 
-        // Add mock enemies to the road
         enemies.add(mockEnemy1);
         enemies.add(mockEnemy2);
         when(mockRoad.getEnemies()).thenReturn(enemies);
 
-        // Simulate a SLOW_ENEMIES power-up in the model
         List<PowerUps> powerUps = new ArrayList<>();
         PowerUps mockPowerUp = mock(PowerUps.class);
         when(mockPowerUp.getPosition()).thenReturn(new Position(2, 2));
@@ -104,23 +99,18 @@ class PowerUpsControllerTest {
         powerUps.add(mockPowerUp);
         when(mockRoad.getPowerUps()).thenReturn(powerUps);
 
-        // Simulate the player collecting the power-up
-        when(mockPlayer.getPosition()).thenReturn(new Position(2, 2)); // Collision with power-up
+        when(mockPlayer.getPosition()).thenReturn(new Position(2, 2));
 
-        // Act: Trigger the game loop to process the power-up
-        powerUpsController.step(mockGame, GUI.ACTION.NONE, 10000); // Spawn time
-        powerUpsController.step(mockGame, GUI.ACTION.NONE, 20000); // Slow effect applied
+        powerUpsController.step(mockGame, GUI.ACTION.NONE, 10000);
+        powerUpsController.step(mockGame, GUI.ACTION.NONE, 20000);
 
-        // Assert: Verify that the enemies' speeds are reduced
-        verify(mockEnemy1, times(1)).setSpeed(2); // Speed reduced by 1
-        verify(mockEnemy2, times(1)).setSpeed(1); // Speed reduced by 1
+        verify(mockEnemy1, times(1)).setSpeed(2);
+        verify(mockEnemy2, times(1)).setSpeed(1);
     }
-
-
 
     @Test
     void testPowerUpMovement() {
-        when(mockPlayer.getPosition()).thenReturn(new Position(0, 0)); // Avoid NPE
+        when(mockPlayer.getPosition()).thenReturn(new Position(0, 0));
 
         List<PowerUps> powerUps = new ArrayList<>();
         PowerUps mockPowerUp = mock(PowerUps.class);
@@ -136,7 +126,6 @@ class PowerUpsControllerTest {
 
     @Test
     void testRenderPowerUps() throws IOException {
-        // Arrange
         List<PowerUps> powerUps = new ArrayList<>();
         PowerUps powerUp1 = new PowerUps(new Position(5, 5), PowerUpType.DOUBLE_SHOT_SPEED, 200);
         PowerUps powerUp2 = new PowerUps(new Position(3, 3), PowerUpType.HEAL, 200);
@@ -145,7 +134,6 @@ class PowerUpsControllerTest {
 
         when(mockRoad.getPowerUps()).thenReturn(powerUps);
 
-        // Spy on PowerUpsViewer
         PowerUpsViewer spyViewer = spy(new PowerUpsViewer(powerUps));
         PowerUpsController controllerWithSpy = new PowerUpsController(mockRoad) {
             @Override
@@ -154,10 +142,8 @@ class PowerUpsControllerTest {
             }
         };
 
-        // Act
         controllerWithSpy.render(mockGUI);
 
-        // Assert
         verify(mockGUI, times(1)).drawPowerUp(new Position(5, 5), PowerUpType.DOUBLE_SHOT_SPEED);
         verify(mockGUI, times(1)).drawPowerUp(new Position(3, 3), PowerUpType.HEAL);
     }

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.model.game.PositionTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2024-12-23T21:04:45" hostname="RLeite-IdeaPad-3-15ALC6" time="0.009">
+<testsuite name="com.tg04.alienfreewaytesting.model.game.PositionTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2024-12-23T21:27:15" hostname="RLeite-IdeaPad-3-15ALC6" time="0.009">
   <properties/>
   <testcase name="testPositionInitialization()" classname="com.tg04.alienfreewaytesting.model.game.PositionTest" time="0.0"/>
-  <testcase name="testGetRight()" classname="com.tg04.alienfreewaytesting.model.game.PositionTest" time="0.001"/>
-  <testcase name="testGetUp()" classname="com.tg04.alienfreewaytesting.model.game.PositionTest" time="0.002"/>
-  <testcase name="testGetDown()" classname="com.tg04.alienfreewaytesting.model.game.PositionTest" time="0.0"/>
-  <testcase name="testGetLeft()" classname="com.tg04.alienfreewaytesting.model.game.PositionTest" time="0.0"/>
-  <testcase name="testSetXAndSetY()" classname="com.tg04.alienfreewaytesting.model.game.PositionTest" time="0.0"/>
-  <testcase name="testEqualsAndHashCode()" classname="com.tg04.alienfreewaytesting.model.game.PositionTest" time="0.0"/>
+  <testcase name="testGetRight()" classname="com.tg04.alienfreewaytesting.model.game.PositionTest" time="0.0"/>
+  <testcase name="testGetUp()" classname="com.tg04.alienfreewaytesting.model.game.PositionTest" time="0.001"/>
+  <testcase name="testGetDown()" classname="com.tg04.alienfreewaytesting.model.game.PositionTest" time="0.001"/>
+  <testcase name="testGetLeft()" classname="com.tg04.alienfreewaytesting.model.game.PositionTest" time="0.001"/>
+  <testcase name="testSetXAndSetY()" classname="com.tg04.alienfreewaytesting.model.game.PositionTest" time="0.001"/>
+  <testcase name="testEqualsAndHashCode()" classname="com.tg04.alienfreewaytesting.model.game.PositionTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

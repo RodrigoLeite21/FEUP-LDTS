@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.controller.game.RoadControllerTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2024-12-23T21:04:45" hostname="RLeite-IdeaPad-3-15ALC6" time="0.059">
+<testsuite name="com.tg04.alienfreewaytesting.controller.game.RoadControllerTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2024-12-23T21:27:14" hostname="RLeite-IdeaPad-3-15ALC6" time="0.065">
   <properties/>
   <testcase name="testStepMidGameMenuState()" classname="com.tg04.alienfreewaytesting.controller.game.RoadControllerTest" time="0.006"/>
-  <testcase name="testRenderTriggersViewers()" classname="com.tg04.alienfreewaytesting.controller.game.RoadControllerTest" time="0.004"/>
+  <testcase name="testRenderTriggersViewers()" classname="com.tg04.alienfreewaytesting.controller.game.RoadControllerTest" time="0.003"/>
   <testcase name="testStepGameOverState()" classname="com.tg04.alienfreewaytesting.controller.game.RoadControllerTest" time="0.005"/>
-  <testcase name="testStepTriggersControllers()" classname="com.tg04.alienfreewaytesting.controller.game.RoadControllerTest" time="0.042"/>
+  <testcase name="testStepTriggersControllers()" classname="com.tg04.alienfreewaytesting.controller.game.RoadControllerTest" time="0.049"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

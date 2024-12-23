@@ -8,11 +8,8 @@ import com.tg04.alienfreeway.model.game.road.Road;
 import com.tg04.alienfreeway.controller.game.PlayerController;
 import com.tg04.alienfreeway.viewer.game.PlayerViewer;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
-import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
-import org.mockito.Mockito;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -72,20 +69,18 @@ class PlayerControllerTest {
     @Test
     void testFireShots_SingleShot() {
         Shots mockShot = mock(Shots.class);
-        List<Shots> mockShotsList = mock(List.class); // Mock List
+        List<Shots> mockShotsList = mock(List.class);
 
         when(mockShot.getType()).thenReturn(ShotType.BULLET);
         when(mockPlayer.shoot()).thenReturn(mockShot);
         when(mockPlayer.hasDoubleShotSpeed()).thenReturn(false);
-        when(mockRoad.getShots()).thenReturn(mockShotsList); // Return mocked List
+        when(mockRoad.getShots()).thenReturn(mockShotsList);
 
         playerController.step(mockGame, GUI.ACTION.NONE, 300);
 
         verify(mockRoad, times(1)).getShots();
-        verify(mockShotsList, times(1)).add(mockShot); // Verify add() on the mock List
+        verify(mockShotsList, times(1)).add(mockShot);
     }
-
-
 
     @Test
     void testFireShots_PowerShot() {
@@ -100,7 +95,7 @@ class PlayerControllerTest {
 
         playerController.step(mockGame, GUI.ACTION.NONE, 300);
 
-        assertEquals(3, shotsList.size()); // Main shot + two diagonal shots
+        assertEquals(3, shotsList.size());
     }
 
     @Test
@@ -109,22 +104,18 @@ class PlayerControllerTest {
         PlayerController playerController = new PlayerController(mockRoad) {
             @Override
             public void render(GUI gui) throws IOException {
-                mockPlayerViewer.draw(gui); // Mocked draw method
+                mockPlayerViewer.draw(gui);
             }
         };
-
         playerController.render(mockGUI);
-
-        verify(mockPlayerViewer, times(1)).draw(mockGUI); // Verify PlayerViewer interaction
+        verify(mockPlayerViewer, times(1)).draw(mockGUI);
     }
-
-
 
     @Test
     void testUpdateScore() {
         Shots mockShot = mock(Shots.class);
 
-        when(mockShot.getType()).thenReturn(ShotType.BULLET); // Stub ShotType
+        when(mockShot.getType()).thenReturn(ShotType.BULLET);
         when(mockPlayer.shoot()).thenReturn(mockShot);
         when(mockPlayer.getScore()).thenReturn(100);
 
@@ -132,5 +123,4 @@ class PlayerControllerTest {
 
         verify(mockPlayer, times(1)).setScore(101);
     }
-
 }

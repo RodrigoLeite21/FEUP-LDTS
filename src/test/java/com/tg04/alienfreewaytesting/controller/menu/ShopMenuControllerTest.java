@@ -35,7 +35,7 @@ public class ShopMenuControllerTest {
     }
 
     @Test
-    void testExecuteBuyLaser() throws IOException {
+    void testExecuteBuyLaser() {
         when(menu.getSelectedIndex()).thenReturn(0);
         when(player.getWallet()).thenReturn(700);
 
@@ -47,7 +47,7 @@ public class ShopMenuControllerTest {
     }
 
     @Test
-    void testExecuteBuyMissile() throws IOException {
+    void testExecuteBuyMissile() {
         when(menu.getSelectedIndex()).thenReturn(1);
         when(player.getWallet()).thenReturn(1000);
 
@@ -59,7 +59,7 @@ public class ShopMenuControllerTest {
     }
 
     @Test
-    void testExecuteBuyPowerShot() throws IOException {
+    void testExecuteBuyPowerShot() {
         when(menu.getSelectedIndex()).thenReturn(2);
         when(player.getWallet()).thenReturn(1500);
 
@@ -71,7 +71,7 @@ public class ShopMenuControllerTest {
     }
 
     @Test
-    void testExecuteBuyExtraLife() throws IOException {
+    void testExecuteBuyExtraLife() {
         when(menu.getSelectedIndex()).thenReturn(3);
         when(player.getWallet()).thenReturn(10000);
 
@@ -83,7 +83,7 @@ public class ShopMenuControllerTest {
     }
 
     @Test
-    void testExecuteInsufficientFunds() throws IOException {
+    void testExecuteInsufficientFunds() {
         when(menu.getSelectedIndex()).thenReturn(0);
         when(player.getWallet()).thenReturn(600);
 
