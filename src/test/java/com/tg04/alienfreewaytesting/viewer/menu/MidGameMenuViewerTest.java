@@ -12,15 +12,13 @@ import static org.mockito.Mockito.*;
 public class MidGameMenuViewerTest {
 
     private GUI gui;
-    private Menu menu;
     private MidGameMenuViewer midGameMenuViewer;
 
     @BeforeEach
     public void setUp() {
         gui = mock(GUI.class);
 
-        // Mock Menu
-        menu = mock(Menu.class);
+        Menu menu = mock(Menu.class);
         when(menu.getNumberEntries()).thenReturn(3);
         when(menu.getEntry(0)).thenReturn("Resume");
         when(menu.getEntry(1)).thenReturn("Restart");
@@ -29,7 +27,6 @@ public class MidGameMenuViewerTest {
         when(menu.isSelected(1)).thenReturn(false);
         when(menu.isSelected(2)).thenReturn(false);
 
-        // Instantiate MidGameMenuViewer with the mocked menu
         midGameMenuViewer = new MidGameMenuViewer(menu);
     }
 
@@ -37,7 +34,6 @@ public class MidGameMenuViewerTest {
     public void testDrawTitle() {
         midGameMenuViewer.drawElements(gui);
 
-        // Verify the title is drawn with the correct position and colors
         verify(gui).drawTitleWithHighlight(new Position(30, 7), "[ ALIEN FREE WAY ]", "#FFFFFF", "#FF0000");
     }
 
@@ -46,14 +42,9 @@ public class MidGameMenuViewerTest {
         midGameMenuViewer.drawElements(gui);
 
         verify(gui).drawTitleWithHighlight(new Position(30, 7), "[ ALIEN FREE WAY ]", "#FFFFFF", "#FF0000");
-
-
-        // Verify each menu option is drawn correctly
         verify(gui).drawText(new Position(33, 9), "-> Resume", "#FFDD00"); // Selected option
         verify(gui).drawText(new Position(33, 11), "   Restart", "#AAAAAA"); // Not selected option
         verify(gui).drawText(new Position(33, 13), "   Quit", "#AAAAAA"); // Not selected option
-
-        // Ensure no additional interactions with GUI
         verifyNoMoreInteractions(gui);
     }
 }

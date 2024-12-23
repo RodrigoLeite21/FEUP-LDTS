@@ -11,15 +11,13 @@ import static org.mockito.Mockito.*;
 
 public class BackgroundViewerTest {
     private GUI gui;
-    private Road road;
-    private Player player;
     private BackgroundViewer backgroundViewer;
 
     @BeforeEach
     public void setUp() {
         gui = mock(GUI.class);
-        road = mock(Road.class);
-        player = mock(Player.class);
+        Road road = mock(Road.class);
+        Player player = mock(Player.class);
 
         when(road.getPlayer()).thenReturn(player);
         when(player.getHealth()).thenReturn(10);

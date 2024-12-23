@@ -11,13 +11,12 @@ import static org.mockito.Mockito.*;
 
 public class PlayerViewerTest {
     private GUI gui;
-    private Player player;
     private PlayerViewer playerViewer;
 
     @BeforeEach
     public void setUp() {
         gui = mock(GUI.class);
-        player = mock(Player.class);
+        Player player = mock(Player.class);
 
         when(player.getPosition()).thenReturn(new Position(5, 10));
 

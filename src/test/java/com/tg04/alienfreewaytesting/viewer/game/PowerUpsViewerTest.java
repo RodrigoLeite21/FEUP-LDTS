@@ -14,13 +14,12 @@ import static org.mockito.Mockito.*;
 
 public class PowerUpsViewerTest {
     private GUI gui;
-    private PowerUps powerUp;
     private PowerUpsViewer powerUpsViewer;
 
     @BeforeEach
     public void setUp() {
         gui = mock(GUI.class);
-        powerUp = mock(PowerUps.class);
+        PowerUps powerUp = mock(PowerUps.class);
 
         when(powerUp.getPosition()).thenReturn(new Position(10, 15));
         when(powerUp.getType()).thenReturn(PowerUpType.TEMPORARY_IMMUNITY);

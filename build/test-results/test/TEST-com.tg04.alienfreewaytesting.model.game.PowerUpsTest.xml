@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.model.game.PowerUpsTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2024-12-23T21:41:43" hostname="RLeite-IdeaPad-3-15ALC6" time="0.004">
+<testsuite name="com.tg04.alienfreewaytesting.model.game.PowerUpsTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2024-12-23T22:12:17" hostname="RLeite-IdeaPad-3-15ALC6" time="0.004">
   <properties/>
-  <testcase name="testDifferentPowerUpTypes()" classname="com.tg04.alienfreewaytesting.model.game.PowerUpsTest" time="0.001"/>
-  <testcase name="testPowerUpsInitialization()" classname="com.tg04.alienfreewaytesting.model.game.PowerUpsTest" time="0.001"/>
-  <testcase name="testNegativeDurationClampedToZero()" classname="com.tg04.alienfreewaytesting.model.game.PowerUpsTest" time="0.001"/>
+  <testcase name="testDifferentPowerUpTypes()" classname="com.tg04.alienfreewaytesting.model.game.PowerUpsTest" time="0.0"/>
+  <testcase name="testPowerUpsInitialization()" classname="com.tg04.alienfreewaytesting.model.game.PowerUpsTest" time="0.0"/>
+  <testcase name="testNegativeDurationClampedToZero()" classname="com.tg04.alienfreewaytesting.model.game.PowerUpsTest" time="0.0"/>
   <testcase name="testInvalidDuration()" classname="com.tg04.alienfreewaytesting.model.game.PowerUpsTest" time="0.001"/>
   <testcase name="testPositionConsistency()" classname="com.tg04.alienfreewaytesting.model.game.PowerUpsTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>

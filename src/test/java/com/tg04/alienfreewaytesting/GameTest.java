@@ -17,9 +17,9 @@ class GameTest {
     private LanternaGUI mockGUI;
 
     @BeforeEach
-    void setUp() throws Exception {
+    void setUp() {
         mockGUI = mock(LanternaGUI.class);
-        game = new Game(mockGUI); // Inject mocked GUI into Game
+        game = new Game(mockGUI);
     }
 
     @Test
@@ -81,7 +81,6 @@ class GameTest {
         State mockState = mock(State.class);
         game.setState(mockState);
 
-        // Start the game in a separate thread
         Thread gameThread = new Thread(() -> {
             try {
                 game.start();
@@ -91,17 +90,13 @@ class GameTest {
 
         gameThread.start();
 
-        // Allow the game loop to run briefly
         Thread.sleep(100);
 
-        // Stop the game
         game.setState(null);
         gameThread.join();
 
-        // Verify GUI close() is called exactly once
         verify(mockGUI, times(1)).close();
 
-        // Ensure no lingering game loop or threads
         assertNull(game.getState(), "Game state should be null after termination.");
     }
 
@@ -109,9 +104,8 @@ class GameTest {
     @Test
     void testStateStepCalledDuringGameLoop() throws Exception {
         State mockState = mock(State.class);
-        game.setState(mockState); // Set the mocked state in the game
+        game.setState(mockState);
 
-        // Start the game in a separate thread
         Thread gameThread = new Thread(() -> {
             try {
                 game.start();
@@ -121,17 +115,13 @@ class GameTest {
 
         gameThread.start();
 
-        // Allow some time for the game loop to run
-        Thread.sleep(200); // Increased sleep time to ensure the loop executes
+        Thread.sleep(200);
 
-        // Verify the state's step method was called at least once
         verify(mockState, atLeastOnce()).step(eq(game), eq(mockGUI), anyLong());
 
-        // Stop the game and wait for the thread to terminate
         game.setState(null);
         gameThread.join();
     }
-
 
     @Test
     void testStartEndsWhenStateIsNull() throws Exception {
@@ -147,9 +137,8 @@ class GameTest {
 
         gameThread.start();
 
-        // Allow some time for the game loop to run
         Thread.sleep(100);
-        game.setState(null); // Stop the game
+        game.setState(null);
 
         gameThread.join();
         assertNull(game.getState(), "Game state should be null after termination.");

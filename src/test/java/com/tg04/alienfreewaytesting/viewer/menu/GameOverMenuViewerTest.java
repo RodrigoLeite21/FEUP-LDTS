@@ -14,7 +14,6 @@ public class GameOverMenuViewerTest {
 
     private GUI gui;
     private Menu menu;
-    private Player player;
     private GameOverMenuViewer gameOverMenuViewer;
 
     @BeforeEach
@@ -31,17 +30,13 @@ public class GameOverMenuViewerTest {
         when(menu.isSelected(1)).thenReturn(false);
         when(menu.isSelected(2)).thenReturn(false);
 
-        // Mock Player
-        player = mock(Player.class);
+        Player player = mock(Player.class);
         when(player.getScore()).thenReturn(1500);
-
-        // Instantiate GameOverMenuViewer with the mocked menu and player
         gameOverMenuViewer = new GameOverMenuViewer(menu, player);
     }
 
     @Test
     public void testDrawTitleOnly() {
-        // Only draw the title
         gameOverMenuViewer.drawElements(gui);
 
         verify(gui).drawTitleWithHighlight(new Position(30, 7), "!!! GAME OVER !!!", "#FF0000", "#FFFFFF");
@@ -52,7 +47,7 @@ public class GameOverMenuViewerTest {
     public void testDrawMenuOptions() {
         gameOverMenuViewer.drawElements(gui);
 
-        verify(gui).drawText(new Position(30, 10), "-> Use Extra Life", "#FFDD00"); // Selected option
+        verify(gui).drawText(new Position(30, 10), "-> Use Extra Life", "#FFDD00");
         verify(gui).drawText(new Position(30, 12), "   Restart", "#AAAAAA");
         verify(gui).drawText(new Position(30, 14), "   Quit", "#AAAAAA");
     }
@@ -72,7 +67,6 @@ public class GameOverMenuViewerTest {
 
         gameOverMenuViewer.drawElements(gui);
 
-        // Verify the title is drawn
         verify(gui).drawTitleWithHighlight(
                 eq(new Position(30, 7)),
                 eq("!!! GAME OVER !!!"),
@@ -80,21 +74,12 @@ public class GameOverMenuViewerTest {
                 eq("#FFFFFF")
         );
 
-        // Verify high score is drawn
         verify(gui).drawText(
                 eq(new Position(30, 17)),
                 eq("High Score: 1500"),
                 eq("#00FF00")
         );
 
-        // Ensure no menu options are drawn
         verifyNoMoreInteractions(gui);
     }
-
-
-
-
-
-
-
 }

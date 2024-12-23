@@ -13,16 +13,13 @@ import static org.mockito.Mockito.*;
 public class ShopMenuViewerTest {
 
     private GUI gui;
-    private Menu menu;
-    private Player player;
     private ShopMenuViewer shopMenuViewer;
 
     @BeforeEach
     public void setUp() {
         gui = mock(GUI.class);
 
-        // Mock Menu
-        menu = mock(Menu.class);
+        Menu menu = mock(Menu.class);
         when(menu.getNumberEntries()).thenReturn(4);
         when(menu.getEntry(0)).thenReturn("Laser - 700 coins");
         when(menu.getEntry(1)).thenReturn("Missile - 1000 coins");
@@ -33,11 +30,9 @@ public class ShopMenuViewerTest {
         when(menu.isSelected(2)).thenReturn(false);
         when(menu.isSelected(3)).thenReturn(false);
 
-        // Mock Player
-        player = mock(Player.class);
+        Player player = mock(Player.class);
         when(player.getWallet()).thenReturn(1500);
 
-        // Instantiate ShopMenuViewer with the mocked menu and player
         shopMenuViewer = new ShopMenuViewer(menu, player);
     }
 
@@ -45,7 +40,6 @@ public class ShopMenuViewerTest {
     public void testDrawBox() {
         shopMenuViewer.drawElements(gui);
 
-        // Verify that the box is drawn with the correct position, dimensions, and color
         verify(gui).drawBox(new Position(19, 7), 40, 11, "#FFFFFF");
     }
 
@@ -53,7 +47,6 @@ public class ShopMenuViewerTest {
     public void testDrawTitle() {
         shopMenuViewer.drawElements(gui);
 
-        // Verify the title is drawn with the correct position and colors
         verify(gui).drawTitleWithHighlight(new Position(34, 7), "SHOP MENU", "#00FF00", "#FF0000");
     }
 
@@ -62,11 +55,10 @@ public class ShopMenuViewerTest {
         shopMenuViewer.drawElements(gui);
 
         verify(gui).drawTitleWithHighlight(new Position(34, 7), "SHOP MENU", "#00FF00", "#FF0000");
-        // Verify each menu option is drawn correctly
-        verify(gui).drawText(new Position(25, 9), "-> Laser - 700 coins", "#FFDD00"); // Selected option
-        verify(gui).drawText(new Position(25, 11), "   Missile - 1000 coins", "#AAAAAA"); // Not selected
-        verify(gui).drawText(new Position(25, 13), "   Power Shot - 1500 coins", "#AAAAAA"); // Not selected
-        verify(gui).drawText(new Position(25, 15), "   Extra Life - 10 000 coins", "#AAAAAA"); // Not selected
+        verify(gui).drawText(new Position(25, 9), "-> Laser - 700 coins", "#FFDD00");
+        verify(gui).drawText(new Position(25, 11), "   Missile - 1000 coins", "#AAAAAA");
+        verify(gui).drawText(new Position(25, 13), "   Power Shot - 1500 coins", "#AAAAAA");
+        verify(gui).drawText(new Position(25, 15), "   Extra Life - 10 000 coins", "#AAAAAA");
     }
 
     @Test
@@ -74,7 +66,6 @@ public class ShopMenuViewerTest {
         shopMenuViewer.drawElements(gui);
 
         verify(gui).drawTitleWithHighlight(new Position(34, 7), "SHOP MENU", "#00FF00", "#FF0000");
-        // Verify that the player's wallet is displayed correctly
         verify(gui).drawText(new Position(34, 18), "Wallet: 1500", "#00FF00");
     }
 
@@ -82,7 +73,6 @@ public class ShopMenuViewerTest {
     public void testNoExtraDrawCalls() {
         shopMenuViewer.drawElements(gui);
 
-        // Verify the title is drawn
         verify(gui).drawTitleWithHighlight(
                 eq(new Position(34, 7)),
                 eq("SHOP MENU"),
@@ -90,7 +80,6 @@ public class ShopMenuViewerTest {
                 eq("#FF0000")
         );
 
-        // Verify the box around the menu
         verify(gui).drawBox(
                 eq(new Position(19, 7)),
                 eq(40),
@@ -98,18 +87,11 @@ public class ShopMenuViewerTest {
                 eq("#FFFFFF")
         );
 
-        // Verify menu options
-        verify(gui).drawText(eq(new Position(25, 9)), eq("-> Laser - 700 coins"), eq("#FFDD00")); // Selected option
+        verify(gui).drawText(eq(new Position(25, 9)), eq("-> Laser - 700 coins"), eq("#FFDD00"));
         verify(gui).drawText(eq(new Position(25, 11)), eq("   Missile - 1000 coins"), eq("#AAAAAA"));
         verify(gui).drawText(eq(new Position(25, 13)), eq("   Power Shot - 1500 coins"), eq("#AAAAAA"));
         verify(gui).drawText(eq(new Position(25, 15)), eq("   Extra Life - 10 000 coins"), eq("#AAAAAA"));
-
-        // Verify wallet display
         verify(gui).drawText(eq(new Position(34, 18)), eq("Wallet: 1500"), eq("#00FF00"));
-
-        // Ensure no other interactions occur
         verifyNoMoreInteractions(gui);
     }
-
-
 }

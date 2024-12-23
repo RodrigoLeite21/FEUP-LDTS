@@ -21,11 +21,8 @@ public class RoadViewerTest {
     public void setUp() {
         gui = mock(GUI.class);
         road = mock(Road.class);
-
-        // Mock BackgroundViewer to ensure it handles the draw call
         backgroundViewer = mock(BackgroundViewer.class);
 
-        // Inject mocks
         roadViewer = new RoadViewer(road) {
             @Override
             protected void drawElements(GUI gui) throws IOException {
@@ -37,8 +34,6 @@ public class RoadViewerTest {
     @Test
     public void testDrawElements() throws IOException {
         roadViewer.draw(gui);
-
-        // Verify that BackgroundViewer's draw method is invoked
         verify(backgroundViewer).draw(gui);
     }
 }
