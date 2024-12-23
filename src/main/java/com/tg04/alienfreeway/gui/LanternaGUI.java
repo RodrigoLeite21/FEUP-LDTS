@@ -94,7 +94,6 @@ public class LanternaGUI implements GUI {
     public void drawEnemy(Position position, Enemy enemy) {
         String color = getColorForEnemy(enemy);
         String symbol = getSymbolForEnemy(enemy);
-
         drawCharacter(position.getX(), position.getY(), symbol, color);
     }
 
@@ -152,7 +151,7 @@ public class LanternaGUI implements GUI {
     @Override
     public void drawShot(Position position, ShotType shotType) {
         String color;
-        String character; // Agora character é uma String
+        String character;
 
         switch (shotType) {
             case BULLET:
@@ -176,7 +175,6 @@ public class LanternaGUI implements GUI {
                 character = "->";   // Default character
         }
 
-        // Chame o metodo drawCharacter com uma String válida
         drawCharacter(position.getX(), position.getY(), character, color);
     }
 
@@ -189,23 +187,23 @@ public class LanternaGUI implements GUI {
         switch (type) {
             case DOUBLE_SHOT_SPEED:
                 color = "#00FFFF"; // Cyan for Double Shot Speed
-                symbol = "SHOT";      // 'S' for Speed
+                symbol = "SHOT";      // 'SHOT' for Speed
                 break;
             case TEMPORARY_IMMUNITY:
                 color = "#FFD700"; // Gold for Temporary Immunity
-                symbol = "IMUN";      // 'I' for Immunity
+                symbol = "IMMUN";      // 'IMMUN' for Immunity
                 break;
             case DOUBLE_MONEY:
                 color = "#00FF00"; // Green for Double Money
-                symbol = "CASH";      // '$' for Money
+                symbol = "CASH";      // 'CASH' for Money
                 break;
             case SLOW_ENEMIES:
                 color = "#808080"; // Gray for Slow Enemies
-                symbol = "SLOW";      // 'S' for Slow
+                symbol = "SLOW";      // 'SLOW' for Slow
                 break;
             case HEAL:
                 color = "#FF0000"; // Red for Full Health
-                symbol = "HEAL";      // 'H' for Health
+                symbol = "HEAL";      // 'HEAL' for Health
                 break;
             default:
                 color = "#FFFFFF"; // White as fallback
@@ -218,22 +216,19 @@ public class LanternaGUI implements GUI {
 
     @Override
     public void drawBackground(int width, int height, int health, int wallet, String ShotTypeTitle, int score, boolean hasExtraLife) {
-        // Draw top and bottom walls
         for (int x = 0; x < width; x++) {
-            drawCharacter(x, 0, "#", "#FFFFFF"); // Top wall
-            drawCharacter(x, height - 1, "#", "#FFFFFF"); // Bottom wall
+            drawCharacter(x, 0, "#", "#FFFFFF");
+            drawCharacter(x, height - 1, "#", "#FFFFFF");
         }
 
-        // Display player stats on the top row
-        drawText(new Position(5, 1), "Health: " + health, "#FF0000");   // Health in red
-        drawText(new Position(22, 1), "Wallet: " + wallet, "#00FF00");  // Wallet in green
-        drawText(new Position(40, 1), "Weapon: " + ShotTypeTitle, "#00FFFF");  // Shot Type in cyan
-        drawText(new Position(62, 1), "Score: " + score, "#FFFF00");  // Score in yellow
+        drawText(new Position(5, 1), "Health: " + health, "#FF0000");
+        drawText(new Position(22, 1), "Wallet: " + wallet, "#00FF00");
+        drawText(new Position(40, 1), "Weapon: " + ShotTypeTitle, "#00FFFF");
+        drawText(new Position(62, 1), "Score: " + score, "#FFFF00");
 
 
-        // Draw a single dashed separation line in the middle
-        int middleY = height / 2; // Calculate the middle row
-        for (int x = 0; x < width; x += 2) { // Step by 2 for dashed effect
+        int middleY = height / 2;
+        for (int x = 0; x < width; x += 2) {
             drawCharacter(x, middleY, "-", "#FFFFFF");
         }
 
@@ -248,24 +243,19 @@ public class LanternaGUI implements GUI {
         int y = position.getY();
 
         if (title.contains("FREE")) {
-            // Se o título contiver "FREE", destacamos essa parte
             String[] parts = title.split("FREE", 2);
 
-            // Primeira parte
             tg.setForegroundColor(TextColor.Factory.fromString(color1));
             tg.putString(x, y, parts[0]);
 
-            // "FREE" com a cor de destaque
             tg.setForegroundColor(TextColor.Factory.fromString(color2));
             tg.putString(x + parts[0].length(), y, "FREE");
 
-            // Parte restante
             if (parts.length > 1) {
                 tg.setForegroundColor(TextColor.Factory.fromString(color1));
                 tg.putString(x + parts[0].length() + "FREE".length(), y, parts[1]);
             }
         } else {
-            // Se o título não contiver "FREE", desenha o texto inteiro na cor principal
             tg.setForegroundColor(TextColor.Factory.fromString(color1));
             tg.putString(x, y, title);
         }
