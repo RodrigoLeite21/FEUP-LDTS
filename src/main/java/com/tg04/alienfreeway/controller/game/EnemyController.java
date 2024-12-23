@@ -1,4 +1,3 @@
-// Refactored EnemyController: Supports continuous special enemy spawning and waves of basic enemies
 package com.tg04.alienfreeway.controller.game;
 
 import com.tg04.alienfreeway.Game;
@@ -6,7 +5,6 @@ import com.tg04.alienfreeway.gui.GUI;
 import com.tg04.alienfreeway.model.Position;
 import com.tg04.alienfreeway.model.game.elements.Enemy;
 import com.tg04.alienfreeway.model.game.elements.Player;
-import com.tg04.alienfreeway.model.game.elements.enemies.*;
 import com.tg04.alienfreeway.model.game.elements.enemies.*;
 import com.tg04.alienfreeway.model.game.road.Road;
 import com.tg04.alienfreeway.viewer.game.EnemyViewer;
@@ -23,10 +21,10 @@ public class EnemyController extends GameController {
     private long lastSpecialEnemySpawnTime = 0;
 
 
-    private static final int WAVE_INTERVAL = 12000; // 20 seconds for waves
-    private static final int SPECIAL_ENEMY_SPAWN_INTERVAL = 120; // 7 seconds for special enemy spawn
+    private static final int WAVE_INTERVAL = 12000; // time in milliseconds for waves
+    private static final int SPECIAL_ENEMY_SPAWN_INTERVAL = 120; // time in milliseconds for special enemy spawn
 
-    private final EnemyViewer enemyViewer;
+    public final EnemyViewer enemyViewer;
     private final Random random = new Random();
 
 
@@ -67,23 +65,36 @@ public class EnemyController extends GameController {
 
     public void checkCollisions() {
         Player player = getModel().getPlayer();
-        List<Enemy> currentEnemies = new ArrayList<>(getModel().getEnemies());
-        boolean collisionDetected = false; // Ensures damage is applied only once per step
+        List<Enemy> enemiesToRemove = new ArrayList<>();
 
-        for (Enemy enemy : currentEnemies) {
+        for (Enemy enemy : getModel().getEnemies()) {
             if (player.getPosition().equals(enemy.getPosition())) {
-                if (!collisionDetected) {
-                    // Apply damage only for the first detected collision
-                    System.out.println("Collision detected with " + enemy.getClass().getSimpleName() +
-                            ". Dealing " + enemy.getDamage() + " damage.");
+                System.out.println("Collision detected with: " + enemy.getClass().getSimpleName());
+
+                // Apply damage only if player is not immune
+                if (!player.hasTemporaryImmunity()) {
+                    System.out.println("Dealing " + enemy.getDamage() + " damage to player.");
                     player.decreaseHealth(enemy.getDamage());
-                    collisionDetected = true;
                 }
-                System.out.println("Removing enemy: " + enemy.getClass().getSimpleName());
-                getModel().getEnemies().remove(enemy); // Remove the enemy after collision
+
+                // Mark the enemy for removal
+                enemiesToRemove.add(enemy);
             }
         }
+
+        // Remove all colliding enemies
+        getModel().getEnemies().removeAll(enemiesToRemove);
     }
+
+
+    public boolean isCollidingWith(Player player, Enemy enemy) {
+        List<Position> playerPositions = player.getOccupiedPositions(); // New method
+        return playerPositions.contains(enemy.getPosition());
+    }
+
+
+
+
 
 
 
@@ -94,14 +105,36 @@ public class EnemyController extends GameController {
             List<Enemy> enemies = getModel().getEnemies();
             int spawnX = getModel().getWidth() - 1;
 
-            // Spawn a wave of BasicEnemies across the road
+            System.out.println("Spawning wave...");
+            System.out.println("Before spawning wave: " + enemies.size());
+            int spawnCount = 0; // Track spawned enemies
+
             for (int y = 1; y < getModel().getHeight() - 1; y++) {
-                enemies.add(new BasicEnemy(spawnX, y));
+                BasicEnemy enemy = new BasicEnemy(spawnX, y);
+                enemies.add(enemy);
+                System.out.println("Spawning BasicEnemy at: (" + spawnX + ", " + y + ")");
+            }
+            System.out.println("Validating enemy wave...");
+            boolean allBasicEnemies = enemies.stream().allMatch(e -> e instanceof BasicEnemy);
+            System.out.println("All enemies are BasicEnemy: " + allBasicEnemies);
+
+            System.out.println("Wave composition after spawning:");
+            for (Enemy enemy : enemies) {
+                System.out.println(" - " + enemy.getClass().getSimpleName() + " at " + enemy.getPosition());
             }
 
+            System.out.println("Wave spawned: " + spawnCount + " enemies added.");
+            System.out.println("After spawning wave: " + enemies.size());
             lastWaveTime = time;
         }
+
+
     }
+
+
+
+
+
 
     private void spawnSpecialEnemy(long time) {
         if (time - lastSpecialEnemySpawnTime > SPECIAL_ENEMY_SPAWN_INTERVAL) {
@@ -155,6 +188,7 @@ public class EnemyController extends GameController {
     @Override
     public void step(Game game, GUI.ACTION action, long time) {
         if (time - lastUpdateTime > 500) { // Update enemies every 500ms
+            getModel().getPlayer().updatePowerUpTimers(); // Ensure power-ups are updated before collisions
             moveEnemies();
             checkCollisions();
             spawnEnemyWave(time);
@@ -162,6 +196,7 @@ public class EnemyController extends GameController {
             lastUpdateTime = time;
         }
     }
+
 
     @Override
     public void render(GUI gui) throws IOException {

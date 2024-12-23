@@ -4,7 +4,7 @@ public class Enemy extends Element {
     private int health;
     private int speed;
     private final int value;
-    private final int damage;
+    private int damage;
     public Enemy(int x, int y, int health, int speed, int value, int damage) {
         super(x, y);
         this.health = health;
@@ -47,7 +47,7 @@ public class Enemy extends Element {
     }
 
 
-
-
-
+    public void setDamage(int x) {
+        this.damage = x;
+    }
 }

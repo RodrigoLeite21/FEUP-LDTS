@@ -1,5 +1,9 @@
 package com.tg04.alienfreeway.model.game.elements;
 
+import com.tg04.alienfreeway.model.Position;
+
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
@@ -42,6 +46,7 @@ public class Player extends Element {
     }
 
     public void decreaseHealth(int damage) {
+        System.out.println("Temporary Immunity: " + temporaryImmunity);
         if (!temporaryImmunity) {
             this.health -= damage;
             if (this.health <= 0) {
@@ -52,6 +57,7 @@ public class Player extends Element {
             System.out.println("Player is IMMUNE! No damage taken.");
         }
     }
+
 
     public String getCurrentShotType() {
         if (currentShotType == ShotType.BULLET) {
@@ -193,5 +199,17 @@ public class Player extends Element {
             System.out.println("Weapon reverted to default: BULLET");
         }, 10, TimeUnit.SECONDS);
     }
+
+    public List<Position> getOccupiedPositions() {
+        List<Position> positions = new ArrayList<>();
+        positions.add(this.getPosition()); // Anchor position
+
+        // Add positions for additional parts of the player representation
+        positions.add(new Position(this.getPosition().getX() + 1, this.getPosition().getY()));
+        positions.add(new Position(this.getPosition().getX() + 2, this.getPosition().getY()));
+
+        return positions;
+    }
+
 
 }

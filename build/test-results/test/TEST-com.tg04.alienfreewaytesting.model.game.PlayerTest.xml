@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.model.game.PlayerTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2024-12-22T20:31:05" hostname="MacBookAir.Home" time="0.013">
+<testsuite name="com.tg04.alienfreewaytesting.model.game.PlayerTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2024-12-23T00:23:16" hostname="MacBookAir.Home" time="0.011">
   <properties/>
-  <testcase name="testScore()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.002"/>
+  <testcase name="testScore()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.0"/>
   <testcase name="testSetHealthClampedToMaxValue()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.0"/>
-  <testcase name="testPowerUpTimersExpireCorrectly()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.001"/>
+  <testcase name="testPowerUpTimersExpireCorrectly()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.002"/>
   <testcase name="testPowerUpTimers()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.001"/>
-  <testcase name="testShotType()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.002"/>
+  <testcase name="testShotType()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.001"/>
   <testcase name="testExtraLife()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.0"/>
   <testcase name="testTemporaryImmunity()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.0"/>
   <testcase name="testDoubleShotSpeed()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.001"/>
-  <testcase name="testHealth()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.001"/>
-  <testcase name="testSlowEnemies()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.001"/>
-  <testcase name="testHealthCannotGoBelowZero()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.0"/>
-  <testcase name="testWallet()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.0"/>
-  <testcase name="testDoubleMoney()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.001"/>
+  <testcase name="testHealth()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.0"/>
+  <testcase name="testSlowEnemies()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.0"/>
+  <testcase name="testHealthCannotGoBelowZero()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.001"/>
+  <testcase name="testWallet()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.001"/>
+  <testcase name="testDoubleMoney()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.0"/>
   <system-out><![CDATA[Player Health: 10
 Power-Up: DOUBLE SHOT SPEED Activated!
 Power-Up: TEMPORARY IMMUNITY Activated!
@@ -31,9 +31,11 @@ Weapon changed to: POWER_SHOT
 Power-Up: TEMPORARY IMMUNITY Activated!
 Power-Up: DOUBLE SHOT SPEED Activated!
 Player Health: 5
+Temporary Immunity: false
 Player health decreased by 3. Current health: 2
 Power-Up: SLOW ENEMIES Activated!
 Player Health: 5
+Temporary Immunity: false
 Player health decreased by 10. Current health: 0
 Wallet increased by 5. Current wallet: 5
 Power-Up: DOUBLE MONEY Activated!

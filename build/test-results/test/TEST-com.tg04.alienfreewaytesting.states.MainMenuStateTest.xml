@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.states.MainMenuStateTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2024-12-22T20:31:05" hostname="MacBookAir.Home" time="0.005">
+<testsuite name="com.tg04.alienfreewaytesting.states.MainMenuStateTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2024-12-23T00:23:16" hostname="MacBookAir.Home" time="0.005">
   <properties/>
   <testcase name="testStepHandlesUpAction()" classname="com.tg04.alienfreewaytesting.states.MainMenuStateTest" time="0.005"/>
   <system-out><![CDATA[drawTitle called with title: [ ALIEN FREE WAY ]
