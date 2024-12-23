@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.controller.menu.MainMenuControllerTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2024-12-23T16:19:57" hostname="MacBookAir.Home" time="0.027">
+<testsuite name="com.tg04.alienfreewaytesting.controller.menu.MainMenuControllerTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2024-12-23T17:01:23" hostname="MacBookAir.Home" time="0.027">
   <properties/>
   <testcase name="testExecutePlayOption()" classname="com.tg04.alienfreewaytesting.controller.menu.MainMenuControllerTest" time="0.016"/>
   <testcase name="testExecuteQuitOption()" classname="com.tg04.alienfreewaytesting.controller.menu.MainMenuControllerTest" time="0.001"/>

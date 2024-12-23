@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.states.ShopMenuStateTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2024-12-23T16:19:57" hostname="MacBookAir.Home" time="0.01">
+<testsuite name="com.tg04.alienfreewaytesting.states.ShopMenuStateTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2024-12-23T17:01:23" hostname="MacBookAir.Home" time="0.01">
   <properties/>
-  <testcase name="testStepCallsControllerMethods()" classname="com.tg04.alienfreewaytesting.states.ShopMenuStateTest" time="0.008"/>
+  <testcase name="testStepCallsControllerMethods()" classname="com.tg04.alienfreewaytesting.states.ShopMenuStateTest" time="0.007"/>
   <testcase name="testNoExtraInteractions()" classname="com.tg04.alienfreewaytesting.states.ShopMenuStateTest" time="0.001"/>
   <testcase name="testActionHandledCorrectly()" classname="com.tg04.alienfreewaytesting.states.ShopMenuStateTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>

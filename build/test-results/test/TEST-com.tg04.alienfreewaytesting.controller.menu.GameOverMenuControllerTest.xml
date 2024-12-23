@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2024-12-23T16:19:57" hostname="MacBookAir.Home" time="0.023">
+<testsuite name="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2024-12-23T17:01:23" hostname="MacBookAir.Home" time="0.023">
   <properties/>
-  <testcase name="testExecuteUseExtraLife()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.01"/>
+  <testcase name="testExecuteUseExtraLife()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.009"/>
   <testcase name="testExecuteRestart()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.006"/>
   <testcase name="testExecuteQuit()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.001"/>
   <testcase name="testExecuteUseExtraLife_NoLives()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.001"/>

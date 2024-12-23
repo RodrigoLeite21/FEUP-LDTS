@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2024-12-23T16:19:57" hostname="MacBookAir.Home" time="0.096">
+<testsuite name="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2024-12-23T17:01:23" hostname="MacBookAir.Home" time="0.1">
   <properties/>
   <testcase name="testMovePlayerUp_InvalidMove()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.045"/>
-  <testcase name="testFireShots_SingleShot()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.031"/>
-  <testcase name="testUpdateScore()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.005"/>
+  <testcase name="testFireShots_SingleShot()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.034"/>
+  <testcase name="testUpdateScore()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.004"/>
   <testcase name="testMovePlayerUp_ValidMove()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.001"/>
-  <testcase name="testFireShots_PowerShot()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.005"/>
-  <testcase name="testRender()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.008"/>
+  <testcase name="testFireShots_PowerShot()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.006"/>
+  <testcase name="testRender()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.007"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
