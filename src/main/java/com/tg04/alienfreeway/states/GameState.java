@@ -13,7 +13,7 @@ public class GameState implements State {
 
     public GameState() {
         RoadBuilder roadBuilder = new RoadBuilder();
-        Road road = roadBuilder.createRoad(); // Initialize the game road model with the builder
+        Road road = roadBuilder.createRoad();
         this.roadController = new RoadController(road);
     }
 
@@ -22,9 +22,5 @@ public class GameState implements State {
         GUI.ACTION action = gui.getNextAction();
         roadController.step(game, action, time);
         roadController.render(gui);
-    }
-
-    public RoadController getRoadController() {
-        return roadController;
     }
 }

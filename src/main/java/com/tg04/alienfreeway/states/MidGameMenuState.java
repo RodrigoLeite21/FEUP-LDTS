@@ -13,7 +13,7 @@ public class MidGameMenuState implements State {
     private final MidGameMenuController midGameMenuController;
 
     public MidGameMenuState(Player player) {
-        MidGameMenu midGameMenu = new MidGameMenu(); // Initialize the mid-game menu model
+        MidGameMenu midGameMenu = new MidGameMenu();
         this.midGameMenuController = new MidGameMenuController(midGameMenu, player);
     }
 
@@ -28,5 +28,4 @@ public class MidGameMenuState implements State {
         gui.clear();
         midGameMenuController.render(gui);
     }
-
 }

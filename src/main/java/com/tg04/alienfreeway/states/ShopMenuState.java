@@ -28,6 +28,4 @@ public class ShopMenuState implements State {
         gui.clear();
         shopMenuController.render(gui);
     }
-
-
 }

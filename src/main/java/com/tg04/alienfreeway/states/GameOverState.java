@@ -12,7 +12,7 @@ public class GameOverState implements State {
     private final GameOverMenuController gameOverMenuController;
 
     public GameOverState(Player player) {
-        GameOverMenu gameOverMenu = new GameOverMenu(); // Initialize the game-over menu model
+        GameOverMenu gameOverMenu = new GameOverMenu();
         this.gameOverMenuController = new GameOverMenuController(gameOverMenu, player);
     }
 
@@ -27,5 +27,4 @@ public class GameOverState implements State {
         gui.clear();
         gameOverMenuController.render(gui);
     }
-
 }

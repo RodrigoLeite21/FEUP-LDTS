@@ -7,7 +7,6 @@ import java.net.URL;
 public class SoundPlayer {
     private static Clip backgroundClip;
 
-    // Plays a short sound effect
     public static void playSound(String filePath) {
         try {
             URL soundFile = SoundPlayer.class.getClassLoader().getResource(filePath);
@@ -16,12 +15,10 @@ public class SoundPlayer {
                 return;
             }
 
-            // Open audio stream and clip
             AudioInputStream audioStream = AudioSystem.getAudioInputStream(soundFile);
             Clip clip = AudioSystem.getClip();
             clip.open(audioStream);
 
-            // Listener to close the clip when the sound finishes
             clip.addLineListener(event -> {
                 if (event.getType() == LineEvent.Type.STOP) {
                     clip.close();
@@ -30,7 +27,6 @@ public class SoundPlayer {
 
             clip.start();
 
-            // Keep thread active while the sound plays
             while (clip.isRunning()) {
                 Thread.sleep(50);
             }
@@ -39,7 +35,6 @@ public class SoundPlayer {
         }
     }
 
-    // Plays looping background music
     public static void playBackgroundMusic(String filePath) {
         try {
             URL musicFile = SoundPlayer.class.getClassLoader().getResource(filePath);
@@ -52,7 +47,7 @@ public class SoundPlayer {
             AudioInputStream audioStream = AudioSystem.getAudioInputStream(musicFile);
             backgroundClip = AudioSystem.getClip();
             backgroundClip.open(audioStream);
-            backgroundClip.loop(Clip.LOOP_CONTINUOUSLY); // Loop forever
+            backgroundClip.loop(Clip.LOOP_CONTINUOUSLY);
             backgroundClip.start();
             System.out.println("Background music started: " + filePath);
         } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
@@ -60,7 +55,6 @@ public class SoundPlayer {
         }
     }
 
-    // Stops the background music
     public static void stopBackgroundMusic() {
         if (backgroundClip != null && backgroundClip.isRunning()) {
             backgroundClip.stop();

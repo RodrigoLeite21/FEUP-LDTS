@@ -12,7 +12,7 @@ public class MainMenuState implements State {
     private final MainMenuController mainMenuController;
 
     public MainMenuState() {
-        MainMenu mainMenu = new MainMenu(); // Initialize the main menu model
+        MainMenu mainMenu = new MainMenu();
         this.mainMenuController = new MainMenuController(mainMenu);
     }
 
