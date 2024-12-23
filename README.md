@@ -39,8 +39,8 @@ This project was developed by *Afonso Pereira* (*up202305652*@fe.up.pt), *João 
   - **Stealth enemies**: Becomes invisible temporarily, reappearing unpredictably.
   - **Zig-zag enemies**: Moves in a chaotic zig-zag pattern.
 - **Power-Ups**:
-  - **Shots**: Temporarily increases the player's shooting speed.
-  - **Immunity**: Grants temporary immunity from damage.
+  - **Shot**: Temporarily increases the player's shooting speed.
+  - **Immun**: Grants temporary immunity from damage.
   - **Cash**: Temporarily doubles the coins earned by the player.
   - **Slow**: Permanently slows down already spawned enemies.
   - **Heal**: Restores a portion of the player's health.

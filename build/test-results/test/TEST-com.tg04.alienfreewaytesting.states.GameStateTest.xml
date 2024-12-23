@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.states.GameStateTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2024-12-23T22:12:17" hostname="RLeite-IdeaPad-3-15ALC6" time="0.009">
+<testsuite name="com.tg04.alienfreewaytesting.states.GameStateTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2024-12-23T22:17:02" hostname="RLeite-IdeaPad-3-15ALC6" time="0.007">
   <properties/>
-  <testcase name="testGameStateStep()" classname="com.tg04.alienfreewaytesting.states.GameStateTest" time="0.009"/>
+  <testcase name="testGameStateStep()" classname="com.tg04.alienfreewaytesting.states.GameStateTest" time="0.007"/>
   <system-out><![CDATA[Starting road creation...
 Player created at: com.tg04.alienfreeway.model.Position@3cd
 Enemies created: 3
