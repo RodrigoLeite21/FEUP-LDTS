@@ -48,7 +48,7 @@ public class PlayerController extends GameController {
         }
     }
 
-    private void fireShots(long time) {
+    protected void fireShots(long time) {
         Player player = getModel().getPlayer();
         long cooldown = player.hasDoubleShotSpeed() ? DEFAULT_SHOT_COOLDOWN / 2 : DEFAULT_SHOT_COOLDOWN;
 
@@ -104,7 +104,7 @@ public class PlayerController extends GameController {
         }
     }
 
-    private void updateScore() {
+    protected void updateScore() {
         Player player = getModel().getPlayer();
         player.setScore(player.getScore() + 1);
     }

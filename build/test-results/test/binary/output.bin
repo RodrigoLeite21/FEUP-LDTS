@@ -11,145 +11,145 @@
 $Game initialized with MainMenuState
 0Background music started: sounds/background.wav
 Background music stopped.
-Using Extra Life...
-Starting road creation...
-<Player created at: com.tg04.alienfreeway.model.Position@3cd
-Enemies created: 3
-Walls created: 160
- Power-ups initialized as empty.
-Shots list initialized
-Road creation complete.
-RoadController initialized
-No extra lives available!
-Starting road creation...
-<Player created at: com.tg04.alienfreeway.model.Position@3cd
-Enemies created: 3
-Walls created: 160
- Power-ups initialized as empty.
-Shots list initialized
-Road creation complete.
-RoadController initialized
-!"Starting road creation...
-!"<Player created at: com.tg04.alienfreeway.model.Position@3cd
-!"Enemies created: 3
-!"Walls created: 160
-!" Power-ups initialized as empty.
-!"Shots list initialized
-!"Road creation complete.
-!"RoadController initialized
-+*Weapon Missile purchased!
-+,Weapon Power Shot purchased!
-+-Not enough coins!
-+.Extra Life purchased!
-+/Weapon Laser purchased!
-+2Weapon Laser purchased!
-DEPlayer Health: 10
-DF'Power-Up: DOUBLE SHOT SPEED Activated!
-DF(Power-Up: TEMPORARY IMMUNITY Activated!
-DF%Power-Up: DOUBLE SHOT SPEED Expired.
-DF&Power-Up: TEMPORARY IMMUNITY Expired.
-DG'Power-Up: DOUBLE SHOT SPEED Activated!
-DG(Power-Up: TEMPORARY IMMUNITY Activated!
-DG"Power-Up: DOUBLE MONEY Activated!
-DG"Power-Up: SLOW ENEMIES Activated!
-DG%Power-Up: DOUBLE SHOT SPEED Expired.
-DG Power-Up: DOUBLE MONEY Expired.
-DHWeapon changed to: MISSILE
-DHWeapon changed to: LASER
-DHWeapon changed to: POWER_SHOT
-DJ(Power-Up: TEMPORARY IMMUNITY Activated!
-DK'Power-Up: DOUBLE SHOT SPEED Activated!
-DLPlayer Health: 5
-DLTemporary Immunity: false
-DL0Player health decreased by 3. Current health: 2
-DM"Power-Up: SLOW ENEMIES Activated!
-DNPlayer Health: 5
-DNTemporary Immunity: false
-DN1Player health decreased by 10. Current health: 0
-DO)Wallet increased by 5. Current wallet: 5
-DP"Power-Up: DOUBLE MONEY Activated!
-`_Starting road creation...
-`_<Player created at: com.tg04.alienfreeway.model.Position@3cd
-`_Enemies created: 3
-`_Walls created: 160
-`_ Power-ups initialized as empty.
-`_Shots list initialized
-`_Road creation complete.
-`aStarting road creation...
-`a<Player created at: com.tg04.alienfreeway.model.Position@3cd
-`aEnemies created: 3
-`aWalls created: 160
-`a Power-ups initialized as empty.
-`aShots list initialized
-`aRoad creation complete.
-`bStarting road creation...
-`b<Player created at: com.tg04.alienfreeway.model.Position@3cd
-`bEnemies created: 3
-`bWalls created: 160
-`b Power-ups initialized as empty.
-`bShots list initialized
-`bRoad creation complete.
-`cStarting road creation...
-`c<Player created at: com.tg04.alienfreeway.model.Position@3cd
-`cEnemies created: 3
-`cWalls created: 160
-`c Power-ups initialized as empty.
-`cShots list initialized
-`cRoad creation complete.
-`dStarting road creation...
-`d<Player created at: com.tg04.alienfreeway.model.Position@3cd
-`dEnemies created: 3
-`dWalls created: 160
-`d Power-ups initialized as empty.
-`dShots list initialized
-`dRoad creation complete.
-`eStarting road creation...
-`e<Player created at: com.tg04.alienfreeway.model.Position@3cd
-`eEnemies created: 3
-`eWalls created: 160
-`e Power-ups initialized as empty.
-`eShots list initialized
-`eRoad creation complete.
-`fStarting road creation...
-`f<Player created at: com.tg04.alienfreeway.model.Position@3cd
-`fEnemies created: 3
-`fWalls created: 160
-`f Power-ups initialized as empty.
-`fShots list initialized
-`fRoad creation complete.
-`gStarting road creation...
-`g<Player created at: com.tg04.alienfreeway.model.Position@3cd
-`gEnemies created: 3
-`gWalls created: 160
-`g Power-ups initialized as empty.
-`gShots list initialized
-`gRoad creation complete.
-`hStarting road creation...
-`h<Player created at: com.tg04.alienfreeway.model.Position@3cd
-`hEnemies created: 3
-`hWalls created: 160
-`h Power-ups initialized as empty.
-`hShots list initialized
-`hRoad creation complete.
-`iStarting road creation...
-`i<Player created at: com.tg04.alienfreeway.model.Position@3cd
-`iEnemies created: 3
-`iWalls created: 160
-`i Power-ups initialized as empty.
-`iShots list initialized
-`iRoad creation complete.
-`jStarting road creation...
-`j<Player created at: com.tg04.alienfreeway.model.Position@3cd
-`jEnemies created: 3
-`jWalls created: 160
-`j Power-ups initialized as empty.
-`jShots list initialized
-`jRoad creation complete.
-~Starting road creation...
-~<Player created at: com.tg04.alienfreeway.model.Position@3cd
-~Enemies created: 3
-~Walls created: 160
-~ Power-ups initialized as empty.
-~Shots list initialized
-~Road creation complete.
-~RoadController initialized
+Using Extra Life...
+Starting road creation...
+<Player created at: com.tg04.alienfreeway.model.Position@3cd
+Enemies created: 3
+Walls created: 160
+ Power-ups initialized as empty.
+Shots list initialized
+Road creation complete.
+RoadController initialized
+No extra lives available!
+"!Starting road creation...
+"!<Player created at: com.tg04.alienfreeway.model.Position@3cd
+"!Enemies created: 3
+"!Walls created: 160
+"! Power-ups initialized as empty.
+"!Shots list initialized
+"!Road creation complete.
+"!RoadController initialized
+()Starting road creation...
+()<Player created at: com.tg04.alienfreeway.model.Position@3cd
+()Enemies created: 3
+()Walls created: 160
+() Power-ups initialized as empty.
+()Shots list initialized
+()Road creation complete.
+()RoadController initialized
+21Weapon Missile purchased!
+23Weapon Power Shot purchased!
+24Not enough coins!
+25Extra Life purchased!
+26Weapon Laser purchased!
+29Weapon Laser purchased!
+KLPlayer Health: 10
+KM'Power-Up: DOUBLE SHOT SPEED Activated!
+KM(Power-Up: TEMPORARY IMMUNITY Activated!
+KM%Power-Up: DOUBLE SHOT SPEED Expired.
+KM&Power-Up: TEMPORARY IMMUNITY Expired.
+KN'Power-Up: DOUBLE SHOT SPEED Activated!
+KN(Power-Up: TEMPORARY IMMUNITY Activated!
+KN"Power-Up: DOUBLE MONEY Activated!
+KN"Power-Up: SLOW ENEMIES Activated!
+KN%Power-Up: DOUBLE SHOT SPEED Expired.
+KN Power-Up: DOUBLE MONEY Expired.
+KOWeapon changed to: MISSILE
+KOWeapon changed to: LASER
+KOWeapon changed to: POWER_SHOT
+KQ(Power-Up: TEMPORARY IMMUNITY Activated!
+KR'Power-Up: DOUBLE SHOT SPEED Activated!
+KSPlayer Health: 5
+KSTemporary Immunity: false
+KS0Player health decreased by 3. Current health: 2
+KT"Power-Up: SLOW ENEMIES Activated!
+KUPlayer Health: 5
+KUTemporary Immunity: false
+KU1Player health decreased by 10. Current health: 0
+KV)Wallet increased by 5. Current wallet: 5
+KW"Power-Up: DOUBLE MONEY Activated!
+gfStarting road creation...
+gf<Player created at: com.tg04.alienfreeway.model.Position@3cd
+gfEnemies created: 3
+gfWalls created: 160
+gf Power-ups initialized as empty.
+gfShots list initialized
+gfRoad creation complete.
+ghStarting road creation...
+gh<Player created at: com.tg04.alienfreeway.model.Position@3cd
+ghEnemies created: 3
+ghWalls created: 160
+gh Power-ups initialized as empty.
+ghShots list initialized
+ghRoad creation complete.
+giStarting road creation...
+gi<Player created at: com.tg04.alienfreeway.model.Position@3cd
+giEnemies created: 3
+giWalls created: 160
+gi Power-ups initialized as empty.
+giShots list initialized
+giRoad creation complete.
+gjStarting road creation...
+gj<Player created at: com.tg04.alienfreeway.model.Position@3cd
+gjEnemies created: 3
+gjWalls created: 160
+gj Power-ups initialized as empty.
+gjShots list initialized
+gjRoad creation complete.
+gkStarting road creation...
+gk<Player created at: com.tg04.alienfreeway.model.Position@3cd
+gkEnemies created: 3
+gkWalls created: 160
+gk Power-ups initialized as empty.
+gkShots list initialized
+gkRoad creation complete.
+glStarting road creation...
+gl<Player created at: com.tg04.alienfreeway.model.Position@3cd
+glEnemies created: 3
+glWalls created: 160
+gl Power-ups initialized as empty.
+glShots list initialized
+glRoad creation complete.
+gmStarting road creation...
+gm<Player created at: com.tg04.alienfreeway.model.Position@3cd
+gmEnemies created: 3
+gmWalls created: 160
+gm Power-ups initialized as empty.
+gmShots list initialized
+gmRoad creation complete.
+gnStarting road creation...
+gn<Player created at: com.tg04.alienfreeway.model.Position@3cd
+gnEnemies created: 3
+gnWalls created: 160
+gn Power-ups initialized as empty.
+gnShots list initialized
+gnRoad creation complete.
+goStarting road creation...
+go<Player created at: com.tg04.alienfreeway.model.Position@3cd
+goEnemies created: 3
+goWalls created: 160
+go Power-ups initialized as empty.
+goShots list initialized
+goRoad creation complete.
+gpStarting road creation...
+gp<Player created at: com.tg04.alienfreeway.model.Position@3cd
+gpEnemies created: 3
+gpWalls created: 160
+gp Power-ups initialized as empty.
+gpShots list initialized
+gpRoad creation complete.
+gqStarting road creation...
+gq<Player created at: com.tg04.alienfreeway.model.Position@3cd
+gqEnemies created: 3
+gqWalls created: 160
+gq Power-ups initialized as empty.
+gqShots list initialized
+gqRoad creation complete.
+†…Starting road creation...
+†…<Player created at: com.tg04.alienfreeway.model.Position@3cd
+†…Enemies created: 3
+†…Walls created: 160
+†… Power-ups initialized as empty.
+†…Shots list initialized
+†…Road creation complete.
+†…RoadController initialized
