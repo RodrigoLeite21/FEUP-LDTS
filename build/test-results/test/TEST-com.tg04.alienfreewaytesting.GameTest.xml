@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.GameTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2024-12-23T20:47:32" hostname="RLeite-IdeaPad-3-15ALC6" time="1.419">
+<testsuite name="com.tg04.alienfreewaytesting.GameTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2024-12-23T21:04:43" hostname="RLeite-IdeaPad-3-15ALC6" time="1.417">
   <properties/>
-  <testcase name="testMultipleTransitions()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.933"/>
-  <testcase name="testTransitionToNullState()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.003"/>
+  <testcase name="testMultipleTransitions()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.935"/>
+  <testcase name="testTransitionToNullState()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.002"/>
   <testcase name="testStateStepCalledDuringGameLoop()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.241"/>
-  <testcase name="testGUIResourceManagement()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.121"/>
-  <testcase name="testSetStateUpdatesCorrectly()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.002"/>
-  <testcase name="testGeneralStateTransitions()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.002"/>
-  <testcase name="testStartEndsWhenStateIsNull()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.113"/>
+  <testcase name="testGUIResourceManagement()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.122"/>
+  <testcase name="testSetStateUpdatesCorrectly()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.001"/>
+  <testcase name="testGeneralStateTransitions()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.001"/>
+  <testcase name="testStartEndsWhenStateIsNull()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.109"/>
   <system-out><![CDATA[Game initialized with MainMenuState
 Game initialized with MainMenuState
 Game initialized with MainMenuState

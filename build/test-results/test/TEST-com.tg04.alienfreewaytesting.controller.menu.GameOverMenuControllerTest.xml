@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2024-12-23T20:47:33" hostname="RLeite-IdeaPad-3-15ALC6" time="0.035">
+<testsuite name="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2024-12-23T21:04:45" hostname="RLeite-IdeaPad-3-15ALC6" time="0.035">
   <properties/>
-  <testcase name="testExecuteUseExtraLife()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.016"/>
+  <testcase name="testExecuteUseExtraLife()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.015"/>
   <testcase name="testExecuteRestart()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.005"/>
-  <testcase name="testExecuteQuit()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.003"/>
+  <testcase name="testExecuteQuit()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.001"/>
   <testcase name="testExecuteUseExtraLife_NoLives()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.003"/>
-  <testcase name="testStepUp()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.003"/>
+  <testcase name="testStepUp()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.002"/>
   <testcase name="testStepSelect()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.002"/>
-  <testcase name="testStepDown()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.001"/>
+  <testcase name="testStepDown()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.002"/>
   <system-out><![CDATA[Using Extra Life...
 Starting road creation...
 Player created at: com.tg04.alienfreeway.model.Position@3cd

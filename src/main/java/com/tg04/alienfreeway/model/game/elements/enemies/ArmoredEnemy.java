@@ -2,13 +2,11 @@ package com.tg04.alienfreeway.model.game.elements.enemies;
 
 import com.tg04.alienfreeway.model.game.elements.Enemy;
 
-// A stronger ground-based enemy
 public class ArmoredEnemy extends Enemy {
     private int armor;
 
     public ArmoredEnemy(int x, int y) {
-        super(x, y, 5, 1, 20, 3); // Health: 5, Speed: 1, Value: 20
-
+        super(x, y, 5, 1, 20, 3);
         this.armor = 10;
     }
 

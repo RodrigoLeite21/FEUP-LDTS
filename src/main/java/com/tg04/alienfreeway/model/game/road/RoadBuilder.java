@@ -3,7 +3,6 @@ package com.tg04.alienfreeway.model.game.road;
 import com.tg04.alienfreeway.model.game.elements.Enemy;
 import com.tg04.alienfreeway.model.game.elements.Player;
 import com.tg04.alienfreeway.model.game.elements.Wall;
-import com.tg04.alienfreeway.model.game.elements.*;
 import com.tg04.alienfreeway.model.game.elements.enemies.ArmoredEnemy;
 import com.tg04.alienfreeway.model.game.elements.enemies.HealingEnemy;
 import com.tg04.alienfreeway.model.game.elements.enemies.StealthEnemy;
@@ -13,8 +12,8 @@ import java.util.List;
 import java.util.Random;
 
 public class RoadBuilder {
-    private final int width = 80; // Road width
-    private final int height = 24; // Road height
+    private final int width = 80;
+    private final int height = 24;
     private final Random random = new Random();
 
     public Road createRoad() {
@@ -30,7 +29,6 @@ public class RoadBuilder {
         road.setWalls(createWalls());
         System.out.println("Walls created: " + road.getWalls().size());
 
-        // **Power-ups list is initialized empty to allow dynamic spawning**
         road.setPowerUps(new ArrayList<>());
         System.out.println("Power-ups initialized as empty.");
 

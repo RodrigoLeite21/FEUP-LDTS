@@ -7,25 +7,23 @@ import java.util.Random;
 
 public class ZigZagEnemy extends Enemy {
     private boolean movingDown;
-    private final Random random = new Random();
 
     public ZigZagEnemy(int x, int y) {
-        super(x, y, 3, 1, 20, 2); // Health: 1, Speed: 1
-        this.movingDown = random.nextBoolean(); // Randomize initial direction
+        super(x, y, 3, 1, 20, 2);
+        Random random = new Random();
+        this.movingDown = random.nextBoolean();
     }
 
     @Override
     public void setPosition(Position newPosition) {
-        // Adjust Y position for zigzag behavior
         int newY = newPosition.getY();
         if (movingDown) {
             newY++;
-            if (newY >= 22) movingDown = false; // Bottom boundary
+            if (newY >= 22) movingDown = false;
         } else {
             newY--;
-            if (newY <= 1) movingDown = true; // Top boundary
+            if (newY <= 1) movingDown = true;
         }
-
         super.setPosition(new Position(newPosition.getX(), newY));
     }
 
@@ -33,14 +31,13 @@ public class ZigZagEnemy extends Enemy {
         int newY = getPosition().getY();
         if (movingDown) {
             newY++;
-            if (newY >= 22) movingDown = false; // Switch direction at bottom
+            if (newY >= 22) movingDown = false;
         } else {
             newY--;
-            if (newY <= 1) movingDown = true; // Switch direction at top
+            if (newY <= 1) movingDown = true;
         }
-        setPosition(new Position(getPosition().getX() - getSpeed(), newY)); // Move left and adjust Y
+        setPosition(new Position(getPosition().getX() - getSpeed(), newY));
     }
-
 
     @Override
     public String toString() {

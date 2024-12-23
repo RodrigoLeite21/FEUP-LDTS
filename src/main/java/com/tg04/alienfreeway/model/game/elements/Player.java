@@ -1,9 +1,5 @@
 package com.tg04.alienfreeway.model.game.elements;
 
-import com.tg04.alienfreeway.model.Position;
-
-import java.util.ArrayList;
-import java.util.List;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
@@ -32,7 +28,7 @@ public class Player extends Element {
 
     public Player(int x, int y) {
         super(x, y);
-        this.health = 10; // Start with full health
+        this.health = 10;
         this.wallet = 0;
         this.score = 0;
     }
@@ -50,14 +46,13 @@ public class Player extends Element {
         if (!temporaryImmunity) {
             this.health -= damage;
             if (this.health <= 0) {
-                this.health = 0; // Clamp health to 0
+                this.health = 0;
             }
             System.out.println("Player health decreased by " + damage + ". Current health: " + this.health);
         } else {
             System.out.println("Player is IMMUNE! No damage taken.");
         }
     }
-
 
     public String getCurrentShotType() {
         if (currentShotType == ShotType.BULLET) {
@@ -71,12 +66,10 @@ public class Player extends Element {
         }
     }
 
-
     public Shots shoot() {
         int shotSpeed = doubleShotSpeed ? 2 : 1;
         return new Shots(getPosition().getX() + shotSpeed, getPosition().getY(), currentShotType);
     }
-
 
     public int getHealth() {
         return this.health;
@@ -146,7 +139,6 @@ public class Player extends Element {
         }
     }
 
-    // Update power-up timers
     public void updatePowerUpTimers() {
         if (doubleShotSpeed && --doubleShotTimer <= 0) {
             doubleShotSpeed = false;
@@ -166,7 +158,6 @@ public class Player extends Element {
         }
     }
 
-    // Check active power-ups
     public boolean hasDoubleShotSpeed() {
         return doubleShotSpeed;
     }
@@ -183,7 +174,6 @@ public class Player extends Element {
         return slowEnemies;
     }
 
-
     public void setHealth(int health) {
         this.health = Math.min(10, health); // Clamp health to 10
         System.out.println("Player Health: " + this.health);
@@ -193,23 +183,9 @@ public class Player extends Element {
         this.currentShotType = newWeapon;
         System.out.println("Weapon changed to: " + newWeapon);
 
-        // Schedule reverting to default weapon
         scheduler.schedule(() -> {
             this.currentShotType = ShotType.BULLET;
             System.out.println("Weapon reverted to default: BULLET");
         }, 10, TimeUnit.SECONDS);
     }
-
-    public List<Position> getOccupiedPositions() {
-        List<Position> positions = new ArrayList<>();
-        positions.add(this.getPosition()); // Anchor position
-
-        // Add positions for additional parts of the player representation
-        positions.add(new Position(this.getPosition().getX() + 1, this.getPosition().getY()));
-        positions.add(new Position(this.getPosition().getX() + 2, this.getPosition().getY()));
-
-        return positions;
-    }
-
-
 }

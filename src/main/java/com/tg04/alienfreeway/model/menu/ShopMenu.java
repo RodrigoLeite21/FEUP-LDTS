@@ -10,7 +10,6 @@ public class ShopMenu extends MidGameMenu {
 
     @Override
     public boolean isSelectedSpecific(String action) {
-        // Allow checks for specific options if needed
         return action.equalsIgnoreCase("weapon1") ? isSelected(0) :
                     action.equalsIgnoreCase("weapon2") ? isSelected(1) :
                             action.equalsIgnoreCase("weapon3") ? isSelected(2) :

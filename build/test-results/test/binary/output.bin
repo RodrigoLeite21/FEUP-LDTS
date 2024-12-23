@@ -11,12 +11,12 @@
 $Game initialized with MainMenuState
 0Background music started: sounds/background.wav
 Background music stopped.
-&Spawned Power-Up: DOUBLE_MONEY at Y=2
-Spawned Power-Up: HEAL at Y=1
+Spawned Power-Up: HEAL at Y=1
+,Spawned Power-Up: TEMPORARY_IMMUNITY at Y=2
 !Power-Up Collected: SLOW_ENEMIES
 Enemies slowed down!
 !Power-Up: SLOW ENEMIES Activated
-+Spawned Power-Up: DOUBLE_SHOT_SPEED at Y=2
+,Spawned Power-Up: TEMPORARY_IMMUNITY at Y=3
 !Power-Up Collected: DOUBLE_MONEY
 !Power-Up: DOUBLE MONEY Activated
 *)Using Extra Life...
