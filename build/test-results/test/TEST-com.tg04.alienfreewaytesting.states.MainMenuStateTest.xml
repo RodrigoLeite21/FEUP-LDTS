@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.states.MainMenuStateTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2024-12-23T00:23:16" hostname="MacBookAir.Home" time="0.005">
+<testsuite name="com.tg04.alienfreewaytesting.states.MainMenuStateTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2024-12-23T01:36:05" hostname="RLeite-IdeaPad-3-15ALC6" time="0.011">
   <properties/>
-  <testcase name="testStepHandlesUpAction()" classname="com.tg04.alienfreewaytesting.states.MainMenuStateTest" time="0.005"/>
-  <system-out><![CDATA[drawTitle called with title: [ ALIEN FREE WAY ]
-]]></system-out>
+  <testcase name="testStepHandlesUpAction()" classname="com.tg04.alienfreewaytesting.states.MainMenuStateTest" time="0.011"/>
+  <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.GameTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2024-12-23T00:23:15" hostname="MacBookAir.Home" time="0.873">
+<testsuite name="com.tg04.alienfreewaytesting.GameTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2024-12-23T01:36:03" hostname="RLeite-IdeaPad-3-15ALC6" time="1.398">
   <properties/>
-  <testcase name="testMultipleTransitions()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.399"/>
-  <testcase name="testTransitionToNullState()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.001"/>
-  <testcase name="testStateStepCalledDuringGameLoop()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.223"/>
-  <testcase name="testGUIResourceManagement()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.128"/>
-  <testcase name="testSetStateUpdatesCorrectly()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.0"/>
-  <testcase name="testGeneralStateTransitions()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.001"/>
-  <testcase name="testStartEndsWhenStateIsNull()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.116"/>
+  <testcase name="testMultipleTransitions()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.932"/>
+  <testcase name="testTransitionToNullState()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.003"/>
+  <testcase name="testStateStepCalledDuringGameLoop()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.222"/>
+  <testcase name="testGUIResourceManagement()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.121"/>
+  <testcase name="testSetStateUpdatesCorrectly()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.002"/>
+  <testcase name="testGeneralStateTransitions()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.002"/>
+  <testcase name="testStartEndsWhenStateIsNull()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.11"/>
   <system-out><![CDATA[Game initialized with MainMenuState
 Game initialized with MainMenuState
 Game initialized with MainMenuState

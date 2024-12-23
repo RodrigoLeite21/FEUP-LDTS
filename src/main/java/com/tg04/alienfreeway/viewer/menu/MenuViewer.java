@@ -30,7 +30,6 @@ public abstract class MenuViewer extends Viewer<Menu> {
     }
 
     protected void drawTitle(GUI gui) {
-        System.out.println("drawTitle called with title: " + title);
         gui.drawTitleWithHighlight(titlePosition, title, titleColor, highlightColor);
     }
 

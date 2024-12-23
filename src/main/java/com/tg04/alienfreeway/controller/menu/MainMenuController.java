@@ -18,7 +18,7 @@ public class MainMenuController extends MenuController {
     }
 
     @Override
-    protected void executeSelectedOption(Game game) throws IOException {
+    public void executeSelectedOption(Game game) throws IOException {
         MainMenu menu = (MainMenu) getModel();
         if (menu.isSelectedSpecific("play")) {
             game.setState(new GameState());

@@ -20,14 +20,11 @@ public class EnemyController extends GameController {
     private long lastWaveTime = 0;
     private long lastSpecialEnemySpawnTime = 0;
 
-
     private static final int WAVE_INTERVAL = 12000; // time in milliseconds for waves
     private static final int SPECIAL_ENEMY_SPAWN_INTERVAL = 120; // time in milliseconds for special enemy spawn
 
     public final EnemyViewer enemyViewer;
     private final Random random = new Random();
-
-
 
     public EnemyController(Road road) {
         super(road);
@@ -86,55 +83,18 @@ public class EnemyController extends GameController {
         getModel().getEnemies().removeAll(enemiesToRemove);
     }
 
-
-    public boolean isCollidingWith(Player player, Enemy enemy) {
-        List<Position> playerPositions = player.getOccupiedPositions(); // New method
-        return playerPositions.contains(enemy.getPosition());
-    }
-
-
-
-
-
-
-
-
-
     private void spawnEnemyWave(long time) {
         if (time - lastWaveTime > WAVE_INTERVAL) {
             List<Enemy> enemies = getModel().getEnemies();
             int spawnX = getModel().getWidth() - 1;
 
-            System.out.println("Spawning wave...");
-            System.out.println("Before spawning wave: " + enemies.size());
-            int spawnCount = 0; // Track spawned enemies
-
             for (int y = 1; y < getModel().getHeight() - 1; y++) {
                 BasicEnemy enemy = new BasicEnemy(spawnX, y);
                 enemies.add(enemy);
-                System.out.println("Spawning BasicEnemy at: (" + spawnX + ", " + y + ")");
             }
-            System.out.println("Validating enemy wave...");
-            boolean allBasicEnemies = enemies.stream().allMatch(e -> e instanceof BasicEnemy);
-            System.out.println("All enemies are BasicEnemy: " + allBasicEnemies);
-
-            System.out.println("Wave composition after spawning:");
-            for (Enemy enemy : enemies) {
-                System.out.println(" - " + enemy.getClass().getSimpleName() + " at " + enemy.getPosition());
-            }
-
-            System.out.println("Wave spawned: " + spawnCount + " enemies added.");
-            System.out.println("After spawning wave: " + enemies.size());
             lastWaveTime = time;
         }
-
-
     }
-
-
-
-
-
 
     private void spawnSpecialEnemy(long time) {
         if (time - lastSpecialEnemySpawnTime > SPECIAL_ENEMY_SPAWN_INTERVAL) {
@@ -154,7 +114,6 @@ public class EnemyController extends GameController {
             }
         }
     }
-
 
     private Enemy generateRandomEnemy(int x, int y) {
         int type = random.nextInt(6); // Now includes 6 types, BasicEnemy + 5 special types
@@ -196,7 +155,6 @@ public class EnemyController extends GameController {
             lastUpdateTime = time;
         }
     }
-
 
     @Override
     public void render(GUI gui) throws IOException {

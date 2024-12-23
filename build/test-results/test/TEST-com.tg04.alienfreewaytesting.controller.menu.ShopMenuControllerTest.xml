@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2024-12-23T01:36:05" hostname="RLeite-IdeaPad-3-15ALC6" time="0.128">
+  <properties/>
+  <testcase name="testExecuteBuyMissile()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.024"/>
+  <testcase name="testExecuteBuyPowerShot()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.008"/>
+  <testcase name="testExecuteInsufficientFunds()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.003"/>
+  <testcase name="testExecuteBuyExtraLife()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.013"/>
+  <testcase name="testExecuteBuyLaser()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.01"/>
+  <testcase name="testRender()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.022"/>
+  <testcase name="testStepUp()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.008"/>
+  <testcase name="testStepSelect()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.015"/>
+  <testcase name="testStepPause()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.01"/>
+  <testcase name="testStepDown()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.009"/>
+  <system-out><![CDATA[Weapon Missile purchased!
+Weapon Power Shot purchased!
+Not enough coins!
+Extra Life purchased!
+Weapon Laser purchased!
+Weapon Laser purchased!
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

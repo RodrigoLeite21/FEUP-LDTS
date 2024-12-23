@@ -15,7 +15,6 @@ import com.tg04.alienfreeway.model.game.elements.Enemy;
 import com.tg04.alienfreeway.model.game.elements.PowerUpType;
 import com.tg04.alienfreeway.model.game.elements.ShotType;
 import com.tg04.alienfreeway.model.game.elements.enemies.*;
-import com.tg04.alienfreeway.model.game.elements.enemies.*;
 
 import java.awt.*;
 import java.io.File;

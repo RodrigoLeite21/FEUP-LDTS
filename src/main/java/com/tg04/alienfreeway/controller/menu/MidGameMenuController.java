@@ -22,7 +22,7 @@ public class MidGameMenuController extends MenuController {
     }
 
     @Override
-    protected void executeSelectedOption(Game game) throws IOException {
+    public void executeSelectedOption(Game game) throws IOException {
         MidGameMenu menu = (MidGameMenu) getModel();
         if (menu.isSelectedSpecific("resume")) {
             if (game.getPreviousState() != null) {

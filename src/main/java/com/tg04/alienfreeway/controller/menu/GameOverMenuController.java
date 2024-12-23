@@ -21,7 +21,7 @@ public class GameOverMenuController extends MenuController {
     }
 
     @Override
-    protected void executeSelectedOption(Game game) throws IOException {
+    public void executeSelectedOption(Game game) throws IOException {
         GameOverMenu menu = (GameOverMenu) getModel();
         if (menu.isSelectedSpecific("use extra life")) {
             if (player.hasExtraLife()) {

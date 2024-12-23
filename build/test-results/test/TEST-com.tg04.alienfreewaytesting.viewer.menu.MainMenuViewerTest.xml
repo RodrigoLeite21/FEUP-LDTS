@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.viewer.menu.MainMenuViewerTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2024-12-23T00:23:16" hostname="MacBookAir.Home" time="0.004">
+<testsuite name="com.tg04.alienfreewaytesting.viewer.menu.MainMenuViewerTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2024-12-23T01:36:06" hostname="RLeite-IdeaPad-3-15ALC6" time="0.006">
   <properties/>
-  <testcase name="testDrawTitle()" classname="com.tg04.alienfreewaytesting.viewer.menu.MainMenuViewerTest" time="0.002"/>
-  <testcase name="testDrawOptions()" classname="com.tg04.alienfreewaytesting.viewer.menu.MainMenuViewerTest" time="0.002"/>
-  <system-out><![CDATA[drawTitle called with title: [ ALIEN FREE WAY ]
-drawTitle called with title: [ ALIEN FREE WAY ]
-]]></system-out>
+  <testcase name="testDrawTitle()" classname="com.tg04.alienfreewaytesting.viewer.menu.MainMenuViewerTest" time="0.003"/>
+  <testcase name="testDrawOptions()" classname="com.tg04.alienfreewaytesting.viewer.menu.MainMenuViewerTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

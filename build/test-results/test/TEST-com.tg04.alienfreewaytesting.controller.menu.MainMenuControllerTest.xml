@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.tg04.alienfreewaytesting.controller.menu.MainMenuControllerTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2024-12-23T01:36:05" hostname="RLeite-IdeaPad-3-15ALC6" time="0.057">
+  <properties/>
+  <testcase name="testExecutePlayOption()" classname="com.tg04.alienfreewaytesting.controller.menu.MainMenuControllerTest" time="0.037"/>
+  <testcase name="testExecuteQuitOption()" classname="com.tg04.alienfreewaytesting.controller.menu.MainMenuControllerTest" time="0.002"/>
+  <testcase name="testRender()" classname="com.tg04.alienfreewaytesting.controller.menu.MainMenuControllerTest" time="0.001"/>
+  <testcase name="testStepUp()" classname="com.tg04.alienfreewaytesting.controller.menu.MainMenuControllerTest" time="0.008"/>
+  <testcase name="testStepDown()" classname="com.tg04.alienfreewaytesting.controller.menu.MainMenuControllerTest" time="0.006"/>
+  <system-out><![CDATA[Starting road creation...
+Player created at: com.tg04.alienfreeway.model.Position@3cd
+Enemies created: 3
+Walls created: 160
+Power-ups initialized as empty.
+Shots list initialized
+Road creation complete.
+RoadController initialized
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -23,29 +23,29 @@ public class ShopMenuController extends MenuController {
     }
 
     @Override
-    protected void executeSelectedOption(Game game) throws IOException {
+    public void executeSelectedOption(Game game) throws IOException {
         ShopMenu menu = (ShopMenu) getModel();
         int selectedIndex = menu.getSelectedIndex();
 
         // Weapons and Extra Life logic
         switch (selectedIndex) {
             case 0: // Buy Weapon Laser
-                if (buyItem(game, 0, "Weapon Laser purchased!")) {
+                if (buyItem(game, 700, "Weapon Laser purchased!")) {
                     player.setTemporaryWeapon(ShotType.LASER);
                 }
                 break;
             case 1: // Buy Weapon Missile
-                if (buyItem(game, 0, "Weapon Missile purchased!")) {
+                if (buyItem(game, 1000, "Weapon Missile purchased!")) {
                     player.setTemporaryWeapon(ShotType.MISSILE);
                 }
                 break;
             case 2: // Buy Weapon Power Shot
-                if (buyItem(game, 0, "Weapon Power Shot purchased!")) {
+                if (buyItem(game, 1500, "Weapon Power Shot purchased!")) {
                     player.setTemporaryWeapon(ShotType.POWER_SHOT);
                 }
                 break;
             case 3: // Buy Extra Life
-                buyItem(game, 0, "Extra Life purchased!");
+                buyItem(game, 10000, "Extra Life purchased!");
                 break;
             default:
                 System.out.println("Invalid option.");

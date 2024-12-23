@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.controller.ControllerTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2024-12-23T00:23:16" hostname="MacBookAir.Home" time="0.03">
+<testsuite name="com.tg04.alienfreewaytesting.controller.ControllerTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2024-12-23T01:36:05" hostname="RLeite-IdeaPad-3-15ALC6" time="0.047">
   <properties/>
-  <testcase name="testStepChangesGameState()" classname="com.tg04.alienfreewaytesting.controller.ControllerTest" time="0.026"/>
-  <testcase name="testGetModel()" classname="com.tg04.alienfreewaytesting.controller.ControllerTest" time="0.0"/>
-  <testcase name="testRenderCallsGui()" classname="com.tg04.alienfreewaytesting.controller.ControllerTest" time="0.0"/>
-  <testcase name="testStepNoAction()" classname="com.tg04.alienfreewaytesting.controller.ControllerTest" time="0.001"/>
+  <testcase name="testStepChangesGameState()" classname="com.tg04.alienfreewaytesting.controller.ControllerTest" time="0.038"/>
+  <testcase name="testGetModel()" classname="com.tg04.alienfreewaytesting.controller.ControllerTest" time="0.001"/>
+  <testcase name="testRenderCallsGui()" classname="com.tg04.alienfreewaytesting.controller.ControllerTest" time="0.002"/>
+  <testcase name="testStepNoAction()" classname="com.tg04.alienfreewaytesting.controller.ControllerTest" time="0.003"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
