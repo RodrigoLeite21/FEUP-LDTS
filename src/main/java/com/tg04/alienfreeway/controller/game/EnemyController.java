@@ -20,8 +20,8 @@ public class EnemyController extends GameController {
     private long lastWaveTime = 0;
     private long lastSpecialEnemySpawnTime = 0;
 
-    private static final int WAVE_INTERVAL = 12000; // time in milliseconds for waves
-    private static final int SPECIAL_ENEMY_SPAWN_INTERVAL = 120; // time in milliseconds for special enemy spawn
+    private static final int WAVE_INTERVAL = 12000;
+    private static final int SPECIAL_ENEMY_SPAWN_INTERVAL = 120;
 
     public final EnemyViewer enemyViewer;
     private final Random random = new Random();
@@ -45,14 +45,12 @@ public class EnemyController extends GameController {
                 newPosition = new Position(currentPosition.getX() - enemy.getSpeed(), currentPosition.getY());
             }
 
-            // Remove enemy if it moves off-screen
             if (newPosition.getX() < 0) {
                 iterator.remove();
             } else {
                 enemy.setPosition(newPosition);
             }
 
-            // Update visibility for StealthEnemy
             if (enemy instanceof StealthEnemy) {
                 ((StealthEnemy) enemy).updateVisibility(getModel().getPlayer());
             }
@@ -68,18 +66,13 @@ public class EnemyController extends GameController {
             if (player.getPosition().equals(enemy.getPosition())) {
                 System.out.println("Collision detected with: " + enemy.getClass().getSimpleName());
 
-                // Apply damage only if player is not immune
                 if (!player.hasTemporaryImmunity()) {
                     System.out.println("Dealing " + enemy.getDamage() + " damage to player.");
                     player.decreaseHealth(enemy.getDamage());
                 }
-
-                // Mark the enemy for removal
                 enemiesToRemove.add(enemy);
             }
         }
-
-        // Remove all colliding enemies
         getModel().getEnemies().removeAll(enemiesToRemove);
     }
 
@@ -103,10 +96,9 @@ public class EnemyController extends GameController {
             int spawnX = getModel().getWidth() - 1;
             int roadHeight = getModel().getHeight();
 
-            if (roadHeight > 2) { // Ensure height is valid for spawning
+            if (roadHeight > 2) {
                 int spawnY = random.nextInt(roadHeight - 2) + 1;
 
-                // Randomly generate any type of enemy, including BasicEnemy
                 Enemy enemy = generateRandomEnemy(spawnX, spawnY);
                 enemies.add(enemy);
 
@@ -116,12 +108,9 @@ public class EnemyController extends GameController {
     }
 
     private Enemy generateRandomEnemy(int x, int y) {
-        int type = random.nextInt(6); // Now includes 6 types, BasicEnemy + 5 special types
+        int type = random.nextInt(6);
         Enemy enemy;
         switch (type) {
-            case 0:
-                enemy = new BasicEnemy(x, y);
-                break;
             case 1:
                 enemy = new ArmoredEnemy(x, y);
                 break;
@@ -138,7 +127,7 @@ public class EnemyController extends GameController {
                 enemy = new ZigZagEnemy(x, y);
                 break;
             default:
-                enemy = new BasicEnemy(x, y); // Fallback
+                enemy = new BasicEnemy(x, y);
                 break;
         }
         return enemy;
@@ -146,8 +135,8 @@ public class EnemyController extends GameController {
 
     @Override
     public void step(Game game, GUI.ACTION action, long time) {
-        if (time - lastUpdateTime > 500) { // Update enemies every 500ms
-            getModel().getPlayer().updatePowerUpTimers(); // Ensure power-ups are updated before collisions
+        if (time - lastUpdateTime > 500) {
+            getModel().getPlayer().updatePowerUpTimers();
             moveEnemies();
             checkCollisions();
             spawnEnemyWave(time);
@@ -160,5 +149,4 @@ public class EnemyController extends GameController {
     public void render(GUI gui) throws IOException {
         enemyViewer.draw(gui);
     }
-
 }

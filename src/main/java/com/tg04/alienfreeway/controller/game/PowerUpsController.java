@@ -15,10 +15,10 @@ import java.util.Iterator;
 import java.util.Random;
 
 public class PowerUpsController extends GameController {
-    private long lastPowerUpSpawnTime = 0; // Tracks last spawn time
-    private long lastPowerUpMovementTime = 0; // Tracks movement timing
-    private static final long POWERUP_SPAWN_INTERVAL = 10000; // 10 seconds between spawns
-    private static final long POWERUP_MOVE_INTERVAL = 500; // Move power-ups every 500ms
+    private long lastPowerUpSpawnTime = 0;
+    private long lastPowerUpMovementTime = 0;
+    private static final long POWERUP_SPAWN_INTERVAL = 10000;
+    private static final long POWERUP_MOVE_INTERVAL = 500;
 
     private final Random random = new Random();
     private final PowerUpsViewer powerUpsViewer;
@@ -35,17 +35,14 @@ public class PowerUpsController extends GameController {
         while (iterator.hasNext()) {
             PowerUps powerUp = iterator.next();
 
-            // Move power-up left
             Position newPosition = new Position(powerUp.getPosition().getX() - 1, powerUp.getPosition().getY());
             powerUp.setPosition(newPosition);
 
-            // Remove if off-screen
             if (newPosition.getX() < 0) {
                 iterator.remove();
                 continue;
             }
 
-            // Check for collision with the player
             if (player.getPosition().equals(powerUp.getPosition())) {
                 System.out.println("Power-Up Collected: " + powerUp.getType());
                 applyPowerUp(powerUp.getType());
@@ -56,11 +53,11 @@ public class PowerUpsController extends GameController {
 
     private void spawnPowerUps(long time) {
         if (time - lastPowerUpSpawnTime >= POWERUP_SPAWN_INTERVAL) {
-            int spawnX = getModel().getWidth() - 1; // Rightmost X position
-            int spawnY = random.nextInt(getModel().getHeight() - 2) + 1; // Random Y position
+            int spawnX = getModel().getWidth() - 1;
+            int spawnY = random.nextInt(getModel().getHeight() - 2) + 1;
             PowerUpType type = PowerUpType.values()[random.nextInt(PowerUpType.values().length)];
 
-            PowerUps newPowerUp = new PowerUps(new Position(spawnX, spawnY), type, 20); // Duration = 10s
+            PowerUps newPowerUp = new PowerUps(new Position(spawnX, spawnY), type, 20);
             getModel().getPowerUps().add(newPowerUp);
             lastPowerUpSpawnTime = time;
 
@@ -94,7 +91,7 @@ public class PowerUpsController extends GameController {
                     player.setHealth(10);
                     break;
                 }
-                player.setHealth(player.getHealth() + player.getHealth()/2); // Instantly restores health
+                player.setHealth(player.getHealth() + player.getHealth()/2);
                 System.out.println("Power-Up: FULL HEALTH Restored Player's Health to 10");
                 break;
             default:
@@ -104,17 +101,15 @@ public class PowerUpsController extends GameController {
 
     private void slowDownEnemies() {
         for (Enemy enemy : getModel().getEnemies()) {
-            enemy.setSpeed(Math.max(1, enemy.getSpeed() - 1)); // Reduce speed, but don't go below 1
+            enemy.setSpeed(Math.max(1, enemy.getSpeed() - 1));
         }
         System.out.println("Enemies slowed down!");
     }
 
     @Override
     public void step(Game game, GUI.ACTION action, long time) {
-        // Spawn new power-ups at intervals
         spawnPowerUps(time);
 
-        // Move power-ups and check collisions at intervals
         if (time - lastPowerUpMovementTime >= POWERUP_MOVE_INTERVAL) {
             updatePowerUps();
             lastPowerUpMovementTime = time;

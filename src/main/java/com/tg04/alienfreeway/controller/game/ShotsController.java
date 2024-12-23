@@ -23,8 +23,6 @@ public class ShotsController extends GameController {
         this.shotsViewer = new ShotsViewer(activeShots);
     }
 
-
-
     private void moveShots() {
         Iterator<Shots> iterator = activeShots.iterator();
         while (iterator.hasNext()) {
@@ -58,13 +56,12 @@ public class ShotsController extends GameController {
                     hit = true;
 
                     if (enemy.getEnemyHealth() <= 0) {
-                        player.addWallet(enemy.getValue()); // Add enemy value to wallet
+                        player.addWallet(enemy.getValue());
                         enemyIterator.remove();
                     }
                     break;
                 }
             }
-
             if (hit) {
                 shotIterator.remove();
             }
@@ -81,5 +78,4 @@ public class ShotsController extends GameController {
     public void render(GUI gui) throws IOException {
         shotsViewer.draw(gui);
     }
-
 }

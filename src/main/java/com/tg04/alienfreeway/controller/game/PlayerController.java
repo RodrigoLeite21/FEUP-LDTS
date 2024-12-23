@@ -12,25 +12,20 @@ import com.tg04.alienfreeway.sound.SoundPlayer;
 import com.tg04.alienfreeway.viewer.game.PlayerViewer;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 
 public class PlayerController extends GameController {
     private long lastShotTime;
-    private final List<Shots> activeShots;
     private final List<PowerUps> powerUpsList;
-    private static final long DEFAULT_SHOT_COOLDOWN = 200; // Default cooldown for firing bullets
+    private static final long DEFAULT_SHOT_COOLDOWN = 200;
     private final PlayerViewer playerViewer;
 
     public PlayerController(Road road) {
         super(road);
         this.lastShotTime = 0;
-        this.activeShots = new ArrayList<>();
         this.powerUpsList = road.getPowerUps();
         this.playerViewer = new PlayerViewer(road.getPlayer());
     }
-
-
 
     public void movePlayerUp() {
         Player player = getModel().getPlayer();
@@ -60,17 +55,13 @@ public class PlayerController extends GameController {
                 Position playerPos = player.getPosition();
                 int shotSpeed = newShot.getSpeed();
 
-                // Diagonal upward shot
                 Shots upperShot = new Shots(playerPos.getX() + shotSpeed, playerPos.getY() - 1, ShotType.POWER_SHOT);
-                // Diagonal downward shot
                 Shots lowerShot = new Shots(playerPos.getX() + shotSpeed, playerPos.getY() + 1, ShotType.POWER_SHOT);
 
-                // Add the diagonal shots to the game
                 getModel().getShots().add(upperShot);
                 getModel().getShots().add(lowerShot);
             }
 
-            // Play corresponding sound based on shot type
             switch (newShot.getType()) {
                 case BULLET:
                     SoundPlayer.playSound("sounds/bullet.wav");
@@ -89,9 +80,6 @@ public class PlayerController extends GameController {
         }
     }
 
-
-
-
     private void checkPowerUpCollision() {
         Player player = getModel().getPlayer();
         for (int i = 0; i < powerUpsList.size(); i++) {
@@ -109,10 +97,6 @@ public class PlayerController extends GameController {
         player.setScore(player.getScore() + 1);
     }
 
-    public List<Shots> getActiveShots() {
-        return activeShots;
-    }
-
     @Override
     public void step(Game game, GUI.ACTION action, long time) {
         switch (action) {
@@ -124,11 +108,10 @@ public class PlayerController extends GameController {
                 break;
         }
         updateScore();
-        fireShots(time); // Continuously fire shots
-        checkPowerUpCollision(); // Check and apply collected power-ups
-        getModel().getPlayer().updatePowerUpTimers(); // Ensure timers are updated
+        fireShots(time);
+        checkPowerUpCollision();
+        getModel().getPlayer().updatePowerUpTimers();
     }
-
 
     @Override
     public void render(GUI gui) throws IOException {

@@ -22,7 +22,7 @@ public class MidGameMenuController extends MenuController {
     }
 
     @Override
-    public void executeSelectedOption(Game game) throws IOException {
+    public void executeSelectedOption(Game game) {
         MidGameMenu menu = (MidGameMenu) getModel();
         if (menu.isSelectedSpecific("resume")) {
             if (game.getPreviousState() != null) {
@@ -33,9 +33,9 @@ public class MidGameMenuController extends MenuController {
         } else if (menu.isSelectedSpecific("restart")) {
             game.setState(new GameState());
         } else if (menu.isSelectedSpecific("shop")) {
-            game.setState(new ShopMenuState(player), false); // Transition to Shop menu
+            game.setState(new ShopMenuState(player), false);
         } else if (menu.isSelectedSpecific("quit")) {
-            game.setState(null); // Quit the game
+            game.setState(null);
         }
     }
     @Override

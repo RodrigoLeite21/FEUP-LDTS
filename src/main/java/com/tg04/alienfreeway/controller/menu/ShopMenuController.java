@@ -23,28 +23,27 @@ public class ShopMenuController extends MenuController {
     }
 
     @Override
-    public void executeSelectedOption(Game game) throws IOException {
+    public void executeSelectedOption(Game game) {
         ShopMenu menu = (ShopMenu) getModel();
         int selectedIndex = menu.getSelectedIndex();
 
-        // Weapons and Extra Life logic
         switch (selectedIndex) {
-            case 0: // Buy Weapon Laser
+            case 0:
                 if (buyItem(game, 700, "Weapon Laser purchased!")) {
                     player.setTemporaryWeapon(ShotType.LASER);
                 }
                 break;
-            case 1: // Buy Weapon Missile
+            case 1:
                 if (buyItem(game, 1000, "Weapon Missile purchased!")) {
                     player.setTemporaryWeapon(ShotType.MISSILE);
                 }
                 break;
-            case 2: // Buy Weapon Power Shot
+            case 2:
                 if (buyItem(game, 1500, "Weapon Power Shot purchased!")) {
                     player.setTemporaryWeapon(ShotType.POWER_SHOT);
                 }
                 break;
-            case 3: // Buy Extra Life
+            case 3:
                 buyItem(game, 10000, "Extra Life purchased!");
                 break;
             default:
@@ -59,12 +58,12 @@ public class ShopMenuController extends MenuController {
                 player.buyExtraLife();
             }
             System.out.println(successMessage);
-            SoundPlayer.playSound("sounds/buy_item.wav"); // Play purchase sound
-            game.setState(game.getPreviousState()); // Return to the game
-            return true; // Successful purchase
+            SoundPlayer.playSound("sounds/buy_item.wav");
+            game.setState(game.getPreviousState());
+            return true;
         } else {
             System.out.println("Not enough coins!");
-            return false; // Failed purchase
+            return false;
         }
     }
 
@@ -85,7 +84,7 @@ public class ShopMenuController extends MenuController {
                 break;
             case PAUSE:
                 SoundPlayer.playSound("sounds/menu_pause.wav");
-                game.setState(new MidGameMenuState(player), false); // Do not overwrite previous state
+                game.setState(new MidGameMenuState(player), false);
                 break;
 
         }

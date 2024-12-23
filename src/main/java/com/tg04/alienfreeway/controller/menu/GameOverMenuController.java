@@ -21,23 +21,22 @@ public class GameOverMenuController extends MenuController {
     }
 
     @Override
-    public void executeSelectedOption(Game game) throws IOException {
+    public void executeSelectedOption(Game game) {
         GameOverMenu menu = (GameOverMenu) getModel();
         if (menu.isSelectedSpecific("use extra life")) {
             if (player.hasExtraLife()) {
                 System.out.println("Using Extra Life...");
-                player.useExtraLife();  // Consume the extra life
-                player.setHealth(10);    // Restore health to full
+                player.useExtraLife();
+                player.setHealth(10);
 
-                // Return to the previous game state (resume the game)
                 game.setState(game.getPreviousState());
             } else {
                 System.out.println("No extra lives available!");
             }
         } else if (menu.isSelectedSpecific("restart")) {
-            game.setState(new GameState()); // Restart the game
+            game.setState(new GameState());
         } else if (menu.isSelectedSpecific("quit")) {
-            game.setState(null); // Quit the game
+            game.setState(null);
         }
     }
 
@@ -57,5 +56,4 @@ public class GameOverMenuController extends MenuController {
 
         }
     }
-
 }
