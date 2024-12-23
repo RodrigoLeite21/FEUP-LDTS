@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2024-12-23T17:01:23" hostname="MacBookAir.Home" time="0.023">
+<testsuite name="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2024-12-23T18:46:21" hostname="MacBookAir.Home" time="0.019">
   <properties/>
   <testcase name="testExecuteUseExtraLife()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.009"/>
-  <testcase name="testExecuteRestart()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.006"/>
-  <testcase name="testExecuteQuit()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.001"/>
+  <testcase name="testExecuteRestart()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.003"/>
+  <testcase name="testExecuteQuit()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.0"/>
   <testcase name="testExecuteUseExtraLife_NoLives()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.001"/>
-  <testcase name="testStepUp()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.001"/>
+  <testcase name="testStepUp()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.002"/>
   <testcase name="testStepSelect()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.001"/>
   <testcase name="testStepDown()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.001"/>
   <system-out><![CDATA[Using Extra Life...
@@ -16,7 +16,6 @@ Walls created: 160
 Power-ups initialized as empty.
 Shots list initialized
 Road creation complete.
-RoadController initialized
 No extra lives available!
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>

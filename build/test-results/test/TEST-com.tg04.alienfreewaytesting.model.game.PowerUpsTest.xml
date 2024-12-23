@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.model.game.PowerUpsTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2024-12-23T17:01:23" hostname="MacBookAir.Home" time="0.002">
+<testsuite name="com.tg04.alienfreewaytesting.model.game.PowerUpsTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2024-12-23T18:46:21" hostname="MacBookAir.Home" time="0.001">
   <properties/>
   <testcase name="testDifferentPowerUpTypes()" classname="com.tg04.alienfreewaytesting.model.game.PowerUpsTest" time="0.0"/>
   <testcase name="testPowerUpsInitialization()" classname="com.tg04.alienfreewaytesting.model.game.PowerUpsTest" time="0.0"/>

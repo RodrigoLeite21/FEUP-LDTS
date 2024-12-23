@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.controller.menu.MidGameMenuControllerTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2024-12-23T17:01:23" hostname="MacBookAir.Home" time="0.046">
+<testsuite name="com.tg04.alienfreewaytesting.controller.menu.MidGameMenuControllerTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2024-12-23T18:46:21" hostname="MacBookAir.Home" time="0.041">
   <properties/>
-  <testcase name="testExecuteResumeOption()" classname="com.tg04.alienfreewaytesting.controller.menu.MidGameMenuControllerTest" time="0.014"/>
+  <testcase name="testExecuteResumeOption()" classname="com.tg04.alienfreewaytesting.controller.menu.MidGameMenuControllerTest" time="0.011"/>
   <testcase name="testExecuteRestartOption()" classname="com.tg04.alienfreewaytesting.controller.menu.MidGameMenuControllerTest" time="0.001"/>
-  <testcase name="testExecuteShopOption()" classname="com.tg04.alienfreewaytesting.controller.menu.MidGameMenuControllerTest" time="0.003"/>
+  <testcase name="testExecuteShopOption()" classname="com.tg04.alienfreewaytesting.controller.menu.MidGameMenuControllerTest" time="0.002"/>
   <testcase name="testExecuteQuitOption()" classname="com.tg04.alienfreewaytesting.controller.menu.MidGameMenuControllerTest" time="0.001"/>
   <testcase name="testRender()" classname="com.tg04.alienfreewaytesting.controller.menu.MidGameMenuControllerTest" time="0.008"/>
   <testcase name="testStepUp()" classname="com.tg04.alienfreewaytesting.controller.menu.MidGameMenuControllerTest" time="0.004"/>
   <testcase name="testStepSelect()" classname="com.tg04.alienfreewaytesting.controller.menu.MidGameMenuControllerTest" time="0.004"/>
-  <testcase name="testStepPause()" classname="com.tg04.alienfreewaytesting.controller.menu.MidGameMenuControllerTest" time="0.005"/>
-  <testcase name="testStepDown()" classname="com.tg04.alienfreewaytesting.controller.menu.MidGameMenuControllerTest" time="0.003"/>
+  <testcase name="testStepPause()" classname="com.tg04.alienfreewaytesting.controller.menu.MidGameMenuControllerTest" time="0.004"/>
+  <testcase name="testStepDown()" classname="com.tg04.alienfreewaytesting.controller.menu.MidGameMenuControllerTest" time="0.004"/>
   <system-out><![CDATA[Starting road creation...
 Player created at: com.tg04.alienfreeway.model.Position@3cd
 Enemies created: 3
@@ -17,7 +17,6 @@ Walls created: 160
 Power-ups initialized as empty.
 Shots list initialized
 Road creation complete.
-RoadController initialized
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

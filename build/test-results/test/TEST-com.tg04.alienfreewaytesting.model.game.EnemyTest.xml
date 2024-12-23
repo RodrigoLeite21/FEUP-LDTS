@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.model.game.EnemyTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2024-12-23T17:01:23" hostname="MacBookAir.Home" time="0.009">
+<testsuite name="com.tg04.alienfreewaytesting.model.game.EnemyTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2024-12-23T18:46:21" hostname="MacBookAir.Home" time="0.007">
   <properties/>
-  <testcase name="testIncreaseEnemyHealth()" classname="com.tg04.alienfreewaytesting.model.game.EnemyTest" time="0.001"/>
-  <testcase name="testEnemyCombinedAttributes()" classname="com.tg04.alienfreewaytesting.model.game.EnemyTest" time="0.001"/>
-  <testcase name="testStealthEnemyVisibilityWithMockPlayer()" classname="com.tg04.alienfreewaytesting.model.game.EnemyTest" time="0.0"/>
-  <testcase name="testHealingEnemyAttributes()" classname="com.tg04.alienfreewaytesting.model.game.EnemyTest" time="0.0"/>
+  <testcase name="testIncreaseEnemyHealth()" classname="com.tg04.alienfreewaytesting.model.game.EnemyTest" time="0.0"/>
+  <testcase name="testEnemyCombinedAttributes()" classname="com.tg04.alienfreewaytesting.model.game.EnemyTest" time="0.0"/>
+  <testcase name="testStealthEnemyVisibilityWithMockPlayer()" classname="com.tg04.alienfreewaytesting.model.game.EnemyTest" time="0.001"/>
+  <testcase name="testHealingEnemyAttributes()" classname="com.tg04.alienfreewaytesting.model.game.EnemyTest" time="0.001"/>
   <testcase name="testSetAndGetSpeed()" classname="com.tg04.alienfreewaytesting.model.game.EnemyTest" time="0.0"/>
-  <testcase name="testEnemyHealthDecrease()" classname="com.tg04.alienfreewaytesting.model.game.EnemyTest" time="0.001"/>
+  <testcase name="testEnemyHealthDecrease()" classname="com.tg04.alienfreewaytesting.model.game.EnemyTest" time="0.0"/>
   <testcase name="testFastEnemyAttributes()" classname="com.tg04.alienfreewaytesting.model.game.EnemyTest" time="0.0"/>
-  <testcase name="testEnemyHealthEdgeCases()" classname="com.tg04.alienfreewaytesting.model.game.EnemyTest" time="0.001"/>
+  <testcase name="testEnemyHealthEdgeCases()" classname="com.tg04.alienfreewaytesting.model.game.EnemyTest" time="0.0"/>
   <testcase name="testEnemyDamageValidation()" classname="com.tg04.alienfreewaytesting.model.game.EnemyTest" time="0.001"/>
   <testcase name="testZigZagEnemyMovement()" classname="com.tg04.alienfreewaytesting.model.game.EnemyTest" time="0.001"/>
   <testcase name="testHealingEnemyHealAfterTwoShots()" classname="com.tg04.alienfreewaytesting.model.game.EnemyTest" time="0.0"/>

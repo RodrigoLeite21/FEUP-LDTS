@@ -12,17 +12,16 @@ import com.tg04.alienfreeway.viewer.game.RoadViewer;
 import java.io.IOException;
 
 public class RoadController extends GameController {
-    private final PlayerController playerController;
-    private final EnemyController enemyController;
-    private final PowerUpsController powerUpsController;
-    private final ShotsController shotsController;
+     private final PlayerController playerController;
+     private final EnemyController enemyController;
+     private final PowerUpsController powerUpsController;
+     private final ShotsController shotsController;
 
     private final RoadViewer roadViewer;
     private final RoadElementsViewer roadElementsViewer;
 
     public RoadController(Road road) {
         super(road);
-        System.out.println("RoadController initialized");
         this.playerController = new PlayerController(road);
         this.enemyController = new EnemyController(road);
         this.powerUpsController = new PowerUpsController(road);
