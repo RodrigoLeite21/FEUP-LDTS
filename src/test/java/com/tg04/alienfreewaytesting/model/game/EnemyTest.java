@@ -19,8 +19,6 @@ public class EnemyTest {
     private StealthEnemy stealthEnemy;
     private ZigZagEnemy zigZagEnemy;
 
-
-
     @BeforeEach
     public void setUp() {
         basicEnemy = new BasicEnemy(10, 5);
@@ -29,7 +27,6 @@ public class EnemyTest {
         healingEnemy = new HealingEnemy(25, 12);
         stealthEnemy = new StealthEnemy(30, 15);
         zigZagEnemy = new ZigZagEnemy(35, 18);
-
     }
 
     @Test
@@ -48,14 +45,12 @@ public class EnemyTest {
         assertEquals(3, armoredEnemy.getDamage());
 
         armoredEnemy.decreaseEnemyHealth();
-        assertEquals(5, armoredEnemy.getEnemyHealth()); // Armor absorbs first hit
+        assertEquals(5, armoredEnemy.getEnemyHealth());
         for (int i  =0; i < 9; i++) {
             armoredEnemy.decreaseEnemyHealth();
         }
-        // All armor depleted
-
         armoredEnemy.decreaseEnemyHealth();
-        assertEquals(4, armoredEnemy.getEnemyHealth()); // Health decreases after armor is gone
+        assertEquals(4, armoredEnemy.getEnemyHealth());
     }
 
     @Test
@@ -76,23 +71,17 @@ public class EnemyTest {
 
     @Test
     public void testStealthEnemyVisibilityWithMockPlayer() {
-        // Mock the Player (or any Element with a Position)
         Player mockPlayer = mock(Player.class);
 
-        // Define the Player's position near the StealthEnemy
         when(mockPlayer.getPosition()).thenReturn(new Position(30, 15));
 
-        // StealthEnemy is at (30, 15) initially
-        assertFalse(stealthEnemy.isVisible()); // Initially invisible
-
-        // Update visibility based on the mocked Player position
+        assertFalse(stealthEnemy.isVisible());
         stealthEnemy.updateVisibility(mockPlayer);
-        assertTrue(stealthEnemy.isVisible()); // Should now be visible
+        assertTrue(stealthEnemy.isVisible());
 
-        // Move the Player far away
         when(mockPlayer.getPosition()).thenReturn(new Position(50, 50));
         stealthEnemy.updateVisibility(mockPlayer);
-        assertFalse(stealthEnemy.isVisible()); // Should now be invisible again
+        assertFalse(stealthEnemy.isVisible());
     }
 
     @Test
@@ -102,9 +91,9 @@ public class EnemyTest {
         zigZagEnemy.moveZigZag();
         Position newPosition = zigZagEnemy.getPosition();
 
-        assertNotEquals(initialPosition, newPosition); // Position should change
-        assertTrue(newPosition.getX() < initialPosition.getX()); // Always moving left
-        assertTrue(newPosition.getY() >= 1 && newPosition.getY() <= 22); // Within bounds
+        assertNotEquals(initialPosition, newPosition);
+        assertTrue(newPosition.getX() < initialPosition.getX());
+        assertTrue(newPosition.getY() >= 1 && newPosition.getY() <= 22);
     }
 
     @Test
@@ -118,10 +107,10 @@ public class EnemyTest {
     @Test
     public void testIncreaseEnemyHealth() {
         basicEnemy.increaseEnemyHealth(2);
-        assertEquals(6, basicEnemy.getEnemyHealth()); // Initial health: 4 + 2
+        assertEquals(6, basicEnemy.getEnemyHealth());
 
         basicEnemy.increaseEnemyHealth(1);
-        assertEquals(7, basicEnemy.getEnemyHealth()); // Health should increase further
+        assertEquals(7, basicEnemy.getEnemyHealth());
     }
 
     @Test
@@ -139,22 +128,22 @@ public class EnemyTest {
         assertEquals(4, healingEnemy.getEnemyHealth());
 
         healingEnemy.decreaseEnemyHealth();
-        assertEquals(4, healingEnemy.getEnemyHealth()); // Heals by 1 after 2 hits
+        assertEquals(4, healingEnemy.getEnemyHealth());
     }
 
     @Test
     public void testEnemyDamageValidation() {
         assertTrue(basicEnemy.getDamage() > 0);
-        assertTrue(fastEnemy.getDamage() >= 0); // FastEnemy has 0 damage
+        assertTrue(fastEnemy.getDamage() >= 0);
     }
 
     @Test
     public void testEnemyHealthEdgeCases() {
-        basicEnemy.decreaseEnemyHealth(10); // Decrease more than current health
-        assertEquals(-6, basicEnemy.getEnemyHealth()); // Verify behavior for negative health
+        basicEnemy.decreaseEnemyHealth(10);
+        assertEquals(-6, basicEnemy.getEnemyHealth());
 
-        basicEnemy.increaseEnemyHealth(1000); // Increase by a large amount
-        assertEquals(994, basicEnemy.getEnemyHealth()); // Verify large increase
+        basicEnemy.increaseEnemyHealth(1000);
+        assertEquals(994, basicEnemy.getEnemyHealth());
     }
 
     @Test
@@ -164,12 +153,4 @@ public class EnemyTest {
         assertEquals(2, basicEnemy.getEnemyHealth());
         assertEquals(2, basicEnemy.getSpeed());
     }
-
-
-
-
-
-
-
-
 }

@@ -33,22 +33,20 @@ public class RoadTest {
     public void testPlayerInitialization() {
         assertNotNull(road.getPlayer());
         assertEquals(0, road.getPlayer().getPosition().getX());
-        assertEquals(12, road.getPlayer().getPosition().getY()); // height / 2
+        assertEquals(12, road.getPlayer().getPosition().getY());
     }
 
     @Test
     public void testWallsInitialization() {
         List<Wall> walls = road.getWalls();
         assertNotNull(walls);
-        assertEquals(80 * 2, walls.size()); // Top and bottom walls
+        assertEquals(80 * 2, walls.size());
 
         for (int x = 0; x < 80; x++) {
-            assertTrue(walls.contains(new Wall(x, 0))); // Top wall
-            assertTrue(walls.contains(new Wall(x, 23))); // Bottom wall
+            assertTrue(walls.contains(new Wall(x, 0)));
+            assertTrue(walls.contains(new Wall(x, 23)));
         }
     }
-
-
 
     @Test
     public void testEnemiesInitialization() {
@@ -65,14 +63,14 @@ public class RoadTest {
     public void testPowerUpsInitialization() {
         List<PowerUps> powerUps = road.getPowerUps();
         assertNotNull(powerUps);
-        assertTrue(powerUps.isEmpty()); // Initially empty
+        assertTrue(powerUps.isEmpty());
     }
 
     @Test
     public void testShotsInitialization() {
         List<Shots> shots = road.getShots();
         assertNotNull(shots);
-        assertTrue(shots.isEmpty()); // Initially empty
+        assertTrue(shots.isEmpty());
     }
 
     @Test

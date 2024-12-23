@@ -3,7 +3,6 @@ package com.tg04.alienfreewaytesting.states;
 import com.tg04.alienfreeway.Game;
 import com.tg04.alienfreeway.controller.menu.GameOverMenuController;
 import com.tg04.alienfreeway.gui.GUI;
-import com.tg04.alienfreeway.model.game.elements.Player;
 import com.tg04.alienfreeway.states.GameOverState;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -15,49 +14,37 @@ import static org.mockito.Mockito.*;
 public class GameOverStateTest {
     private Game game;
     private GUI gui;
-    private Player player;
     private GameOverMenuController gameOverMenuController;
     private GameOverState gameOverState;
 
     @BeforeEach
     public void setUp() {
-        // Mock dependencies
         game = mock(Game.class);
         gui = mock(GUI.class);
-        player = mock(Player.class);
         gameOverMenuController = mock(GameOverMenuController.class);
 
-        // Inject mocked controller into GameOverState
         gameOverState = new GameOverState(gameOverMenuController);
     }
 
     @Test
     public void testStepCallsControllerMethods() throws IOException {
-        // Mock GUI behavior
         when(gui.getNextAction()).thenReturn(GUI.ACTION.SELECT);
 
-        // Call the step method
         gameOverState.step(game, gui, 1000);
 
-        // Verify interactions
         verify(gui).getNextAction();
         verify(gui).clear();
 
-        // Verify controller methods are invoked
         verify(gameOverMenuController).step(game, GUI.ACTION.SELECT, 1000);
         verify(gameOverMenuController).render(gui);
-
     }
 
     @Test
     public void testActionHandledCorrectly() throws IOException {
-        // Mock GUI behavior for UP action
         when(gui.getNextAction()).thenReturn(GUI.ACTION.UP);
 
-        // Call the step method
         gameOverState.step(game, gui, 1000);
 
-        // Verify action is handled by controller
         verify(gui).getNextAction();
         verify(gameOverMenuController).step(game, GUI.ACTION.UP, 1000);
         verify(gameOverMenuController).render(gui);
@@ -65,19 +52,15 @@ public class GameOverStateTest {
 
     @Test
     public void testNoExtraInteractions() throws IOException {
-        // Mock no action to be taken
         when(gui.getNextAction()).thenReturn(GUI.ACTION.NONE);
 
-        // Call the step method
         gameOverState.step(game, gui, 1000);
 
-        // Verify key interactions
         verify(gui).getNextAction();
         verify(gui).clear();
         verify(gameOverMenuController).step(game, GUI.ACTION.NONE, 1000);
         verify(gameOverMenuController).render(gui);
 
-        // Ensure no unexpected interactions
         verifyNoMoreInteractions(gui, gameOverMenuController);
     }
 }

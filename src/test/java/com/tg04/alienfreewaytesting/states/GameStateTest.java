@@ -19,25 +19,17 @@ public class GameStateTest {
     public void setUp() {
         game = mock(Game.class);
         gui = mock(GUI.class);
-
-        // Create GameState instance
         gameState = new GameState();
     }
 
     @Test
     public void testGameStateStep() throws IOException {
-        // Mock GUI behavior
         when(gui.getNextAction()).thenReturn(GUI.ACTION.UP);
 
-        // Call the step method
         gameState.step(game, gui, 1000);
 
-        // Verify interactions with the GUI
         verify(gui).getNextAction();
-
-        // Verify specific rendering calls are made
         verify(gui, atLeastOnce()).clear();
         verify(gui, atLeastOnce()).refresh();
-
     }
 }

@@ -17,29 +17,22 @@ public class MainMenuStateTest {
 
     @BeforeEach
     public void setUp() {
-        // Mock dependencies
         game = mock(Game.class);
         gui = mock(GUI.class);
 
-        // Initialize MainMenuState
         mainMenuState = new MainMenuState();
     }
 
     @Test
     public void testStepHandlesUpAction() throws IOException {
-        // Mock GUI interaction
         when(gui.getNextAction()).thenReturn(GUI.ACTION.UP);
 
-        // Call the step method
         mainMenuState.step(game, gui, 1000);
 
-        // Verify GUI interactions from MainMenuController.render
         verify(gui).getNextAction();
-        verify(gui).drawTitleWithHighlight(any(), eq("[ ALIEN FREE WAY ]"), any(), any()); // Updated to match actual title
+        verify(gui).drawTitleWithHighlight(any(), eq("[ ALIEN FREE WAY ]"), any(), any());
         verify(gui, atLeastOnce()).drawText(any(), any(), any());
         verify(gui).refresh();
-
-        // Ensure no unexpected interactions occur
         verifyNoMoreInteractions(gui);
     }
 }

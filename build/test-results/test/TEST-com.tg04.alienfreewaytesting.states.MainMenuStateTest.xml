@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.states.MainMenuStateTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2024-12-23T21:27:15" hostname="RLeite-IdeaPad-3-15ALC6" time="0.007">
+<testsuite name="com.tg04.alienfreewaytesting.states.MainMenuStateTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2024-12-23T21:41:43" hostname="RLeite-IdeaPad-3-15ALC6" time="0.006">
   <properties/>
-  <testcase name="testStepHandlesUpAction()" classname="com.tg04.alienfreewaytesting.states.MainMenuStateTest" time="0.007"/>
+  <testcase name="testStepHandlesUpAction()" classname="com.tg04.alienfreewaytesting.states.MainMenuStateTest" time="0.006"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

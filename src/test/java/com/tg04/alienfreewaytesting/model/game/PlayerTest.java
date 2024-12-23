@@ -28,18 +28,15 @@ public class PlayerTest {
 
     @Test
     void testSetHealthClampedToMaxValue() {
-        player.setHealth(15); // Attempt to set health above the max
-        assertEquals(10, player.getHealth()); // Health should be clamped to 10
+        player.setHealth(15);
+        assertEquals(10, player.getHealth());
     }
     @Test
     void testHealthCannotGoBelowZero() {
         player.setHealth(5);
-        player.decreaseHealth(10); // Decrease health below zero
-        assertEquals(0, player.getHealth()); // Health should be clamped to 0
+        player.decreaseHealth(10);
+        assertEquals(0, player.getHealth());
     }
-
-
-
 
     @Test
     public void testWallet() {
@@ -136,17 +133,15 @@ public class PlayerTest {
         player.activatePowerUp(PowerUpType.DOUBLE_SHOT_SPEED, 2); // 2 ticks
         player.activatePowerUp(PowerUpType.TEMPORARY_IMMUNITY, 3); // 3 ticks
 
-        // Update timers and assert intermediate states
         player.updatePowerUpTimers();
         assertTrue(player.hasDoubleShotSpeed());
         assertTrue(player.hasTemporaryImmunity());
 
-        player.updatePowerUpTimers(); // DOUBLE_SHOT_SPEED should expire
+        player.updatePowerUpTimers();
         assertFalse(player.hasDoubleShotSpeed());
         assertTrue(player.hasTemporaryImmunity());
 
-        player.updatePowerUpTimers(); // TEMPORARY_IMMUNITY should expire
+        player.updatePowerUpTimers();
         assertFalse(player.hasTemporaryImmunity());
     }
-
 }

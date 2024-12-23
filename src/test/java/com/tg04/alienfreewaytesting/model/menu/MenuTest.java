@@ -30,10 +30,10 @@ public class MenuTest {
         mainMenu.nextEntry();
         assertTrue(mainMenu.isSelected(1));
         mainMenu.nextEntry();
-        assertTrue(mainMenu.isSelected(0)); // Wraps around
+        assertTrue(mainMenu.isSelected(0));
 
         mainMenu.previousEntry();
-        assertTrue(mainMenu.isSelected(1)); // Wraps around backward
+        assertTrue(mainMenu.isSelected(1));
     }
 
     @Test
@@ -58,7 +58,7 @@ public class MenuTest {
         gameOverMenu.nextEntry();
         assertTrue(gameOverMenu.isSelected(2));
         gameOverMenu.nextEntry();
-        assertTrue(gameOverMenu.isSelected(0)); // Wraps around
+        assertTrue(gameOverMenu.isSelected(0));
     }
 
     @Test
@@ -89,7 +89,7 @@ public class MenuTest {
         midGameMenu.nextEntry();
         assertTrue(midGameMenu.isSelected(3));
         midGameMenu.nextEntry();
-        assertTrue(midGameMenu.isSelected(0)); // Wraps around
+        assertTrue(midGameMenu.isSelected(0));
     }
 
     @Test
@@ -122,7 +122,7 @@ public class MenuTest {
         shopMenu.nextEntry();
         assertTrue(shopMenu.isSelected(3));
         shopMenu.nextEntry();
-        assertTrue(shopMenu.isSelected(0)); // Wraps around
+        assertTrue(shopMenu.isSelected(0));
     }
 
     @Test

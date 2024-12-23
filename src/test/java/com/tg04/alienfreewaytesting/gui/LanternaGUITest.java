@@ -49,7 +49,7 @@ public class LanternaGUITest {
         BasicEnemy enemy = new BasicEnemy(15, 10);
         gui.drawEnemy(new Position(15, 10), enemy);
 
-        verify(textGraphics).setForegroundColor(TextColor.Factory.fromString("#FF0000")); // Color for BasicEnemy
+        verify(textGraphics).setForegroundColor(TextColor.Factory.fromString("#FF0000"));
         verify(textGraphics).putString(15, 10, "@"); // Symbol for BasicEnemy
     }
 
@@ -69,14 +69,14 @@ public class LanternaGUITest {
         verify(textGraphics).putString(22, 1, "Wallet: 500");
         verify(textGraphics).putString(40, 1, "Weapon: LASER");
         verify(textGraphics).putString(62, 1, "Score: 2000");
-        verify(textGraphics).putString(58, 22, "Extra Life: Activated"); // Assuming height is 24
+        verify(textGraphics).putString(58, 22, "Extra Life: Activated");
     }
 
     @Test
     public void testDrawPowerUp() {
         gui.drawPowerUp(new Position(3, 3), PowerUpType.HEAL);
 
-        verify(textGraphics).setForegroundColor(TextColor.Factory.fromString("#FF0000")); // Color for HEAL
+        verify(textGraphics).setForegroundColor(TextColor.Factory.fromString("#FF0000"));
         verify(textGraphics).putString(3, 3, "HEAL");
     }
 
@@ -84,7 +84,7 @@ public class LanternaGUITest {
     public void testDrawShot() {
         gui.drawShot(new Position(7, 8), ShotType.MISSILE);
 
-        verify(textGraphics).setForegroundColor(TextColor.Factory.fromString("#FF4500")); // Color for MISSILE
+        verify(textGraphics).setForegroundColor(TextColor.Factory.fromString("#FF4500"));
         verify(textGraphics).putString(7, 8, ">");
     }
 
@@ -111,25 +111,23 @@ public class LanternaGUITest {
 
     @Test
     void testDrawPlayerOutOfBounds() {
-        gui.drawPlayer(new Position(100, 50)); // Position outside the terminal size
+        gui.drawPlayer(new Position(100, 50));
 
-        // Ensure no drawing occurs
         verify(textGraphics, never()).putString(anyInt(), anyInt(), anyString());
     }
 
     @Test
     void testDrawEnemyWithUnrecognizedType() {
-        Enemy unknownEnemy = mock(Enemy.class); // Create a generic enemy
+        Enemy unknownEnemy = mock(Enemy.class);
         gui.drawEnemy(new Position(10, 10), unknownEnemy);
 
-        // Default fallback
         verify(textGraphics).setForegroundColor(TextColor.Factory.fromString("#FFFFFF"));
         verify(textGraphics).putString(10, 10, "?");
     }
 
     @Test
     void testDrawShotOutOfBounds() {
-        gui.drawShot(new Position(-1, -1), ShotType.BULLET); // Invalid position
+        gui.drawShot(new Position(-1, -1), ShotType.BULLET);
 
         // Ensure no drawing occurs
         verify(textGraphics, never()).putString(anyInt(), anyInt(), anyString());
@@ -139,11 +137,9 @@ public class LanternaGUITest {
     void testDrawBackgroundWithMinimalData() {
         gui.drawBackground(5, 3, 0, 0, "NONE", 0, false);
 
-        // Verify borders
         verify(textGraphics, times(5)).putString(anyInt(), eq(0), eq("#"));
         verify(textGraphics, times(5)).putString(anyInt(), eq(2), eq("#"));
 
-        // Verify stats
         verify(textGraphics).putString(5, 1, "Health: 0");
         verify(textGraphics).putString(22, 1, "Wallet: 0");
         verify(textGraphics).putString(40, 1, "Weapon: NONE");
@@ -155,7 +151,6 @@ public class LanternaGUITest {
     void testDrawTitleWithHighlightWithoutHighlight() {
         gui.drawTitleWithHighlight(new Position(5, 5), "Alien Freeway", "#FFFFFF", "#FFD700");
 
-        // Ensure the title is drawn with a single color since "FREE" is not in the title
         verify(textGraphics).setForegroundColor(TextColor.Factory.fromString("#FFFFFF"));
         verify(textGraphics).putString(5, 5, "Alien Freeway");
     }
@@ -164,11 +159,9 @@ public class LanternaGUITest {
     void testDrawBox() {
         gui.drawBox(new Position(5, 5), 10, 3, "#FFFFFF");
 
-        // Verify the top and bottom horizontal lines
         verify(textGraphics).putString(5, 5, "+--------+");
         verify(textGraphics).putString(5, 7, "+--------+");
 
-        // Verify the vertical sides
         verify(textGraphics).putString(5, 6, "|        |");
     }
 
@@ -210,10 +203,9 @@ public class LanternaGUITest {
 
     @Test
     void testDrawCharacterAtEdge() {
-        gui.drawPlayer(new Position(79, 23)); // Edge of the screen
+        gui.drawPlayer(new Position(79, 23));
 
         verify(textGraphics).setForegroundColor(TextColor.Factory.fromString("#FFD700"));
         verify(textGraphics).putString(79, 23, ">8]");
     }
-
 }

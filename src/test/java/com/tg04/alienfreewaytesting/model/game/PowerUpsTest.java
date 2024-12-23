@@ -53,11 +53,9 @@ public class PowerUpsTest {
         assertEquals(3, powerUp.getPosition().getX());
         assertEquals(6, powerUp.getPosition().getY());
 
-        // Ensure position changes reflect on the PowerUp object
         position.setX(8);
         position.setY(12);
 
-        // If PowerUps stores its own position instance, these assertions should still pass
         assertEquals(3, powerUp.getPosition().getX());
         assertEquals(6, powerUp.getPosition().getY());
     }
@@ -67,7 +65,7 @@ public class PowerUpsTest {
         Position position = new Position(2, 4);
 
         PowerUps powerUp = new PowerUps(position, PowerUpType.DOUBLE_SHOT_SPEED, -1);
-        assertEquals(0, powerUp.getDuration()); // if invalid, set to 0
+        assertEquals(0, powerUp.getDuration());
     }
 
     @Test
@@ -75,8 +73,6 @@ public class PowerUpsTest {
         Position position = new Position(2, 4);
 
         PowerUps powerUp = new PowerUps(position, PowerUpType.DOUBLE_SHOT_SPEED, -5);
-        assertEquals(0, powerUp.getDuration()); // Duration should be clamped to 0
+        assertEquals(0, powerUp.getDuration());
     }
-
-
 }

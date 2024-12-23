@@ -55,7 +55,6 @@ public class ShotsTest {
     public void testShotPosition() {
         Shots laserShot = new Shots(12, 18, ShotType.LASER);
 
-        // Ensure position is initialized correctly
         assertEquals(12, laserShot.getPosition().getX());
         assertEquals(18, laserShot.getPosition().getY());
     }
@@ -64,7 +63,6 @@ public class ShotsTest {
     public void testSpeedAndDamageConsistency() {
         Shots powerShot = new Shots(15, 20, ShotType.POWER_SHOT);
 
-        // Validate speed and damage match the ShotType's properties
         assertEquals(ShotType.POWER_SHOT.getDamage(), powerShot.getDamage());
         assertEquals(ShotType.POWER_SHOT.getSpeed(), powerShot.getSpeed());
     }
