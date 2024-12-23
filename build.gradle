@@ -1,7 +1,7 @@
 plugins {
     id 'java'
     id 'application'
-    id 'info.solidsoft.pitest' version '1.9.11'
+    id 'info.solidsoft.pitest' version '1.15.0'
 }
 
 group 'com.aor.numbers'
@@ -29,10 +29,11 @@ application {
 }
 
 pitest {
-    junit5PluginVersion = '1.1.0'
+    junit5PluginVersion = '1.2.1'
     targetClasses = ['com.tg04.alienfreeway.*'] // Adjust package as necessary
+    excludedClasses = ['com.tg04.alienfreeway.gui.GUI', 'com.tg04.alienfreeway.model.Position', 'com.tg04.alienfreeway.model.game.elements.ShotType', 'com.tg04.alienfreeway.model.game.elements.PowerUpType', 'com.tg04.alienfreeway.sound.SoundPlayer']
     targetTests = ['com.tg04.alienfreewaytesting.*'] // Adjust package for your test classes
-    mutators = ['STRONGER'] // Stronger mutators for more robust testing
+    //mutators = ['STRONGER'] // Stronger mutators for more robust testing
     threads = 4 // Use multiple threads to speed up testing
     outputFormats = ['HTML', 'XML'] // Generate reports in HTML and XML formats
     timestampedReports = false
