@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2024-12-23T18:46:21" hostname="MacBookAir.Home" time="0.05">
+<testsuite name="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2024-12-23T19:20:18" hostname="MacBookAir.Home" time="0.065">
   <properties/>
   <testcase name="testExecuteBuyMissile()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.011"/>
   <testcase name="testExecuteBuyPowerShot()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.004"/>
   <testcase name="testExecuteInsufficientFunds()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.001"/>
-  <testcase name="testExecuteBuyExtraLife()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.004"/>
+  <testcase name="testExecuteBuyExtraLife()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.003"/>
   <testcase name="testExecuteBuyLaser()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.004"/>
   <testcase name="testRender()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.008"/>
-  <testcase name="testStepUp()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.004"/>
-  <testcase name="testStepSelect()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.006"/>
-  <testcase name="testStepPause()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.004"/>
+  <testcase name="testStepUp()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.003"/>
+  <testcase name="testStepSelect()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.012"/>
+  <testcase name="testStepPause()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.011"/>
   <testcase name="testStepDown()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.003"/>
   <system-out><![CDATA[Weapon Missile purchased!
 Weapon Power Shot purchased!

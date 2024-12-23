@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.viewer.menu.MenuViewerTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2024-12-23T18:46:22" hostname="MacBookAir.Home" time="0.003">
+<testsuite name="com.tg04.alienfreewaytesting.viewer.menu.MenuViewerTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2024-12-23T19:20:19" hostname="MacBookAir.Home" time="0.003">
   <properties/>
   <testcase name="testDrawTitle()" classname="com.tg04.alienfreewaytesting.viewer.menu.MenuViewerTest" time="0.001"/>
   <testcase name="testDrawOptions()" classname="com.tg04.alienfreewaytesting.viewer.menu.MenuViewerTest" time="0.001"/>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.states.GameOverStateTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2024-12-23T18:46:21" hostname="MacBookAir.Home" time="0.01">
+<testsuite name="com.tg04.alienfreewaytesting.states.GameOverStateTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2024-12-23T19:20:19" hostname="MacBookAir.Home" time="0.009">
   <properties/>
   <testcase name="testStepCallsControllerMethods()" classname="com.tg04.alienfreewaytesting.states.GameOverStateTest" time="0.007"/>
-  <testcase name="testNoExtraInteractions()" classname="com.tg04.alienfreewaytesting.states.GameOverStateTest" time="0.002"/>
-  <testcase name="testActionHandledCorrectly()" classname="com.tg04.alienfreewaytesting.states.GameOverStateTest" time="0.001"/>
+  <testcase name="testNoExtraInteractions()" classname="com.tg04.alienfreewaytesting.states.GameOverStateTest" time="0.001"/>
+  <testcase name="testActionHandledCorrectly()" classname="com.tg04.alienfreewaytesting.states.GameOverStateTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

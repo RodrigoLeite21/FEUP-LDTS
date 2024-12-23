@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.model.game.ShotsTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2024-12-23T18:46:21" hostname="MacBookAir.Home" time="0.002">
+<testsuite name="com.tg04.alienfreewaytesting.model.game.ShotsTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2024-12-23T19:20:19" hostname="MacBookAir.Home" time="0.002">
   <properties/>
-  <testcase name="testShotsInitialization()" classname="com.tg04.alienfreewaytesting.model.game.ShotsTest" time="0.001"/>
+  <testcase name="testShotsInitialization()" classname="com.tg04.alienfreewaytesting.model.game.ShotsTest" time="0.0"/>
   <testcase name="testShotTypeAttributes()" classname="com.tg04.alienfreewaytesting.model.game.ShotsTest" time="0.0"/>
-  <testcase name="testSpeedAndDamageConsistency()" classname="com.tg04.alienfreewaytesting.model.game.ShotsTest" time="0.0"/>
+  <testcase name="testSpeedAndDamageConsistency()" classname="com.tg04.alienfreewaytesting.model.game.ShotsTest" time="0.001"/>
   <testcase name="testDifferentShotTypes()" classname="com.tg04.alienfreewaytesting.model.game.ShotsTest" time="0.0"/>
   <testcase name="testShotPosition()" classname="com.tg04.alienfreewaytesting.model.game.ShotsTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>

@@ -1,6 +1,7 @@
 plugins {
     id 'java'
     id 'application'
+    id 'info.solidsoft.pitest' version '1.9.11'
 }
 
 group 'com.aor.numbers'
@@ -25,5 +26,15 @@ test {
 
 application {
     mainClass = 'com.tg04.alienfreeway.Game'
+}
+
+pitest {
+    junit5PluginVersion = '1.1.0'
+    targetClasses = ['com.tg04.alienfreeway.*'] // Adjust package as necessary
+    targetTests = ['com.tg04.alienfreewaytesting.*'] // Adjust package for your test classes
+    mutators = ['STRONGER'] // Stronger mutators for more robust testing
+    threads = 4 // Use multiple threads to speed up testing
+    outputFormats = ['HTML', 'XML'] // Generate reports in HTML and XML formats
+    timestampedReports = false
 }
 

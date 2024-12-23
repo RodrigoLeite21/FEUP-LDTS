@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.tg04.alienfreewaytesting.controller.game.ShotsControllerTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2024-12-23T19:20:18" hostname="MacBookAir.Home" time="0.013">
+  <properties/>
+  <testcase name="testRenderCallsShotsViewer()" classname="com.tg04.alienfreewaytesting.controller.game.ShotsControllerTest" time="0.007"/>
+  <testcase name="testMoveShots_UpdatesShotPositions()" classname="com.tg04.alienfreewaytesting.controller.game.ShotsControllerTest" time="0.002"/>
+  <testcase name="testMoveShots_RemovesShotsOutOfBounds()" classname="com.tg04.alienfreewaytesting.controller.game.ShotsControllerTest" time="0.002"/>
+  <testcase name="testCheckCollisions_RemovesShotAndDamagesEnemy()" classname="com.tg04.alienfreewaytesting.controller.game.ShotsControllerTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
