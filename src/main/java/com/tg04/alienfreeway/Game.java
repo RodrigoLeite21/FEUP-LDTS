@@ -14,12 +14,10 @@ public class Game {
     private State state;
     private State previousState;
 
-    // Default constructor
     public Game() throws IOException, FontFormatException, URISyntaxException {
         this(new LanternaGUI(80, 24));
     }
 
-    // Constructor with GUI injection
     public Game(LanternaGUI gui) {
         this.gui = gui;
         this.state = new MainMenuState();
@@ -31,12 +29,12 @@ public class Game {
     }
 
     public void setState(State state) {
-        setState(state, true); // Default behavior saves previous state
+        setState(state, true);
     }
 
     public void setState(State state, boolean savePrevious) {
         if (savePrevious && this.state != null) {
-            this.previousState = this.state; // Save the previous state only if required
+            this.previousState = this.state;
         }
         this.state = state;
     }
@@ -49,13 +47,11 @@ public class Game {
         return this.previousState;
     }
 
-
     public void start() throws IOException {
         int FPS = 50;
         int frameTime = 1000 / FPS;
 
         try {
-            // Start background music
             SoundPlayer.playBackgroundMusic("sounds/background.wav");
 
             while (this.state != null) {
@@ -73,7 +69,6 @@ public class Game {
         } catch (InterruptedException e) {
             e.printStackTrace();
         } finally {
-            // Stop background music and close GUI when the game exits
             SoundPlayer.stopBackgroundMusic();
             gui.close();
         }

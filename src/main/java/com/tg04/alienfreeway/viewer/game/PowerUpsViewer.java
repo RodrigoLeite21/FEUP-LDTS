@@ -18,7 +18,7 @@ public class PowerUpsViewer extends Viewer<List<PowerUps>> {
     public void drawElements(GUI gui) {
         for (PowerUps powerUp : getModel()) {
             int y = powerUp.getPosition().getY();
-            if (y > HUD_HEIGHT && y < LAST_LINE) { // Avoid drawing in the HUD area and the last line
+            if (y > HUD_HEIGHT && y < LAST_LINE) {
                 gui.drawPowerUp(powerUp.getPosition(), powerUp.getType());
             }
         }

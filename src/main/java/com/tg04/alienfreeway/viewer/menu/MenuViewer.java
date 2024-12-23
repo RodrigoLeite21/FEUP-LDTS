@@ -33,7 +33,6 @@ public abstract class MenuViewer extends Viewer<Menu> {
         gui.drawTitleWithHighlight(titlePosition, title, titleColor, highlightColor);
     }
 
-
     private void drawOptions(GUI gui) {
         Menu menu = getModel();
         int y = getInitialY();

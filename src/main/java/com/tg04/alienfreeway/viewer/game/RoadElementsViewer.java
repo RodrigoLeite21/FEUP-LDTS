@@ -12,8 +12,6 @@ public class RoadElementsViewer extends Viewer<Road> {
     private final PowerUpsViewer powerUpsViewer;
     private final ShotsViewer shotsViewer;
 
-
-
     public RoadElementsViewer(Road road) {
         super(road);
         this.playerViewer = new PlayerViewer(road.getPlayer());
@@ -30,7 +28,5 @@ public class RoadElementsViewer extends Viewer<Road> {
         powerUpsViewer.draw(gui);
         shotsViewer.draw(gui);
     }
-
-
 }
 

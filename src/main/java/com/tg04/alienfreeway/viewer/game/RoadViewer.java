@@ -9,7 +9,6 @@ import java.io.IOException;
 public class RoadViewer extends Viewer<Road> {
     private final BackgroundViewer backgroundViewer;
 
-
     public RoadViewer(Road road) {
         super(road);
         this.backgroundViewer = new BackgroundViewer(road);
@@ -20,7 +19,5 @@ public class RoadViewer extends Viewer<Road> {
     protected void drawElements(GUI gui) throws IOException {
         backgroundViewer.draw(gui);
     }
-
-
 }
 
