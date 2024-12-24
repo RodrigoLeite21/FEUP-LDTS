@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2024-12-24T02:07:38" hostname="RLeite-IdeaPad-3-15ALC6" time="1.294">
+<testsuite name="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2024-12-24T02:27:23" hostname="RLeite-IdeaPad-3-15ALC6" time="0.113">
   <properties/>
-  <testcase name="testExecuteBuyMissile()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="1.181"/>
-  <testcase name="testExecuteBuyPowerShot()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.012"/>
+  <testcase name="testExecuteBuyMissile()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.021"/>
+  <testcase name="testExecuteBuyPowerShot()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.01"/>
   <testcase name="testExecuteInsufficientFunds()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.004"/>
-  <testcase name="testExecuteBuyExtraLife()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.008"/>
-  <testcase name="testExecuteBuyLaser()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.021"/>
-  <testcase name="testRender()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.03"/>
-  <testcase name="testStepUp()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.007"/>
-  <testcase name="testStepSelect()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.012"/>
-  <testcase name="testStepPause()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.008"/>
-  <testcase name="testStepDown()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.006"/>
+  <testcase name="testExecuteBuyExtraLife()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.01"/>
+  <testcase name="testExecuteBuyLaser()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.008"/>
+  <testcase name="testRender()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.019"/>
+  <testcase name="testStepUp()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.008"/>
+  <testcase name="testStepSelect()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.014"/>
+  <testcase name="testStepPause()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.007"/>
+  <testcase name="testStepDown()" classname="com.tg04.alienfreewaytesting.controller.menu.ShopMenuControllerTest" time="0.007"/>
   <system-out><![CDATA[Weapon Missile purchased!
 Weapon Power Shot purchased!
 Not enough coins!

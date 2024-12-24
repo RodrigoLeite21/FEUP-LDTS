@@ -2,7 +2,6 @@ package com.tg04.alienfreewaytesting.viewer.game;
 
 import com.tg04.alienfreeway.gui.GUI;
 import com.tg04.alienfreeway.model.game.road.Road;
-import com.tg04.alienfreeway.viewer.game.BackgroundViewer;
 import com.tg04.alienfreeway.viewer.game.RoadViewer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -13,27 +12,23 @@ import static org.mockito.Mockito.*;
 
 public class RoadViewerTest {
     private GUI gui;
-    private Road road;
-    private BackgroundViewer backgroundViewer;
     private RoadViewer roadViewer;
 
     @BeforeEach
-    public void setUp() {
+    public void setUp() throws IOException {
         gui = mock(GUI.class);
-        road = mock(Road.class);
-        backgroundViewer = mock(BackgroundViewer.class);
+        Road road = mock(Road.class);
 
-        roadViewer = new RoadViewer(road) {
-            @Override
-            protected void drawElements(GUI gui) throws IOException {
-                backgroundViewer.draw(gui);
-            }
-        };
+        roadViewer = spy(new RoadViewer(road));
+        doNothing().when(roadViewer).drawElements(gui);
     }
 
     @Test
     public void testDrawElements() throws IOException {
+        // Act: Call the draw method on the roadViewer
         roadViewer.draw(gui);
-        verify(backgroundViewer).draw(gui);
+
+        // Assert: Verify that drawElements was called
+        verify(roadViewer).drawElements(gui);
     }
 }

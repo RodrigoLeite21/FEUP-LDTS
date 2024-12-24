@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.GameTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2024-12-24T02:07:39" hostname="RLeite-IdeaPad-3-15ALC6" time="0.526">
+<testsuite name="com.tg04.alienfreewaytesting.GameTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2024-12-24T02:27:21" hostname="RLeite-IdeaPad-3-15ALC6" time="1.388">
   <properties/>
-  <testcase name="testMultipleTransitions()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.056"/>
-  <testcase name="testTransitionToNullState()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.002"/>
-  <testcase name="testStateStepCalledDuringGameLoop()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.229"/>
-  <testcase name="testGUIResourceManagement()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.121"/>
-  <testcase name="testSetStateUpdatesCorrectly()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.003"/>
-  <testcase name="testGeneralStateTransitions()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.001"/>
-  <testcase name="testStartEndsWhenStateIsNull()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.111"/>
+  <testcase name="testMultipleTransitions()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.912"/>
+  <testcase name="testTransitionToNullState()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.003"/>
+  <testcase name="testStateStepCalledDuringGameLoop()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.228"/>
+  <testcase name="testGUIResourceManagement()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.125"/>
+  <testcase name="testSetStateUpdatesCorrectly()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.002"/>
+  <testcase name="testGeneralStateTransitions()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.002"/>
+  <testcase name="testStartEndsWhenStateIsNull()" classname="com.tg04.alienfreewaytesting.GameTest" time="0.114"/>
   <system-out><![CDATA[Game initialized with MainMenuState
 Game initialized with MainMenuState
 Game initialized with MainMenuState
@@ -19,11 +19,11 @@ Game initialized with MainMenuState
 Game initialized with MainMenuState
 Background music stopped.
 ]]></system-out>
-  <system-err><![CDATA[dez. 24, 2024 2:07:39 DA MANHÃ com.tg04.alienfreeway.sound.SoundPlayer playBackgroundMusic
+  <system-err><![CDATA[dez. 24, 2024 2:27:22 DA MANHÃ com.tg04.alienfreeway.sound.SoundPlayer playBackgroundMusic
 INFO: Background music started: sounds/background.wav
-dez. 24, 2024 2:07:39 DA MANHÃ com.tg04.alienfreeway.sound.SoundPlayer playBackgroundMusic
+dez. 24, 2024 2:27:22 DA MANHÃ com.tg04.alienfreeway.sound.SoundPlayer playBackgroundMusic
 INFO: Background music started: sounds/background.wav
-dez. 24, 2024 2:07:39 DA MANHÃ com.tg04.alienfreeway.sound.SoundPlayer playBackgroundMusic
+dez. 24, 2024 2:27:22 DA MANHÃ com.tg04.alienfreeway.sound.SoundPlayer playBackgroundMusic
 INFO: Background music started: sounds/background.wav
 ]]></system-err>
 </testsuite>

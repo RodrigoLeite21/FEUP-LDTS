@@ -37,7 +37,6 @@ public class ShopMenuControllerTest {
 
     @Test
     void testExecuteBuyLaser() {
-        // Arrange
         when(menu.getSelectedIndex()).thenReturn(0);
         when(player.getWallet()).thenReturn(700);
         GameState previousState = mock(GameState.class);
@@ -50,17 +49,19 @@ public class ShopMenuControllerTest {
         verify(game, times(1)).setState(previousState);
     }
 
-
     @Test
     void testExecuteBuyMissile() {
         when(menu.getSelectedIndex()).thenReturn(1);
         when(player.getWallet()).thenReturn(1000);
 
+        GameState previousState = mock(GameState.class);
+        when(game.getPreviousState()).thenReturn(previousState);
+
         controller.executeSelectedOption(game);
 
         verify(player, times(1)).deductWallet(1000);
         verify(player, times(1)).setTemporaryWeapon(ShotType.MISSILE);
-        verify(game, times(1)).setState(game.getPreviousState());
+        verify(game, times(1)).setState(previousState);
     }
 
     @Test
@@ -68,11 +69,14 @@ public class ShopMenuControllerTest {
         when(menu.getSelectedIndex()).thenReturn(2);
         when(player.getWallet()).thenReturn(1500);
 
+        GameState previousState = mock(GameState.class);
+        when(game.getPreviousState()).thenReturn(previousState);
+
         controller.executeSelectedOption(game);
 
         verify(player, times(1)).deductWallet(1500);
         verify(player, times(1)).setTemporaryWeapon(ShotType.POWER_SHOT);
-        verify(game, times(1)).setState(game.getPreviousState());
+        verify(game, times(1)).setState(previousState); // Use the stubbed value
     }
 
     @Test
@@ -80,11 +84,14 @@ public class ShopMenuControllerTest {
         when(menu.getSelectedIndex()).thenReturn(3);
         when(player.getWallet()).thenReturn(10000);
 
+        GameState previousState = mock(GameState.class);
+        when(game.getPreviousState()).thenReturn(previousState);
+
         controller.executeSelectedOption(game);
 
         verify(player, times(1)).deductWallet(10000);
         verify(player, times(1)).buyExtraLife();
-        verify(game, times(1)).setState(game.getPreviousState());
+        verify(game, times(1)).setState(previousState); // Use the stubbed value
     }
 
     @Test

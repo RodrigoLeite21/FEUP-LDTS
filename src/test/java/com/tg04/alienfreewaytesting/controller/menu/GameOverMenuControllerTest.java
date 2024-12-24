@@ -32,11 +32,15 @@ public class GameOverMenuControllerTest {
         when(menu.isSelectedSpecific("use extra life")).thenReturn(true);
         when(player.hasExtraLife()).thenReturn(true);
 
+        // Stub the behavior of game.getPreviousState()
+        GameState previousState = mock(GameState.class);
+        when(game.getPreviousState()).thenReturn(previousState);
+
         controller.executeSelectedOption(game);
 
         verify(player, times(1)).useExtraLife();
         verify(player, times(1)).setHealth(10);
-        verify(game, times(1)).setState(game.getPreviousState());
+        verify(game, times(1)).setState(previousState); // Use the stubbed value
     }
 
     @Test

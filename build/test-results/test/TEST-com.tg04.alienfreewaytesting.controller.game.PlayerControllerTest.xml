@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2024-12-24T02:07:39" hostname="RLeite-IdeaPad-3-15ALC6" time="0.129">
+<testsuite name="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2024-12-24T02:27:22" hostname="RLeite-IdeaPad-3-15ALC6" time="0.176">
   <properties/>
-  <testcase name="testMovePlayerUp_InvalidMove()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.036"/>
-  <testcase name="testFireShots_SingleShot()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.059"/>
-  <testcase name="testUpdateScore()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.008"/>
-  <testcase name="testMovePlayerUp_ValidMove()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.001"/>
-  <testcase name="testFireShots_PowerShot()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.01"/>
+  <testcase name="testMovePlayerUp_InvalidMove()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.088"/>
+  <testcase name="testFireShots_SingleShot()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.053"/>
+  <testcase name="testUpdateScore()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.009"/>
+  <testcase name="testMovePlayerUp_ValidMove()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.002"/>
+  <testcase name="testFireShots_PowerShot()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.009"/>
   <testcase name="testRender()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.012"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
