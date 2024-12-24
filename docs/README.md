@@ -177,7 +177,7 @@ We have fixed all the errors reported by error-prone. No other major code smells
   <b><i>Fig 15. Code coverage screenshot</i></b>
 </p>
 
-### Link an screenshot of mutation testing report
+### Link and screenshot of mutation testing report
 
 [Mutation tests](../build/reports/pitest/index.html)
 
