@@ -10,8 +10,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
-import java.io.IOException;
-
 import static org.mockito.Mockito.*;
 
 public class GameOverMenuControllerTest {
@@ -72,19 +70,19 @@ public class GameOverMenuControllerTest {
     }
 
     @Test
-    void testStepUp() throws IOException {
+    void testStepUp() {
         controller.step(game, GUI.ACTION.UP, 0);
         verify(menu, times(1)).previousEntry();
     }
 
     @Test
-    void testStepDown() throws IOException {
+    void testStepDown() {
         controller.step(game, GUI.ACTION.DOWN, 0);
         verify(menu, times(1)).nextEntry();
     }
 
     @Test
-    void testStepSelect() throws IOException {
+    void testStepSelect() {
         controller.step(game, GUI.ACTION.SELECT, 0);
         verify(menu, never()).nextEntry(); // Ensure no navigation happens
         verify(menu, never()).previousEntry();

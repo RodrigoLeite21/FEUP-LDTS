@@ -34,6 +34,4 @@ public abstract class Menu {
         return entries.size();
     }
 
-    public abstract boolean isSelectedSpecific(String action);
-
 }

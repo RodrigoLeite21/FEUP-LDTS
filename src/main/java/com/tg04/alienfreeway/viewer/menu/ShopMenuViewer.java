@@ -9,7 +9,7 @@ public class ShopMenuViewer extends MenuViewer {
     private final Player player;
 
     public ShopMenuViewer(Menu menu, Player player) {
-        super(menu, "SHOP MENU", new Position(34, 7), "#00FF00", "#FF0000"); // Verde com vermelho
+        super(menu, "SHOP MENU", new Position(34, 7), "#00FF00", "#FF0000");
         this.player = player;
     }
 

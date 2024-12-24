@@ -54,13 +54,13 @@ class ControllerTest {
     }
 
     @Test
-    void testStepChangesGameState() throws IOException {
+    void testStepChangesGameState() {
         controller.step(mockGame, GUI.ACTION.UP, 100);
         verify(mockGame, times(1)).setState(null);
     }
 
     @Test
-    void testStepNoAction() throws IOException {
+    void testStepNoAction() {
         controller.step(mockGame, GUI.ACTION.NONE, 100);
         verify(mockGame, never()).setState(any());
     }

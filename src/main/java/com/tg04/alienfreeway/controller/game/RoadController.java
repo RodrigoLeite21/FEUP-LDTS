@@ -32,7 +32,7 @@ public class RoadController extends GameController {
     }
 
     @Override
-    public void step(Game game, GUI.ACTION action, long time) throws IOException {
+    public void step(Game game, GUI.ACTION action, long time){
         Player player = getModel().getPlayer();
         if (action == GUI.ACTION.QUIT || player.getHealth() <= 0) {
             game.setState(new GameOverState(player));

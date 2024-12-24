@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2024-12-23T22:17:02" hostname="RLeite-IdeaPad-3-15ALC6" time="0.178">
+<testsuite name="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2024-12-24T00:31:50" hostname="MacBookAir.Home" time="0.081">
   <properties/>
-  <testcase name="testMovePlayerUp_InvalidMove()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.094"/>
-  <testcase name="testFireShots_SingleShot()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.05"/>
-  <testcase name="testUpdateScore()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.008"/>
-  <testcase name="testMovePlayerUp_ValidMove()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.003"/>
-  <testcase name="testFireShots_PowerShot()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.008"/>
-  <testcase name="testRender()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.011"/>
+  <testcase name="testMovePlayerUp_InvalidMove()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.032"/>
+  <testcase name="testFireShots_SingleShot()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.029"/>
+  <testcase name="testUpdateScore()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.01"/>
+  <testcase name="testMovePlayerUp_ValidMove()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.001"/>
+  <testcase name="testFireShots_PowerShot()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.004"/>
+  <testcase name="testRender()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.004"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

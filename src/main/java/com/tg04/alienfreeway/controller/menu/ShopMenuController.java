@@ -22,7 +22,6 @@ public class ShopMenuController extends MenuController {
         this.menuViewer = new ShopMenuViewer(model, player);
     }
 
-    @Override
     public void executeSelectedOption(Game game) {
         ShopMenu menu = (ShopMenu) getModel();
         int selectedIndex = menu.getSelectedIndex();
@@ -68,7 +67,7 @@ public class ShopMenuController extends MenuController {
     }
 
     @Override
-    public void step(Game game, GUI.ACTION action, long time) throws IOException {
+    public void step(Game game, GUI.ACTION action, long time){
         switch (action) {
             case UP:
                 SoundPlayer.playSound("sounds/menu_navigate.wav");

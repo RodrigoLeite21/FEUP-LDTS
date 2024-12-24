@@ -27,7 +27,7 @@ public class LanternaGUITest {
     private LanternaGUI gui;
 
     @BeforeEach
-    public void setUp() throws Exception {
+    public void setUp(){
         screen = mock(Screen.class);
         textGraphics = mock(TextGraphics.class);
 

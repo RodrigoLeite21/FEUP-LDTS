@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.viewer.game.PowerUpsViewerTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2024-12-23T22:17:02" hostname="RLeite-IdeaPad-3-15ALC6" time="0.001">
+<testsuite name="com.tg04.alienfreewaytesting.viewer.game.PowerUpsViewerTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2024-12-24T00:31:51" hostname="MacBookAir.Home" time="0.0">
   <properties/>
-  <testcase name="testDrawElements()" classname="com.tg04.alienfreewaytesting.viewer.game.PowerUpsViewerTest" time="0.001"/>
+  <testcase name="testDrawElements()" classname="com.tg04.alienfreewaytesting.viewer.game.PowerUpsViewerTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

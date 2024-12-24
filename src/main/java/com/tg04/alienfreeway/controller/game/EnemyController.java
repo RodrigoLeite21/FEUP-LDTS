@@ -109,28 +109,14 @@ public class EnemyController extends GameController {
 
     private Enemy generateRandomEnemy(int x, int y) {
         int type = random.nextInt(6);
-        Enemy enemy;
-        switch (type) {
-            case 1:
-                enemy = new ArmoredEnemy(x, y);
-                break;
-            case 2:
-                enemy = new FastEnemy(x, y);
-                break;
-            case 3:
-                enemy = new HealingEnemy(x, y);
-                break;
-            case 4:
-                enemy = new StealthEnemy(x, y);
-                break;
-            case 5:
-                enemy = new ZigZagEnemy(x, y);
-                break;
-            default:
-                enemy = new BasicEnemy(x, y);
-                break;
-        }
-        return enemy;
+        return switch (type) {
+            case 1 -> new ArmoredEnemy(x, y);
+            case 2 -> new FastEnemy(x, y);
+            case 3 -> new HealingEnemy(x, y);
+            case 4 -> new StealthEnemy(x, y);
+            case 5 -> new ZigZagEnemy(x, y);
+            default -> new BasicEnemy(x, y);
+        };
     }
 
     @Override

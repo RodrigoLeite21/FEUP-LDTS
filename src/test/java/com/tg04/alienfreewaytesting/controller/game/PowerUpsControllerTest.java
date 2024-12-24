@@ -54,7 +54,7 @@ class PowerUpsControllerTest {
 
         List<PowerUps> powerUps = mockRoad.getPowerUps();
         assertEquals(1, powerUps.size(), "One power-up should be spawned after 10 seconds.");
-        PowerUps spawnedPowerUp = powerUps.get(0);
+        PowerUps spawnedPowerUp = powerUps.getFirst();
 
         assertNotNull(spawnedPowerUp, "The spawned power-up should not be null.");
         assertTrue(spawnedPowerUp.getPosition().getX() >= 0, "Power-up should spawn within the screen bounds.");

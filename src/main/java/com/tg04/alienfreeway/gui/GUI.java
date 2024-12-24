@@ -26,8 +26,6 @@ public interface GUI {
 
     void refresh() throws IOException;
 
-    void close() throws IOException;
-
     void drawBox(Position topLeft, int width, int height, String color);
 
     void drawBackground(int width, int height, int health, int wallet, String ShotType, int highScore, boolean b);

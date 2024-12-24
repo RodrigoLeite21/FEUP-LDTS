@@ -7,7 +7,6 @@ public class MainMenu extends Menu {
         super(Arrays.asList("Play", "Quit"));
     }
 
-    @Override
     public boolean isSelectedSpecific(String action) {
         return action.equalsIgnoreCase("play") ? isSelected(0) : isSelected(1);
     }

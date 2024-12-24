@@ -20,7 +20,6 @@ public class GameOverMenuController extends MenuController {
         this.player = player;
     }
 
-    @Override
     public void executeSelectedOption(Game game) {
         GameOverMenu menu = (GameOverMenu) getModel();
         if (menu.isSelectedSpecific("use extra life")) {
@@ -41,7 +40,7 @@ public class GameOverMenuController extends MenuController {
     }
 
     @Override
-    public void step(Game game, GUI.ACTION action, long time) throws IOException {
+    public void step(Game game, GUI.ACTION action, long time) {
         switch (action) {
             case UP: getModel().previousEntry(); break;
             case DOWN: getModel().nextEntry(); break;

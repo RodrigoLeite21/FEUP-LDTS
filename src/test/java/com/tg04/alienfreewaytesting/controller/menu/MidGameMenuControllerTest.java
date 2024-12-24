@@ -72,19 +72,19 @@ public class MidGameMenuControllerTest {
     }
 
     @Test
-    void testStepUp() throws IOException {
+    void testStepUp()  {
         controller.step(game, GUI.ACTION.UP, 0);
         verify(menu, times(1)).previousEntry();
     }
 
     @Test
-    void testStepDown() throws IOException {
+    void testStepDown() {
         controller.step(game, GUI.ACTION.DOWN, 0);
         verify(menu, times(1)).nextEntry();
     }
 
     @Test
-    void testStepSelect() throws IOException {
+    void testStepSelect() {
         when(menu.isSelectedSpecific("resume")).thenReturn(true);
         when(game.getPreviousState()).thenReturn(Mockito.mock(GameState.class));
 
@@ -95,7 +95,7 @@ public class MidGameMenuControllerTest {
     }
 
     @Test
-    void testStepPause() throws IOException {
+    void testStepPause()  {
         when(game.getPreviousState()).thenReturn(Mockito.mock(GameState.class));
 
         controller.step(game, GUI.ACTION.PAUSE, 0);

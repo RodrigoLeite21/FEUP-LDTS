@@ -35,14 +35,14 @@ class RoadControllerTest {
     }
 
     @Test
-    void testStepGameOverState() throws IOException {
+    void testStepGameOverState()  {
         when(mockPlayer.getHealth()).thenReturn(0);
         roadController.step(mockGame, GUI.ACTION.NONE, 1000);
         verify(mockGame, times(1)).setState(isA(GameOverState.class));
     }
 
     @Test
-    void testStepMidGameMenuState() throws IOException {
+    void testStepMidGameMenuState()  {
         roadController.step(mockGame, GUI.ACTION.PAUSE, 1000);
         verify(mockGame, times(1)).setState(isA(MidGameMenuState.class));
     }
@@ -55,7 +55,7 @@ class RoadControllerTest {
     }
 
     @Test
-    void testStepTriggersControllers() throws IOException {
+    void testStepTriggersControllers()  {
         Player playerSpy = spy(mockPlayer);
         when(mockRoad.getPlayer()).thenReturn(playerSpy);
         roadController.step(mockGame, GUI.ACTION.NONE, 1000);

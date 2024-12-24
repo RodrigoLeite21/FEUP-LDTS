@@ -94,21 +94,21 @@ public class ShopMenuControllerTest {
     }
 
     @Test
-    void testStepUp() throws IOException {
+    void testStepUp() {
         controller.step(game, GUI.ACTION.UP, 0);
 
         verify(menu, times(1)).previousEntry();
     }
 
     @Test
-    void testStepDown() throws IOException {
+    void testStepDown()  {
         controller.step(game, GUI.ACTION.DOWN, 0);
 
         verify(menu, times(1)).nextEntry();
     }
 
     @Test
-    void testStepSelect() throws IOException {
+    void testStepSelect()  {
         when(menu.getSelectedIndex()).thenReturn(0);
         when(player.getWallet()).thenReturn(700);
 
@@ -119,7 +119,7 @@ public class ShopMenuControllerTest {
     }
 
     @Test
-    void testStepPause() throws IOException {
+    void testStepPause() {
         controller.step(game, GUI.ACTION.PAUSE, 0);
 
         verify(game, times(1)).setState(any(MidGameMenuState.class), eq(false));

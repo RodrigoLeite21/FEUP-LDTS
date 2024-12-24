@@ -19,5 +19,5 @@ public abstract class Controller<T> {
     public abstract void render(GUI gui) throws IOException;
 
 
-    public abstract void step(Game game, GUI.ACTION action, long time) throws IOException;
+    public abstract void step(Game game, GUI.ACTION action, long time);
 }

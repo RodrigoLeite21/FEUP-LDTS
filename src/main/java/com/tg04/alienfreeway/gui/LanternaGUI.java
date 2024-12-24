@@ -151,29 +151,28 @@ public class LanternaGUI implements GUI {
     @Override
     public void drawShot(Position position, ShotType shotType) {
         String color;
-        String character;
-
-        switch (shotType) {
-            case BULLET:
+        String character = switch (shotType) {
+            case BULLET -> {
                 color = "#FFD700"; // Gold for bullets
-                character = "-";   // Vertical bullet
-                break;
-            case MISSILE:
+                yield "-";
+            }
+            case MISSILE -> {
                 color = "#FF4500"; // Orange for missiles
-                character = ">";   // Missile shape
-                break;
-            case LASER:
+                yield ">";
+            }
+            case LASER -> {
                 color = "#00FFFF"; // Cyan for lasers
-                character = "===========";   // Laser beam
-                break;
-            case POWER_SHOT:
+                yield "===========";
+            }
+            case POWER_SHOT -> {
                 color = "#FF0000"; // Red for power shots
-                character = "*";   // Power shot with star shape
-                break;
-            default:
+                yield "*";
+            }
+            default -> {
                 color = "#FFFFFF"; // Default white
-                character = "->";   // Default character
-        }
+                yield "->";
+            }
+        };
 
         drawCharacter(position.getX(), position.getY(), character, color);
     }
@@ -182,33 +181,32 @@ public class LanternaGUI implements GUI {
     @Override
     public void drawPowerUp(Position position, PowerUpType type) {
         String color;
-        String symbol;
-
-        switch (type) {
-            case DOUBLE_SHOT_SPEED:
+        String symbol = switch (type) {
+            case DOUBLE_SHOT_SPEED -> {
                 color = "#00FFFF"; // Cyan for Double Shot Speed
-                symbol = "SHOT";      // 'SHOT' for Speed
-                break;
-            case TEMPORARY_IMMUNITY:
+                yield "SHOT";
+            }
+            case TEMPORARY_IMMUNITY -> {
                 color = "#FFD700"; // Gold for Temporary Immunity
-                symbol = "IMMUN";      // 'IMMUN' for Immunity
-                break;
-            case DOUBLE_MONEY:
+                yield "IMMUN";
+            }
+            case DOUBLE_MONEY -> {
                 color = "#00FF00"; // Green for Double Money
-                symbol = "CASH";      // 'CASH' for Money
-                break;
-            case SLOW_ENEMIES:
+                yield "CASH";
+            }
+            case SLOW_ENEMIES -> {
                 color = "#808080"; // Gray for Slow Enemies
-                symbol = "SLOW";      // 'SLOW' for Slow
-                break;
-            case HEAL:
+                yield "SLOW";
+            }
+            case HEAL -> {
                 color = "#FF0000"; // Red for Full Health
-                symbol = "HEAL";      // 'HEAL' for Health
-                break;
-            default:
+                yield "HEAL";
+            }
+            default -> {
                 color = "#FFFFFF"; // White as fallback
-                symbol = "??";
-        }
+                yield "??";
+            }
+        };
 
         drawCharacter(position.getX(), position.getY(), symbol, color);
     }
@@ -287,7 +285,6 @@ public class LanternaGUI implements GUI {
         screen.refresh();
     }
 
-    @Override
     public void close() throws IOException {
         screen.close();
     }

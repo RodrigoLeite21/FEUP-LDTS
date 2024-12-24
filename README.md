@@ -46,7 +46,7 @@ This project was developed by *Afonso Pereira* (*up202305652*@fe.up.pt), *João 
   - **Heal**: Restores a portion of the player's health.
 - **Connected menus**:
   - **Main Menu**: Start or quit the game.
-  - **Mid Game Menu**: Pause, resume or restart the game, gives access to the shop.
+  - **Mid-Game Menu**: Pause, resume or restart the game, gives access to the shop.
   - **Shop Menu**: Access to purchase weapons or the extra life.
   - **Game Over Menu**: Restart or quit the game.
 - **Sound Effects**: Includes immersive background music and various sound effects for projectiles and menu navigation.
@@ -57,7 +57,7 @@ The following screenshots illustrate the general look of our game, as well as th
 
 ### Game Preview
 <p align="center" justify="center">  
-  <img src="docs/GamePlay1.png"/>  
+  <img src="docs/GamePlay1.png" alt="Game Play"/>  
 </p>  
 <p align="center">  
   <b><i>Fig 1. Gameplay of Alien Free Way</i></b>  
@@ -65,7 +65,7 @@ The following screenshots illustrate the general look of our game, as well as th
 
 ### Laser Shot
 <p align="center" justify="center">  
-  <img src="docs/GamePlay2.png"/>  
+  <img src="docs/GamePlay2.png" alt="Gameplay of Alien Free Way with laser shot"/>  
 </p>  
 <p align="center">   
   <b><i>Fig 2. Gameplay of Alien Free Way with laser shot</i></b>    
@@ -73,28 +73,28 @@ The following screenshots illustrate the general look of our game, as well as th
 
 #### Menus
 <p align="center" justify="center"> 
-  <img src="docs/MainMenu.png"/>  
+  <img src="docs/MainMenu.png" alt="Main Menu"/>  
 </p>  
 <p align="center"> 
   <b><i>Fig 3. Main Menu</i></b>  
 </p>
 
 <p align="center" justify="center">   
-  <img src="docs/MidGameMenu.png"/>  
+  <img src="docs/MidGameMenu.png" alt="Mid Game Menu"/>  
 </p>  
 <p align="center"> 
   <b><i>Fig 4. Mid Game Menu</i></b>  
 </p>
 
 <p align="center" justify="center">   
-  <img src="docs/ShopMenu.png"/>  
+  <img src="docs/ShopMenu.png" alt="Shop Menu"/>  
 </p>  
 <p align="center"> 
   <b><i>Fig 5. Shop Menu</i></b>  
 </p>
 
 <p align="center" justify="center">   
-  <img src="docs/GameOverMenu.png"/>  
+  <img src="docs/GameOverMenu.png" alt="Game Over Menu"/>  
 </p>  
 <p align="center">   
   <b><i>Fig 6. Game Over Menu</i></b>  
@@ -103,7 +103,7 @@ The following screenshots illustrate the general look of our game, as well as th
 ## UML Schema
 
 <p align="center" justify="center">  
-  <img src="docs/UML.png"/>  
+  <img src="docs/UML.png" alt="UML Schema"/>  
 </p>  
 <p align="center">   
   <b><i>Fig 7. UML Schema</i></b>  
@@ -125,7 +125,7 @@ For example, PlayerController manages the player's interactions, Player stores t
   - **Flexibility**: Changes to the view (e.g., graphics library) don't affect the model or controller.
 
 <p align="center" justify="center">  
-  <img src="docs/MVC.png"/>
+  <img src="docs/MVC.png" alt="Model, View and Controller design pattern"/>
 </p>
 <p align="center"> 
   <b><i>Fig 8. Model, View and Controller design pattern </i></b>
@@ -144,7 +144,7 @@ The Game class manages the current state and transitions between states using th
   - **Code Organization**: Each state has its logic encapsulated, reducing complexity. 
 
 <p align="center" justify="center"> 
-  <img src="docs/State.png"/>
+  <img src="docs/State.png" alt="State design pattern"/>
 </p>
 <p align="center"> 
   <b><i>Fig 9. State design pattern </i></b>
@@ -162,7 +162,7 @@ This pattern is implicitly used for managing inputs and reactions, such as key p
   - **Extensibility**: New interactions can be added without modifying the existing structure.
 
 <p align="center" justify="center">
-  <img src="docs/Observer.png"/>
+  <img src="docs/Observer.png" alt="Observer design pattern"/>
 </p>
 <p align="center"> 
   <b><i>Fig 10. Observer design pattern </i></b>
@@ -180,7 +180,7 @@ This pattern abstracts the complexity of assembling a complete Road.
   - **Readability**: The construction process is more readable and maintainable.
 
 <p align="center" justify="center">
-  <img src="docs/Builder.png"/>
+  <img src="docs/Builder.png" alt="Builder design pattern"/>
 </p>
 <p align="center">
   <b><i>Fig 11. Builder design pattern </i></b>
@@ -197,7 +197,7 @@ Different enemy types implement unique behavior (e.g., movement patterns, health
   - **Code Reuse**: Shared logic resides in the Enemy superclass.
 
 <p align="center" justify="center"> 
-  <img src="docs/Strategy.png"/>
+  <img src="docs/Strategy.png" alt="Strategy design pattern"/>
 </p>
 <p align="center"> 
   <b><i>Fig 12. Strategy design pattern </i></b>
@@ -214,7 +214,7 @@ SoundPlayer handles background music and sound effects, and it can be treated as
   - **Global Access**: Centralizes sound control for easy management.
 
 <p align="center" justify="center">
-  <img src="docs/Singleton.png"/>
+  <img src="docs/Singleton.png" alt="Singleton design pattern"/>
 </p>
 <p align="center">
   <b><i>Fig 13. Singleton design pattern </i></b>

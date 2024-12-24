@@ -50,13 +50,13 @@ public class MainMenuControllerTest {
     }
 
     @Test
-    void testStepUp() throws IOException {
+    void testStepUp(){
         controller.step(game, GUI.ACTION.UP, 0);
         verify(menu, times(1)).previousEntry();
     }
 
     @Test
-    void testStepDown() throws IOException {
+    void testStepDown() {
         controller.step(game, GUI.ACTION.DOWN, 0);
         verify(menu, times(1)).nextEntry();
     }

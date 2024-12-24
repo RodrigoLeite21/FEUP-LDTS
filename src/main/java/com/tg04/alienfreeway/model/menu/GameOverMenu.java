@@ -7,13 +7,12 @@ public class GameOverMenu extends Menu {
         super(Arrays.asList("Use Extra Life", "Restart", "Quit"));
     }
 
-    @Override
     public boolean isSelectedSpecific(String action) {
-        switch (action.toLowerCase()) {
-            case "use extra life": return isSelected(0);
-            case "restart": return isSelected(1);
-            case "quit": return isSelected(2);
-            default: return false;
-        }
+        return switch (action.toLowerCase()) {
+            case "use extra life" -> isSelected(0);
+            case "restart" -> isSelected(1);
+            case "quit" -> isSelected(2);
+            default -> false;
+        };
     }
 }

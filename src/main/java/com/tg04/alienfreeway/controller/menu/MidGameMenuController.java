@@ -21,7 +21,6 @@ public class MidGameMenuController extends MenuController {
         this.player = player;
     }
 
-    @Override
     public void executeSelectedOption(Game game) {
         MidGameMenu menu = (MidGameMenu) getModel();
         if (menu.isSelectedSpecific("resume")) {
@@ -39,7 +38,7 @@ public class MidGameMenuController extends MenuController {
         }
     }
     @Override
-    public void step(Game game, GUI.ACTION action, long time) throws IOException {
+    public void step(Game game, GUI.ACTION action, long time){
         switch (action) {
             case UP:  SoundPlayer.playSound("sounds/menu_navigate.wav"); getModel().previousEntry(); break;
             case DOWN: SoundPlayer.playSound("sounds/menu_navigate.wav"); getModel().nextEntry(); break;
