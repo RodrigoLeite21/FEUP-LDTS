@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2024-12-24T03:25:25" hostname="MacBookAir.Home" time="0.013">
+<testsuite name="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2024-12-24T03:33:06" hostname="RLeite-IdeaPad-3-15ALC6" time="0.042">
   <properties/>
-  <testcase name="testExecuteUseExtraLife()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.008"/>
-  <testcase name="testExecuteRestart()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.002"/>
-  <testcase name="testExecuteQuit()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.001"/>
-  <testcase name="testExecuteUseExtraLife_NoLives()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.001"/>
-  <testcase name="testStepUp()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.0"/>
+  <testcase name="testExecuteUseExtraLife()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.024"/>
+  <testcase name="testExecuteRestart()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.007"/>
+  <testcase name="testExecuteQuit()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.002"/>
+  <testcase name="testExecuteUseExtraLife_NoLives()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.002"/>
+  <testcase name="testStepUp()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.002"/>
   <testcase name="testStepSelect()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.001"/>
-  <testcase name="testStepDown()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.0"/>
+  <testcase name="testStepDown()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.001"/>
   <system-out><![CDATA[Using Extra Life...
 Starting road creation...
 Player created at: com.tg04.alienfreeway.model.Position@3cd
