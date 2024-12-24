@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2024-12-24T02:27:23" hostname="RLeite-IdeaPad-3-15ALC6" time="0.04">
+<testsuite name="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2024-12-24T02:57:12" hostname="RLeite-IdeaPad-3-15ALC6" time="0.045">
   <properties/>
-  <testcase name="testExecuteUseExtraLife()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.024"/>
-  <testcase name="testExecuteRestart()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.006"/>
-  <testcase name="testExecuteQuit()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.001"/>
+  <testcase name="testExecuteUseExtraLife()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.027"/>
+  <testcase name="testExecuteRestart()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.008"/>
+  <testcase name="testExecuteQuit()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.002"/>
   <testcase name="testExecuteUseExtraLife_NoLives()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.002"/>
   <testcase name="testStepUp()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.002"/>
   <testcase name="testStepSelect()" classname="com.tg04.alienfreewaytesting.controller.menu.GameOverMenuControllerTest" time="0.001"/>

@@ -21,10 +21,14 @@ public class PlayerController extends GameController {
     private final PlayerViewer playerViewer;
 
     public PlayerController(Road road) {
+        this(road, new PlayerViewer(road.getPlayer()));
+    }
+
+    public PlayerController(Road road, PlayerViewer playerViewer) {
         super(road);
         this.lastShotTime = 0;
         this.powerUpsList = road.getPowerUps();
-        this.playerViewer = new PlayerViewer(road.getPlayer());
+        this.playerViewer = playerViewer;
     }
 
     public void movePlayerUp() {

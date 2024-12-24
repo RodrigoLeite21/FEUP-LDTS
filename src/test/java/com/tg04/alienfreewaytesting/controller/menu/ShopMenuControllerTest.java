@@ -99,10 +99,13 @@ public class ShopMenuControllerTest {
         when(menu.getSelectedIndex()).thenReturn(0);
         when(player.getWallet()).thenReturn(600);
 
+        GameState previousState = mock(GameState.class);
+        when(game.getPreviousState()).thenReturn(previousState);
+
         controller.executeSelectedOption(game);
 
         verify(player, never()).deductWallet(anyInt());
-        verify(game, never()).setState(game.getPreviousState());
+        verify(game, never()).setState(previousState);
     }
 
     @Test
@@ -120,14 +123,17 @@ public class ShopMenuControllerTest {
     }
 
     @Test
-    void testStepSelect()  {
+    void testStepSelect() {
         when(menu.getSelectedIndex()).thenReturn(0);
         when(player.getWallet()).thenReturn(700);
+
+        GameState previousState = mock(GameState.class);
+        when(game.getPreviousState()).thenReturn(previousState);
 
         controller.step(game, GUI.ACTION.SELECT, 0);
 
         verify(player, times(1)).deductWallet(700);
-        verify(game, times(1)).setState(game.getPreviousState());
+        verify(game, times(1)).setState(previousState);
     }
 
     @Test
@@ -139,20 +145,15 @@ public class ShopMenuControllerTest {
 
     @Test
     void testRender() throws IOException {
+        ShopMenuViewer menuViewer = mock(ShopMenuViewer.class);
+
+        ShopMenuController controller = new ShopMenuController(menu, player, menuViewer);
+
         controller.render(gui);
 
-        // Mocking the behavior of the viewer
-        ShopMenuViewer menuViewer = mock(ShopMenuViewer.class);
-        ShopMenuController controllerWithMockedViewer = new ShopMenuController(menu, player) {
-            @Override
-            public void render(GUI gui) throws IOException {
-                menuViewer.draw(gui);
-            }
-        };
-
-        controllerWithMockedViewer.render(gui);
         verify(menuViewer, times(1)).draw(gui);
     }
+
 }
 
 

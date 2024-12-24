@@ -12,9 +12,14 @@ import java.io.IOException;
 
 public class MainMenuController extends MenuController {
     private final MenuViewer menuViewer;
+
     public MainMenuController(MainMenu model) {
+        this(model, new MainMenuViewer(model));
+    }
+
+    public MainMenuController(MainMenu model, MenuViewer menuViewer) {
         super(model);
-        this.menuViewer = new MainMenuViewer(model);
+        this.menuViewer = menuViewer;
     }
 
     public void executeSelectedOption(Game game) {

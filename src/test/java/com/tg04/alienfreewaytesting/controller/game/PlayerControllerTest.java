@@ -101,15 +101,14 @@ class PlayerControllerTest {
     @Test
     void testRender() throws IOException {
         PlayerViewer mockPlayerViewer = mock(PlayerViewer.class);
-        PlayerController playerController = new PlayerController(mockRoad) {
-            @Override
-            public void render(GUI gui) throws IOException {
-                mockPlayerViewer.draw(gui);
-            }
-        };
+
+        PlayerController playerController = new PlayerController(mockRoad, mockPlayerViewer);
+
         playerController.render(mockGUI);
+
         verify(mockPlayerViewer, times(1)).draw(mockGUI);
     }
+
 
     @Test
     void testUpdateScore() {

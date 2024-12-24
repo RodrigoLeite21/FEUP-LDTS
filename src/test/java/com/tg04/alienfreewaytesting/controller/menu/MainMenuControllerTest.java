@@ -28,7 +28,8 @@ public class MainMenuControllerTest {
         game = Mockito.mock(Game.class);
         gui = Mockito.mock(GUI.class);
         menuViewer = Mockito.mock(MainMenuViewer.class);
-        controller = new MainMenuController(menu);
+
+        controller = new MainMenuController(menu, menuViewer);
     }
 
     @Test
@@ -64,7 +65,8 @@ public class MainMenuControllerTest {
     @Test
     void testRender() throws IOException {
         controller.render(gui);
-        verify(menuViewer, never()).draw(gui);
+
+        verify(menuViewer, times(1)).draw(gui);
     }
 }
 

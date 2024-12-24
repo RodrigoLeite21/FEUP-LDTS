@@ -13,11 +13,16 @@ import com.tg04.alienfreeway.viewer.menu.MidGameMenuViewer;
 import java.io.IOException;
 
 public class MidGameMenuController extends MenuController {
-    final MenuViewer menuViewer;
+    private final MenuViewer menuViewer;
     private final Player player;
+
     public MidGameMenuController(MidGameMenu model, Player player) {
+        this(model, player, new MidGameMenuViewer(model)); // Default behavior
+    }
+
+    public MidGameMenuController(MidGameMenu model, Player player, MenuViewer menuViewer) {
         super(model);
-        this.menuViewer = new MidGameMenuViewer(model);
+        this.menuViewer = menuViewer;
         this.player = player;
     }
 

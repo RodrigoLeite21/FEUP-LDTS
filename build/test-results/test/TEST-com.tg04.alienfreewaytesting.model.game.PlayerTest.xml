@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.model.game.PlayerTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2024-12-24T02:27:23" hostname="RLeite-IdeaPad-3-15ALC6" time="0.023">
+<testsuite name="com.tg04.alienfreewaytesting.model.game.PlayerTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2024-12-24T02:57:13" hostname="RLeite-IdeaPad-3-15ALC6" time="0.025">
   <properties/>
   <testcase name="testScore()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.001"/>
-  <testcase name="testSetHealthClampedToMaxValue()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.002"/>
+  <testcase name="testSetHealthClampedToMaxValue()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.001"/>
   <testcase name="testPowerUpTimersExpireCorrectly()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.002"/>
   <testcase name="testPowerUpTimers()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.001"/>
-  <testcase name="testShotType()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.003"/>
-  <testcase name="testExtraLife()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.0"/>
-  <testcase name="testTemporaryImmunity()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.0"/>
-  <testcase name="testDoubleShotSpeed()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.001"/>
+  <testcase name="testShotType()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.004"/>
+  <testcase name="testExtraLife()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.001"/>
+  <testcase name="testTemporaryImmunity()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.001"/>
+  <testcase name="testDoubleShotSpeed()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.0"/>
   <testcase name="testHealth()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.004"/>
-  <testcase name="testSlowEnemies()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.0"/>
+  <testcase name="testSlowEnemies()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.001"/>
   <testcase name="testHealthCannotGoBelowZero()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.001"/>
   <testcase name="testWallet()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.001"/>
-  <testcase name="testDoubleMoney()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.0"/>
+  <testcase name="testDoubleMoney()" classname="com.tg04.alienfreewaytesting.model.game.PlayerTest" time="0.001"/>
   <system-out><![CDATA[Player Health: 10
 Power-Up: DOUBLE SHOT SPEED Activated!
 Power-Up: TEMPORARY IMMUNITY Activated!

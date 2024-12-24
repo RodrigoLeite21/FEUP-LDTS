@@ -106,14 +106,10 @@ public class MidGameMenuControllerTest {
     @Test
     void testRender() throws IOException {
         MidGameMenuViewer menuViewerMock = mock(MidGameMenuViewer.class);
-        MidGameMenuController controllerWithMockedViewer = new MidGameMenuController(menu, player) {
-            @Override
-            public void render(GUI gui) throws IOException {
-                menuViewerMock.draw(gui);
-            }
-        };
 
-        controllerWithMockedViewer.render(gui);
+        MidGameMenuController controller = new MidGameMenuController(menu, player, menuViewerMock);
+
+        controller.render(gui);
 
         verify(menuViewerMock, times(1)).draw(gui);
     }
