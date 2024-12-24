@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.tg04.alienfreewaytesting.states.MainMenuStateTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2024-12-24T02:07:40" hostname="RLeite-IdeaPad-3-15ALC6" time="0.009">
+  <properties/>
+  <testcase name="testStepHandlesUpAction()" classname="com.tg04.alienfreewaytesting.states.MainMenuStateTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

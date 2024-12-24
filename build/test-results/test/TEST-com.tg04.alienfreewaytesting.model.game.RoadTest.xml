@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.tg04.alienfreewaytesting.model.game.RoadTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2024-12-24T02:07:40" hostname="RLeite-IdeaPad-3-15ALC6" time="0.024">
+  <properties/>
+  <testcase name="testPlayerInitialization()" classname="com.tg04.alienfreewaytesting.model.game.RoadTest" time="0.002"/>
+  <testcase name="testShotsInitialization()" classname="com.tg04.alienfreewaytesting.model.game.RoadTest" time="0.002"/>
+  <testcase name="testPowerUpsInitialization()" classname="com.tg04.alienfreewaytesting.model.game.RoadTest" time="0.001"/>
+  <testcase name="testSetAndGetShots()" classname="com.tg04.alienfreewaytesting.model.game.RoadTest" time="0.002"/>
+  <testcase name="testSetAndGetWalls()" classname="com.tg04.alienfreewaytesting.model.game.RoadTest" time="0.001"/>
+  <testcase name="testEnemiesInitialization()" classname="com.tg04.alienfreewaytesting.model.game.RoadTest" time="0.001"/>
+  <testcase name="testIsEmptyPositionWithWalls()" classname="com.tg04.alienfreewaytesting.model.game.RoadTest" time="0.002"/>
+  <testcase name="testSetAndGetEnemies()" classname="com.tg04.alienfreewaytesting.model.game.RoadTest" time="0.002"/>
+  <testcase name="testSetAndGetPowerUps()" classname="com.tg04.alienfreewaytesting.model.game.RoadTest" time="0.001"/>
+  <testcase name="testRoadDimensions()" classname="com.tg04.alienfreewaytesting.model.game.RoadTest" time="0.001"/>
+  <testcase name="testWallsInitialization()" classname="com.tg04.alienfreewaytesting.model.game.RoadTest" time="0.003"/>
+  <system-out><![CDATA[Starting road creation...
+Player created at: com.tg04.alienfreeway.model.Position@3cd
+Enemies created: 3
+Walls created: 160
+Power-ups initialized as empty.
+Shots list initialized
+Road creation complete.
+Starting road creation...
+Player created at: com.tg04.alienfreeway.model.Position@3cd
+Enemies created: 3
+Walls created: 160
+Power-ups initialized as empty.
+Shots list initialized
+Road creation complete.
+Starting road creation...
+Player created at: com.tg04.alienfreeway.model.Position@3cd
+Enemies created: 3
+Walls created: 160
+Power-ups initialized as empty.
+Shots list initialized
+Road creation complete.
+Starting road creation...
+Player created at: com.tg04.alienfreeway.model.Position@3cd
+Enemies created: 3
+Walls created: 160
+Power-ups initialized as empty.
+Shots list initialized
+Road creation complete.
+Starting road creation...
+Player created at: com.tg04.alienfreeway.model.Position@3cd
+Enemies created: 3
+Walls created: 160
+Power-ups initialized as empty.
+Shots list initialized
+Road creation complete.
+Starting road creation...
+Player created at: com.tg04.alienfreeway.model.Position@3cd
+Enemies created: 3
+Walls created: 160
+Power-ups initialized as empty.
+Shots list initialized
+Road creation complete.
+Starting road creation...
+Player created at: com.tg04.alienfreeway.model.Position@3cd
+Enemies created: 3
+Walls created: 160
+Power-ups initialized as empty.
+Shots list initialized
+Road creation complete.
+Starting road creation...
+Player created at: com.tg04.alienfreeway.model.Position@3cd
+Enemies created: 3
+Walls created: 160
+Power-ups initialized as empty.
+Shots list initialized
+Road creation complete.
+Starting road creation...
+Player created at: com.tg04.alienfreeway.model.Position@3cd
+Enemies created: 3
+Walls created: 160
+Power-ups initialized as empty.
+Shots list initialized
+Road creation complete.
+Starting road creation...
+Player created at: com.tg04.alienfreeway.model.Position@3cd
+Enemies created: 3
+Walls created: 160
+Power-ups initialized as empty.
+Shots list initialized
+Road creation complete.
+Starting road creation...
+Player created at: com.tg04.alienfreeway.model.Position@3cd
+Enemies created: 3
+Walls created: 160
+Power-ups initialized as empty.
+Shots list initialized
+Road creation complete.
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

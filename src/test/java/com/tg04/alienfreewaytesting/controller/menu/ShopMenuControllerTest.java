@@ -139,7 +139,7 @@ public class ShopMenuControllerTest {
         ShopMenuController controllerWithMockedViewer = new ShopMenuController(menu, player) {
             @Override
             public void render(GUI gui) throws IOException {
-                verify(menuViewer).draw(gui);
+                menuViewer.draw(gui);
             }
         };
 

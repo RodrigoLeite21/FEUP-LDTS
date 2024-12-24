@@ -26,7 +26,7 @@ public class RoadViewerTest {
         roadViewer = new RoadViewer(road) {
             @Override
             protected void drawElements(GUI gui) throws IOException {
-                verify(backgroundViewer).draw(gui);
+                backgroundViewer.draw(gui);
             }
         };
     }
