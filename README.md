@@ -26,7 +26,7 @@ The following screenshots illustrate the general look of our game, as well as th
 
 ### Game Preview
 <p align="center" justify="center">  
-  <img src="docs/images/GamePlay1.png" alt="Game Play"/>  
+  <img src="docs/gifs/GamePlay1.gif" alt="Game Play"/>  
 </p>  
 <p align="center">  
   <b><i>Fig 1. Gameplay of Alien Free Way</i></b>  
@@ -34,10 +34,10 @@ The following screenshots illustrate the general look of our game, as well as th
 
 ### Laser Shot
 <p align="center" justify="center">  
-  <img src="docs/images/GamePlay2.png" alt="Gameplay of Alien Free Way with laser shot"/>  
+  <img src="docs/images/LaserShot.png" alt="Gameplay of Alien Free Way with laser shot"/>  
 </p>  
 <p align="center">   
-  <b><i>Fig 2. Gameplay of Alien Free Way with laser shot</i></b>    
+  <b><i>Fig 2. Gameplay of Alien Free Way with Laser Shot</i></b>    
 </p>
 
 #### Menus
