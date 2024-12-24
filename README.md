@@ -1,6 +1,6 @@
 ﻿# LDTS_T1204 - Alien Free-Way
 
-## Game Description 
+## Game Description
 
 In a post-apocalyptic world, the player controls a powerful armed tank battling relentless hordes of alien enemies determined to halt their progress. The player navigates the tank vertically, dodging or engaging enemies in a test of skill and strategy. Starting with a basic weapon, 10 health points, and an empty wallet, the goal is to survive as long as possible while collecting rewards and making tactical decisions.
 
@@ -16,9 +16,9 @@ The game features a static background complemented by an immersive soundtrack th
 
 Inspired by _Space Impact_, this version introduces a deeper connection between the player and the gameplay, emphasizing precise movement, strategic purchases, and quick decisions to ensure survival on the road ahead.
 
-This project was developed by *Afonso Pereira* (*up202305652*@fe.up.pt), *João Brás* (*up201001508*@fe.up.pt) and *Rodrigo Leite* (*up202205322*@fe.up.pt). 
+This project was developed by *Afonso Pereira* (*up202305652*@fe.up.pt), *João Brás* (*up201001508*@fe.up.pt) and *Rodrigo Leite* (*up202205322*@fe.up.pt).
 
-## Implemented features 
+## Implemented features
 
 - **Player Movement**: Control a tank armed with weapons using the arrow keys to move vertically.
 - **Enemy Collisions**: Deal damage to the tank when it collides with enemies.
@@ -27,10 +27,10 @@ This project was developed by *Afonso Pereira* (*up202305652*@fe.up.pt), *João 
 - **Extra Life System**: Buy an extra life to continue the game without losing your progress.
 - **Shot System**: Allows the player to fire projectiles to attack enemies. Each shot type has unique characteristics, such as speed and damage. Players must manage their equipped shot type strategically, as upgrades last for 10 seconds.
 - **Different Shot Types**:
-    - **Bullet**: Default shot, fast-moving with low damage.
-    - **Missile**: A slow-moving shot that deals high damage.
-    - **Laser**: A balanced shot with medium damage and speed.
-    - **Power Shot**: Three powerful shots with high damage and speed.
+  - **Bullet**: Default shot, fast-moving with low damage.
+  - **Missile**: A slow-moving shot that deals high damage.
+  - **Laser**: A balanced shot with medium damage and speed.
+  - **Power Shot**: Three powerful shots with high damage and speed.
 - **Different Enemy Types**:
   - **Basic enemies**: Standard speed and low health with straightforward movement.
   - **Fast enemies**: Quick movement, does not deal damage to the player but rewards a high number of coins upon defeat.
@@ -51,13 +51,13 @@ This project was developed by *Afonso Pereira* (*up202305652*@fe.up.pt), *João 
   - **Game Over Menu**: Restart or quit the game.
 - **Sound Effects**: Includes immersive background music and various sound effects for projectiles and menu navigation.
 
-## Screenshots
+## Screenshots and GIFs
 
 The following screenshots illustrate the general look of our game, as well as the divergent functionalities:
 
 ### Game Preview
 <p align="center" justify="center">  
-  <img src="docs/GamePlay1.png" alt="Game Play"/>  
+  <img src="docs/GamePlay1.gif" alt="Game Play"/>  
 </p>  
 <p align="center">  
   <b><i>Fig 1. Gameplay of Alien Free Way</i></b>  
@@ -87,17 +87,24 @@ The following screenshots illustrate the general look of our game, as well as th
 </p>
 
 <p align="center" justify="center">   
-  <img src="docs/ShopMenu.png" alt="Shop Menu"/>  
+  <img src="docs/ShopMenu.gif" alt="Shop Menu"/>  
 </p>  
 <p align="center"> 
   <b><i>Fig 5. Shop Menu</i></b>  
 </p>
 
 <p align="center" justify="center">   
-  <img src="docs/GameOverMenu.png" alt="Game Over Menu"/>  
+  <img src="docs/GameOverMenu.gif" alt="Game Over Menu"/>  
 </p>  
 <p align="center">   
   <b><i>Fig 6. Game Over Menu</i></b>  
+</p>
+
+<p align="center" justify="center">   
+  <img src="docs/UseExtraLife.gif" alt="Game Over Menu"/>
+</p>  
+<p align="center">   
+  <b><i>Fig 7. Buying and using an Extra Life</i></b>  
 </p>
 
 ## UML Schema
@@ -106,7 +113,7 @@ The following screenshots illustrate the general look of our game, as well as th
   <img src="docs/UML.png" alt="UML Schema"/>  
 </p>  
 <p align="center">   
-  <b><i>Fig 7. UML Schema</i></b>  
+  <b><i>Fig 8. UML Schema</i></b>  
 </p>
 
 ## Design Patterns
@@ -128,7 +135,7 @@ For example, PlayerController manages the player's interactions, Player stores t
   <img src="docs/MVC.png" alt="Model, View and Controller design pattern"/>
 </p>
 <p align="center"> 
-  <b><i>Fig 8. Model, View and Controller design pattern </i></b>
+  <b><i>Fig 9. Model, View and Controller design pattern </i></b>
 </p>
 
 ### State Pattern
@@ -141,19 +148,19 @@ The Game class manages the current state and transitions between states using th
 - **Advantages**:
   - **Ease of Transition**: Simplifies the logic for switching between different states of the game.
   - **Scalability**: Adding new states (e.g., pause menu) only requires implementing a new class.
-  - **Code Organization**: Each state has its logic encapsulated, reducing complexity. 
+  - **Code Organization**: Each state has its logic encapsulated, reducing complexity.
 
 <p align="center" justify="center"> 
   <img src="docs/State.png" alt="State design pattern"/>
 </p>
 <p align="center"> 
-  <b><i>Fig 9. State design pattern </i></b>
+  <b><i>Fig 10. State design pattern </i></b>
 </p>
 
 ### Observer Pattern
 - **Classes Involved**:
   - Not directly implemented as a library utility, but implied in event handling mechanisms like listening for ACTION inputs in LanternaGUI or managing player power-ups.
-Player class uses methods like activatePowerUp and updatePowerUpTimers to manage temporary power-up effects.
+    Player class uses methods like activatePowerUp and updatePowerUpTimers to manage temporary power-up effects.
 
 This pattern is implicitly used for managing inputs and reactions, such as key presses triggering corresponding actions in the game.
 
@@ -165,7 +172,7 @@ This pattern is implicitly used for managing inputs and reactions, such as key p
   <img src="docs/Observer.png" alt="Observer design pattern"/>
 </p>
 <p align="center"> 
-  <b><i>Fig 10. Observer design pattern </i></b>
+  <b><i>Fig 11. Observer design pattern </i></b>
 </p>
 
 ### Builder Pattern
@@ -183,9 +190,9 @@ This pattern abstracts the complexity of assembling a complete Road.
   <img src="docs/Builder.png" alt="Builder design pattern"/>
 </p>
 <p align="center">
-  <b><i>Fig 11. Builder design pattern </i></b>
+  <b><i>Fig 12. Builder design pattern </i></b>
 </p>
-  
+
 ### Strategy Pattern
 - **Classes Involved**:
   - Enemy subclasses (e.g., ArmoredEnemy, StealthEnemy, ZigZagEnemy).
@@ -200,7 +207,7 @@ Different enemy types implement unique behavior (e.g., movement patterns, health
   <img src="docs/Strategy.png" alt="Strategy design pattern"/>
 </p>
 <p align="center"> 
-  <b><i>Fig 12. Strategy design pattern </i></b>
+  <b><i>Fig 13. Strategy design pattern </i></b>
 </p>
 
 ### Singleton Pattern
@@ -217,6 +224,6 @@ SoundPlayer handles background music and sound effects, and it can be treated as
   <img src="docs/Singleton.png" alt="Singleton design pattern"/>
 </p>
 <p align="center">
-  <b><i>Fig 13. Singleton design pattern </i></b>
+  <b><i>Fig 14. Singleton design pattern </i></b>
 </p>
 
