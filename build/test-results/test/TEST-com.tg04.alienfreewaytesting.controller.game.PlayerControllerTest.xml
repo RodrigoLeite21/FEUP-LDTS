@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2024-12-24T01:58:54" hostname="RLeite-IdeaPad-3-15ALC6" time="0.541">
+  <properties/>
+  <testcase name="testMovePlayerUp_InvalidMove()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.399"/>
+  <testcase name="testFireShots_SingleShot()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.097"/>
+  <testcase name="testUpdateScore()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.012"/>
+  <testcase name="testMovePlayerUp_ValidMove()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.003"/>
+  <testcase name="testFireShots_PowerShot()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.011"/>
+  <testcase name="testRender()" classname="com.tg04.alienfreewaytesting.controller.game.PlayerControllerTest" time="0.013"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

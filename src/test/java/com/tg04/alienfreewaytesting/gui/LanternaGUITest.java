@@ -6,6 +6,7 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
+import com.tg04.alienfreeway.gui.GUI;
 import com.tg04.alienfreeway.gui.LanternaGUI;
 import com.tg04.alienfreeway.model.Position;
 import com.tg04.alienfreeway.model.game.elements.Enemy;
@@ -169,7 +170,7 @@ public class LanternaGUITest {
     void testGetNextActionWithArrowKey() throws IOException {
         when(screen.pollInput()).thenReturn(new KeyStroke(KeyType.ArrowUp));
 
-        LanternaGUI.ACTION action = gui.getNextAction();
+        GUI.ACTION action = gui.getNextAction();
 
         assertEquals(LanternaGUI.ACTION.UP, action);
     }
@@ -178,7 +179,7 @@ public class LanternaGUITest {
     void testGetNextActionWithUnknownKey() throws IOException {
         when(screen.pollInput()).thenReturn(new KeyStroke(KeyType.Tab));
 
-        LanternaGUI.ACTION action = gui.getNextAction();
+        GUI.ACTION action = gui.getNextAction();
 
         assertEquals(LanternaGUI.ACTION.NONE, action);
     }
@@ -187,7 +188,7 @@ public class LanternaGUITest {
     void testGetNextActionWithCharacterKey() throws IOException {
         when(screen.pollInput()).thenReturn(new KeyStroke('q', false, false));
 
-        LanternaGUI.ACTION action = gui.getNextAction();
+        GUI.ACTION action = gui.getNextAction();
 
         assertEquals(LanternaGUI.ACTION.QUIT, action);
     }
@@ -196,7 +197,7 @@ public class LanternaGUITest {
     void testGetNextActionWithNullKey() throws IOException {
         when(screen.pollInput()).thenReturn(null);
 
-        LanternaGUI.ACTION action = gui.getNextAction();
+        GUI.ACTION action = gui.getNextAction();
 
         assertEquals(LanternaGUI.ACTION.NONE, action);
     }
