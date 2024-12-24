@@ -101,7 +101,7 @@ The following screenshots illustrate the general look of our game, as well as th
 </p>
 
 <p align="center" justify="center">   
-  <img src="docs/UseExtraLife.gif" alt="Game Over Menu"/>
+  <img src="docs/UseExtraLife.gif" alt="Buying and using an Extra Life"/>
 </p>  
 <p align="center">   
   <b><i>Fig 7. Buying and using an Extra Life</i></b>  

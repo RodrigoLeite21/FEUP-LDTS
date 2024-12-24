@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.controller.game.PowerUpsControllerTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2024-12-24T02:57:12" hostname="RLeite-IdeaPad-3-15ALC6" time="0.068">
+<testsuite name="com.tg04.alienfreewaytesting.controller.game.PowerUpsControllerTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2024-12-24T03:25:25" hostname="MacBookAir.Home" time="0.023">
   <properties/>
-  <testcase name="testSlowDownEnemiesPowerUp()" classname="com.tg04.alienfreewaytesting.controller.game.PowerUpsControllerTest" time="0.043"/>
-  <testcase name="testPowerUpCollision()" classname="com.tg04.alienfreewaytesting.controller.game.PowerUpsControllerTest" time="0.003"/>
-  <testcase name="testPowerUpMovement()" classname="com.tg04.alienfreewaytesting.controller.game.PowerUpsControllerTest" time="0.005"/>
-  <testcase name="testRenderPowerUps()" classname="com.tg04.alienfreewaytesting.controller.game.PowerUpsControllerTest" time="0.015"/>
-  <system-out><![CDATA[Spawned Power-Up: DOUBLE_MONEY at Y=3
+  <testcase name="testSlowDownEnemiesPowerUp()" classname="com.tg04.alienfreewaytesting.controller.game.PowerUpsControllerTest" time="0.015"/>
+  <testcase name="testPowerUpCollision()" classname="com.tg04.alienfreewaytesting.controller.game.PowerUpsControllerTest" time="0.002"/>
+  <testcase name="testPowerUpMovement()" classname="com.tg04.alienfreewaytesting.controller.game.PowerUpsControllerTest" time="0.001"/>
+  <testcase name="testRenderPowerUps()" classname="com.tg04.alienfreewaytesting.controller.game.PowerUpsControllerTest" time="0.005"/>
+  <system-out><![CDATA[Spawned Power-Up: SLOW_ENEMIES at Y=2
 Power-Up Collected: SLOW_ENEMIES
 Enemies slowed down!
 Power-Up: SLOW ENEMIES Activated
-Spawned Power-Up: DOUBLE_SHOT_SPEED at Y=2
+Spawned Power-Up: HEAL at Y=2
 Power-Up Collected: DOUBLE_MONEY
 Power-Up: DOUBLE MONEY Activated
 ]]></system-out>

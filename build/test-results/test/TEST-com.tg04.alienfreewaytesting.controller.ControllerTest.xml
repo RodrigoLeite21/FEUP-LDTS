@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.controller.ControllerTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2024-12-24T02:57:12" hostname="RLeite-IdeaPad-3-15ALC6" time="0.045">
+<testsuite name="com.tg04.alienfreewaytesting.controller.ControllerTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2024-12-24T03:25:25" hostname="MacBookAir.Home" time="0.028">
   <properties/>
-  <testcase name="testStepChangesGameState()" classname="com.tg04.alienfreewaytesting.controller.ControllerTest" time="0.039"/>
+  <testcase name="testStepChangesGameState()" classname="com.tg04.alienfreewaytesting.controller.ControllerTest" time="0.025"/>
   <testcase name="testGetModel()" classname="com.tg04.alienfreewaytesting.controller.ControllerTest" time="0.001"/>
-  <testcase name="testRenderCallsGui()" classname="com.tg04.alienfreewaytesting.controller.ControllerTest" time="0.002"/>
-  <testcase name="testStepNoAction()" classname="com.tg04.alienfreewaytesting.controller.ControllerTest" time="0.002"/>
+  <testcase name="testRenderCallsGui()" classname="com.tg04.alienfreewaytesting.controller.ControllerTest" time="0.001"/>
+  <testcase name="testStepNoAction()" classname="com.tg04.alienfreewaytesting.controller.ControllerTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.controller.game.EnemyControllerTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2024-12-24T02:57:12" hostname="RLeite-IdeaPad-3-15ALC6" time="0.034">
+<testsuite name="com.tg04.alienfreewaytesting.controller.game.EnemyControllerTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2024-12-24T03:25:25" hostname="MacBookAir.Home" time="0.017">
   <properties/>
-  <testcase name="testMoveEnemies_UpdatesPositions()" classname="com.tg04.alienfreewaytesting.controller.game.EnemyControllerTest" time="0.004"/>
-  <testcase name="testMoveEnemies_RemovesOffscreenEnemies()" classname="com.tg04.alienfreewaytesting.controller.game.EnemyControllerTest" time="0.002"/>
-  <testcase name="testRenderCallsEnemyViewer()" classname="com.tg04.alienfreewaytesting.controller.game.EnemyControllerTest" time="0.027"/>
+  <testcase name="testMoveEnemies_UpdatesPositions()" classname="com.tg04.alienfreewaytesting.controller.game.EnemyControllerTest" time="0.002"/>
+  <testcase name="testMoveEnemies_RemovesOffscreenEnemies()" classname="com.tg04.alienfreewaytesting.controller.game.EnemyControllerTest" time="0.001"/>
+  <testcase name="testRenderCallsEnemyViewer()" classname="com.tg04.alienfreewaytesting.controller.game.EnemyControllerTest" time="0.014"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
