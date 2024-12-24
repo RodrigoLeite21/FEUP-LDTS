@@ -67,7 +67,7 @@ For example, PlayerController manages the player's interactions, Player stores t
     - **Flexibility**: Changes to the view (e.g., graphics library) don't affect the model or controller.
 
 <p align="center" justify="center">  
-  <img src="docs/images/MVC.png" alt="Model, View and Controller design pattern"/>
+  <img src="images/MVC.png" alt="Model, View and Controller design pattern"/>
 </p>
 <p align="center"> 
   <b><i>Fig 9. Model, View and Controller design pattern </i></b>
@@ -86,7 +86,7 @@ The Game class manages the current state and transitions between states using th
     - **Code Organization**: Each state has its logic encapsulated, reducing complexity.
 
 <p align="center" justify="center"> 
-  <img src="docs/images/State.png" alt="State design pattern"/>
+  <img src="images/State.png" alt="State design pattern"/>
 </p>
 <p align="center"> 
   <b><i>Fig 10. State design pattern </i></b>
@@ -104,7 +104,7 @@ This pattern is implicitly used for managing inputs and reactions, such as key p
     - **Extensibility**: New interactions can be added without modifying the existing structure.
 
 <p align="center" justify="center">
-  <img src="docs/images/Observer.png" alt="Observer design pattern"/>
+  <img src="images/Observer.png" alt="Observer design pattern"/>
 </p>
 <p align="center"> 
   <b><i>Fig 11. Observer design pattern </i></b>
@@ -122,7 +122,7 @@ This pattern abstracts the complexity of assembling a complete Road.
     - **Readability**: The construction process is more readable and maintainable.
 
 <p align="center" justify="center">
-  <img src="docs/images/Builder.png" alt="Builder design pattern"/>
+  <img src="images/Builder.png" alt="Builder design pattern"/>
 </p>
 <p align="center">
   <b><i>Fig 12. Builder design pattern </i></b>
@@ -139,7 +139,7 @@ Different enemy types implement unique behavior (e.g., movement patterns, health
     - **Code Reuse**: Shared logic resides in the Enemy superclass.
 
 <p align="center" justify="center"> 
-  <img src="docs/images/Strategy.png" alt="Strategy design pattern"/>
+  <img src="images/Strategy.png" alt="Strategy design pattern"/>
 </p>
 <p align="center"> 
   <b><i>Fig 13. Strategy design pattern </i></b>
@@ -156,7 +156,7 @@ SoundPlayer handles background music and sound effects, and it can be treated as
     - **Global Access**: Centralizes sound control for easy management.
 
 <p align="center" justify="center">
-  <img src="docs/images/Singleton.png" alt="Singleton design pattern"/>
+  <img src="images/Singleton.png" alt="Singleton design pattern"/>
 </p>
 <p align="center">
   <b><i>Fig 14. Singleton design pattern </i></b>
@@ -170,22 +170,22 @@ We have fixed all the errors reported by error-prone. No other major code smells
 
 ### Screenshot of coverage report
 <p align="center" justify="center">
-  <img src="docs/images/codeCoverage"/>
+  <img src="images/codeCoverage.png"/>
 </p>
 <p align="center">
   <b><i>Fig 15. Code coverage screenshot</i></b>
 </p>
 
-### Link to mutation testing report
+### Link an screenshot of mutation testing report
+
+[Mutation tests](../build/reports/pitest/index.html)
 
 <p align="center" justify="center">
-  <img src="docs/images/pitest"/>
+  <img src="images/pitest.png"/>
 </p>
 <p align="center">
-  <b><i>Fig 15. Pit Test Coverage Report screenshot</i></b>
+  <b><i>Fig 16. Pit Test Coverage Report screenshot</i></b>
 </p>
-
-[Mutation tests](../build/reports/pitest/202105302045/index.html)
 
 ## Self-evaluation
 
