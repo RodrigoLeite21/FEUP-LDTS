@@ -7,7 +7,7 @@ public class Wall extends Element {
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
-        if (obj == null || getClass() != obj.getClass()) return false;
+        if (!(obj instanceof Wall)) return false;
         Wall wall = (Wall) obj;
         return this.getPosition().equals(wall.getPosition());
     }

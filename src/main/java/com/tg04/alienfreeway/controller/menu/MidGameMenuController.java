@@ -38,14 +38,25 @@ public class MidGameMenuController extends MenuController {
         }
     }
     @Override
-    public void step(Game game, GUI.ACTION action, long time){
+    public void step(Game game, GUI.ACTION action, long time) {
         switch (action) {
-            case UP:  SoundPlayer.playSound("sounds/menu_navigate.wav"); getModel().previousEntry(); break;
-            case DOWN: SoundPlayer.playSound("sounds/menu_navigate.wav"); getModel().nextEntry(); break;
-            case SELECT:  SoundPlayer.playSound("sounds/menu_select.wav"); executeSelectedOption(game); break;
+            case UP:
+                SoundPlayer.playSound("sounds/menu_navigate.wav");
+                getModel().previousEntry();
+                break;
+            case DOWN:
+                SoundPlayer.playSound("sounds/menu_navigate.wav");
+                getModel().nextEntry();
+                break;
+            case SELECT:
+                SoundPlayer.playSound("sounds/menu_select.wav");
+                executeSelectedOption(game);
+                break;
             case PAUSE:
                 SoundPlayer.playSound("sounds/menu_pause.wav");
                 game.setState(game.getPreviousState(), false);
+                break;
+            default:
                 break;
         }
     }

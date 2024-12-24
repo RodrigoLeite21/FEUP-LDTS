@@ -6,6 +6,7 @@ import com.tg04.alienfreeway.gui.GUI;
 import com.tg04.alienfreeway.model.game.elements.Player;
 import com.tg04.alienfreeway.model.game.elements.ShotType;
 import com.tg04.alienfreeway.model.menu.ShopMenu;
+import com.tg04.alienfreeway.states.GameState;
 import com.tg04.alienfreeway.states.MidGameMenuState;
 import com.tg04.alienfreeway.viewer.menu.ShopMenuViewer;
 import org.junit.jupiter.api.BeforeEach;
@@ -36,15 +37,19 @@ public class ShopMenuControllerTest {
 
     @Test
     void testExecuteBuyLaser() {
+        // Arrange
         when(menu.getSelectedIndex()).thenReturn(0);
         when(player.getWallet()).thenReturn(700);
+        GameState previousState = mock(GameState.class);
+        when(game.getPreviousState()).thenReturn(previousState);
 
         controller.executeSelectedOption(game);
 
         verify(player, times(1)).deductWallet(700);
         verify(player, times(1)).setTemporaryWeapon(ShotType.LASER);
-        verify(game, times(1)).setState(game.getPreviousState());
+        verify(game, times(1)).setState(previousState);
     }
+
 
     @Test
     void testExecuteBuyMissile() {

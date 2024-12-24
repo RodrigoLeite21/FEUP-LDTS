@@ -1,6 +1,7 @@
 package com.tg04.alienfreeway.model.menu;
 
 import java.util.Arrays;
+import java.util.Locale;
 
 public class GameOverMenu extends Menu {
     public GameOverMenu() {
@@ -8,11 +9,16 @@ public class GameOverMenu extends Menu {
     }
 
     public boolean isSelectedSpecific(String action) {
-        return switch (action.toLowerCase()) {
-            case "use extra life" -> isSelected(0);
-            case "restart" -> isSelected(1);
-            case "quit" -> isSelected(2);
-            default -> false;
-        };
+        String lowerAction = action.toLowerCase(Locale.ROOT);
+        switch (lowerAction) {
+            case "use extra life":
+                return isSelected(0);
+            case "restart":
+                return isSelected(1);
+            case "quit":
+                return isSelected(2);
+            default:
+                return false;
+        }
     }
 }

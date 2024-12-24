@@ -67,7 +67,7 @@ public class ShopMenuController extends MenuController {
     }
 
     @Override
-    public void step(Game game, GUI.ACTION action, long time){
+    public void step(Game game, GUI.ACTION action, long time) {
         switch (action) {
             case UP:
                 SoundPlayer.playSound("sounds/menu_navigate.wav");
@@ -85,7 +85,8 @@ public class ShopMenuController extends MenuController {
                 SoundPlayer.playSound("sounds/menu_pause.wav");
                 game.setState(new MidGameMenuState(player), false);
                 break;
-
+            default:
+                break;
         }
     }
 

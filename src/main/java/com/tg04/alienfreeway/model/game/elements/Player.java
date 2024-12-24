@@ -179,6 +179,7 @@ public class Player extends Element {
         System.out.println("Player Health: " + this.health);
     }
 
+    @SuppressWarnings("FutureReturnValueIgnored")
     public void setTemporaryWeapon(ShotType newWeapon) {
         this.currentShotType = newWeapon;
         System.out.println("Weapon changed to: " + newWeapon);

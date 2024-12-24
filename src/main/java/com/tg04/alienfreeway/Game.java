@@ -8,11 +8,15 @@ import com.tg04.alienfreeway.states.State;
 import java.awt.*;
 import java.io.IOException;
 import java.net.URISyntaxException;
+import java.util.logging.Level;
+
+import java.util.logging.Logger;
 
 public class Game {
     private final LanternaGUI gui;
     private State state;
     private State previousState;
+    private static final Logger LOGGER = Logger.getLogger(Game.class.getName());
 
     public Game() throws IOException, FontFormatException, URISyntaxException {
         this(new LanternaGUI(80, 24));
@@ -67,7 +71,8 @@ public class Game {
                 }
             }
         } catch (InterruptedException e) {
-            e.printStackTrace();
+            LOGGER.log(Level.WARNING, "Thread was interrupted", e);
+            Thread.currentThread().interrupt();
         } finally {
             SoundPlayer.stopBackgroundMusic();
             gui.close();

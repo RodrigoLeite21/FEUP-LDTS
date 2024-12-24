@@ -66,6 +66,7 @@ public class LanternaGUI implements GUI {
         return AWTTerminalFontConfiguration.newInstance(loadedFont);
     }
 
+    @Override
     public ACTION getNextAction() throws IOException {
         KeyStroke keyStroke = screen.pollInput();
         if (keyStroke == null) return ACTION.NONE;
@@ -151,66 +152,68 @@ public class LanternaGUI implements GUI {
     @Override
     public void drawShot(Position position, ShotType shotType) {
         String color;
-        String character = switch (shotType) {
-            case BULLET -> {
+        String character;
+
+        switch (shotType) {
+            case BULLET:
                 color = "#FFD700"; // Gold for bullets
-                yield "-";
-            }
-            case MISSILE -> {
+                character = "-";
+                break;
+            case MISSILE:
                 color = "#FF4500"; // Orange for missiles
-                yield ">";
-            }
-            case LASER -> {
+                character = ">";
+                break;
+            case LASER:
                 color = "#00FFFF"; // Cyan for lasers
-                yield "===========";
-            }
-            case POWER_SHOT -> {
+                character = "===========";
+                break;
+            case POWER_SHOT:
                 color = "#FF0000"; // Red for power shots
-                yield "*";
-            }
-            default -> {
+                character = "*";
+                break;
+            default:
                 color = "#FFFFFF"; // Default white
-                yield "->";
-            }
-        };
+                character = "->";
+                break;
+        }
 
         drawCharacter(position.getX(), position.getY(), character, color);
     }
 
-
     @Override
     public void drawPowerUp(Position position, PowerUpType type) {
         String color;
-        String symbol = switch (type) {
-            case DOUBLE_SHOT_SPEED -> {
+        String symbol;
+
+        switch (type) {
+            case DOUBLE_SHOT_SPEED:
                 color = "#00FFFF"; // Cyan for Double Shot Speed
-                yield "SHOT";
-            }
-            case TEMPORARY_IMMUNITY -> {
+                symbol = "SHOT";
+                break;
+            case TEMPORARY_IMMUNITY:
                 color = "#FFD700"; // Gold for Temporary Immunity
-                yield "IMMUN";
-            }
-            case DOUBLE_MONEY -> {
+                symbol = "IMMUN";
+                break;
+            case DOUBLE_MONEY:
                 color = "#00FF00"; // Green for Double Money
-                yield "CASH";
-            }
-            case SLOW_ENEMIES -> {
+                symbol = "CASH";
+                break;
+            case SLOW_ENEMIES:
                 color = "#808080"; // Gray for Slow Enemies
-                yield "SLOW";
-            }
-            case HEAL -> {
+                symbol = "SLOW";
+                break;
+            case HEAL:
                 color = "#FF0000"; // Red for Full Health
-                yield "HEAL";
-            }
-            default -> {
+                symbol = "HEAL";
+                break;
+            default:
                 color = "#FFFFFF"; // White as fallback
-                yield "??";
-            }
-        };
+                symbol = "??";
+                break;
+        }
 
         drawCharacter(position.getX(), position.getY(), symbol, color);
     }
-
 
     @Override
     public void drawBackground(int width, int height, int health, int wallet, String ShotTypeTitle, int score, boolean hasExtraLife) {

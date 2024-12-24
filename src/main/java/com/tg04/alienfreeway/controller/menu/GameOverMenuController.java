@@ -42,9 +42,17 @@ public class GameOverMenuController extends MenuController {
     @Override
     public void step(Game game, GUI.ACTION action, long time) {
         switch (action) {
-            case UP: getModel().previousEntry(); break;
-            case DOWN: getModel().nextEntry(); break;
-            case SELECT: executeSelectedOption(game); break;
+            case UP:
+                getModel().previousEntry();
+                break;
+            case DOWN:
+                getModel().nextEntry();
+                break;
+            case SELECT:
+                executeSelectedOption(game);
+                break;
+            default:
+                break;
         }
     }
 

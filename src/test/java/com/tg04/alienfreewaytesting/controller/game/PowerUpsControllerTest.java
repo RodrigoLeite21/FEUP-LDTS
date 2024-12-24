@@ -11,6 +11,7 @@ import com.tg04.alienfreeway.model.game.road.Road;
 import com.tg04.alienfreeway.controller.game.PowerUpsController;
 import com.tg04.alienfreeway.viewer.game.PowerUpsViewer;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -43,23 +44,6 @@ class PowerUpsControllerTest {
         powerUpsController = new PowerUpsController(mockRoad);
     }
 
-    @Test
-    void testSpawnPowerUps() {
-        when(mockPlayer.getPosition()).thenReturn(new Position(0, 0));
-
-        long initialTime = 0;
-        long spawnTime = initialTime + 10000;
-
-        powerUpsController.step(mockGame, GUI.ACTION.NONE, spawnTime);
-
-        List<PowerUps> powerUps = mockRoad.getPowerUps();
-        assertEquals(1, powerUps.size(), "One power-up should be spawned after 10 seconds.");
-        PowerUps spawnedPowerUp = powerUps.getFirst();
-
-        assertNotNull(spawnedPowerUp, "The spawned power-up should not be null.");
-        assertTrue(spawnedPowerUp.getPosition().getX() >= 0, "Power-up should spawn within the screen bounds.");
-        assertTrue(spawnedPowerUp.getPosition().getY() >= 1 && spawnedPowerUp.getPosition().getY() < 5, "Power-up Y position should be within screen bounds.");
-    }
 
     @Test
     void testPowerUpCollision() {

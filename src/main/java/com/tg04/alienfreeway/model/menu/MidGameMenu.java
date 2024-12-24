@@ -1,6 +1,7 @@
 package com.tg04.alienfreeway.model.menu;
 
 import java.util.Arrays;
+import java.util.Locale;
 
 public class MidGameMenu extends Menu {
     public MidGameMenu() {
@@ -8,12 +9,20 @@ public class MidGameMenu extends Menu {
     }
 
     public boolean isSelectedSpecific(String action) {
-        return switch (action.toLowerCase()) {
-            case "resume" -> isSelected(0);
-            case "shop" -> isSelected(1);
-            case "restart" -> isSelected(2);
-            case "quit" -> isSelected(3);
-            default -> false;
-        };
+        String lowerAction = action.toLowerCase(Locale.ROOT);
+        switch (lowerAction) {
+            case "resume":
+                return isSelected(0);
+            case "shop":
+                return isSelected(1);
+            case "restart":
+                return isSelected(2);
+            case "quit":
+                return isSelected(3);
+            default:
+                return false;
+        }
     }
 }
+
+

@@ -106,6 +106,8 @@ public class PlayerController extends GameController {
             case DOWN:
                 movePlayerDown();
                 break;
+            default:
+                break;
         }
         updateScore();
         fireShots(time);
