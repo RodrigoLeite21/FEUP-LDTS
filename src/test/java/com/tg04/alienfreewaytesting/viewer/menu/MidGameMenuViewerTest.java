@@ -42,9 +42,9 @@ public class MidGameMenuViewerTest {
         midGameMenuViewer.drawElements(gui);
 
         verify(gui).drawTitleWithHighlight(new Position(30, 7), "[ ALIEN FREE WAY ]", "#FFFFFF", "#FF0000");
-        verify(gui).drawText(new Position(33, 9), "-> Resume", "#FFDD00"); // Selected option
-        verify(gui).drawText(new Position(33, 11), "   Restart", "#AAAAAA"); // Not selected option
-        verify(gui).drawText(new Position(33, 13), "   Quit", "#AAAAAA"); // Not selected option
+        verify(gui).drawText(new Position(33, 9), "-> Resume", "#FFDD00");
+        verify(gui).drawText(new Position(33, 11), "   Restart", "#AAAAAA");
+        verify(gui).drawText(new Position(33, 13), "   Quit", "#AAAAAA");
         verifyNoMoreInteractions(gui);
     }
 }

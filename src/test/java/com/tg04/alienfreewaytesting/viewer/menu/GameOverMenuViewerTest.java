@@ -20,7 +20,6 @@ public class GameOverMenuViewerTest {
     public void setUp() {
         gui = mock(GUI.class);
 
-        // Mock Menu
         menu = mock(Menu.class);
         when(menu.getNumberEntries()).thenReturn(3);
         when(menu.getEntry(0)).thenReturn("Use Extra Life");

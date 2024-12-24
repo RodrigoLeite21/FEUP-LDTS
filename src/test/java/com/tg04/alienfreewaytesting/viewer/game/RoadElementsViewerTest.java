@@ -50,17 +50,14 @@ public class RoadElementsViewerTest {
 
     @Test
     public void testDrawElements() throws IOException {
-        // Stub the method call on the mock with the correct types
-        PowerUpType expectedPowerUpType = PowerUpType.HEAL; // Replace with the correct enum/type
-        ShotType expectedShotType = ShotType.LASER;         // Replace with the correct enum/type
+        PowerUpType expectedPowerUpType = PowerUpType.HEAL;
+        ShotType expectedShotType = ShotType.LASER;
 
         when(powerUp.getType()).thenReturn(expectedPowerUpType);
         when(shot.getType()).thenReturn(expectedShotType);
 
-        // Call the method under test
         roadElementsViewer.drawElements(gui);
 
-        // Verify the interactions
         verify(gui).drawPlayer(new Position(5, 10));
         verify(gui).drawEnemy(new Position(15, 10), enemy);
         verify(gui).drawPowerUp(new Position(20, 15), expectedPowerUpType);

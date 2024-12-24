@@ -40,8 +40,8 @@ public class MainMenuViewerTest {
         mainMenuViewer.drawElements(gui);
 
         verify(gui).drawTitleWithHighlight(eq(new Position(30, 7)), eq("[ ALIEN FREE WAY ]"), eq("#FFFFFF"), eq("#FF0000"));
-        verify(gui).drawText(eq(new Position(34, 10)), eq("-> Play"), eq("#FFDD00")); // Selected option
-        verify(gui).drawText(eq(new Position(34, 12)), eq("   Quit"), eq("#AAAAAA")); // Not selected option
+        verify(gui).drawText(eq(new Position(34, 10)), eq("-> Play"), eq("#FFDD00"));
+        verify(gui).drawText(eq(new Position(34, 12)), eq("   Quit"), eq("#AAAAAA"));
         verifyNoMoreInteractions(gui);
     }
 }

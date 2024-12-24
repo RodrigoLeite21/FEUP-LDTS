@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.controller.game.PowerUpsControllerTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2024-12-24T03:33:06" hostname="RLeite-IdeaPad-3-15ALC6" time="0.065">
+<testsuite name="com.tg04.alienfreewaytesting.controller.game.PowerUpsControllerTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2024-12-24T04:31:36" hostname="MacBookAir.Home" time="0.036">
   <properties/>
-  <testcase name="testSlowDownEnemiesPowerUp()" classname="com.tg04.alienfreewaytesting.controller.game.PowerUpsControllerTest" time="0.041"/>
-  <testcase name="testPowerUpCollision()" classname="com.tg04.alienfreewaytesting.controller.game.PowerUpsControllerTest" time="0.004"/>
+  <testcase name="testSlowDownEnemiesPowerUp()" classname="com.tg04.alienfreewaytesting.controller.game.PowerUpsControllerTest" time="0.021"/>
+  <testcase name="testPowerUpCollision()" classname="com.tg04.alienfreewaytesting.controller.game.PowerUpsControllerTest" time="0.002"/>
   <testcase name="testPowerUpMovement()" classname="com.tg04.alienfreewaytesting.controller.game.PowerUpsControllerTest" time="0.003"/>
-  <testcase name="testRenderPowerUps()" classname="com.tg04.alienfreewaytesting.controller.game.PowerUpsControllerTest" time="0.015"/>
-  <system-out><![CDATA[Spawned Power-Up: TEMPORARY_IMMUNITY at Y=2
+  <testcase name="testRenderPowerUps()" classname="com.tg04.alienfreewaytesting.controller.game.PowerUpsControllerTest" time="0.009"/>
+  <system-out><![CDATA[Spawned Power-Up: DOUBLE_SHOT_SPEED at Y=2
 Power-Up Collected: SLOW_ENEMIES
 Enemies slowed down!
 Power-Up: SLOW ENEMIES Activated
-Spawned Power-Up: DOUBLE_MONEY at Y=1
+Spawned Power-Up: HEAL at Y=2
 Power-Up Collected: DOUBLE_MONEY
 Power-Up: DOUBLE MONEY Activated
 ]]></system-out>

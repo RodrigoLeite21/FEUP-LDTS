@@ -51,7 +51,7 @@ public class LanternaGUITest {
         gui.drawEnemy(new Position(15, 10), enemy);
 
         verify(textGraphics).setForegroundColor(TextColor.Factory.fromString("#FF0000"));
-        verify(textGraphics).putString(15, 10, "@"); // Symbol for BasicEnemy
+        verify(textGraphics).putString(15, 10, "@");
     }
 
     @Test
@@ -130,7 +130,6 @@ public class LanternaGUITest {
     void testDrawShotOutOfBounds() {
         gui.drawShot(new Position(-1, -1), ShotType.BULLET);
 
-        // Ensure no drawing occurs
         verify(textGraphics, never()).putString(anyInt(), anyInt(), anyString());
     }
 

@@ -130,8 +130,8 @@ public class PlayerTest {
 
     @Test
     void testPowerUpTimersExpireCorrectly() {
-        player.activatePowerUp(PowerUpType.DOUBLE_SHOT_SPEED, 2); // 2 ticks
-        player.activatePowerUp(PowerUpType.TEMPORARY_IMMUNITY, 3); // 3 ticks
+        player.activatePowerUp(PowerUpType.DOUBLE_SHOT_SPEED, 2);
+        player.activatePowerUp(PowerUpType.TEMPORARY_IMMUNITY, 3);
 
         player.updatePowerUpTimers();
         assertTrue(player.hasDoubleShotSpeed());

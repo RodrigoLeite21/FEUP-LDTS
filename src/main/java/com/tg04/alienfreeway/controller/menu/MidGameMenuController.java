@@ -17,7 +17,7 @@ public class MidGameMenuController extends MenuController {
     private final Player player;
 
     public MidGameMenuController(MidGameMenu model, Player player) {
-        this(model, player, new MidGameMenuViewer(model)); // Default behavior
+        this(model, player, new MidGameMenuViewer(model));
     }
 
     public MidGameMenuController(MidGameMenu model, Player player, MenuViewer menuViewer) {

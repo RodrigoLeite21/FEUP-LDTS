@@ -17,7 +17,7 @@ public class ShopMenuController extends MenuController {
     private final MenuViewer menuViewer;
 
     public ShopMenuController(ShopMenu model, Player player) {
-        this(model, player, new ShopMenuViewer(model, player)); // Default behavior
+        this(model, player, new ShopMenuViewer(model, player));
     }
 
     public ShopMenuController(ShopMenu model, Player player, MenuViewer menuViewer) {

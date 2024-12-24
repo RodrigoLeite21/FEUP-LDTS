@@ -100,36 +100,36 @@ public class LanternaGUI implements GUI {
 
     private String getColorForEnemy(Enemy enemy) {
         if (enemy instanceof BasicEnemy) {
-            return "#FF0000"; // Red for BasicEnemy
+            return "#FF0000";
         } else if (enemy instanceof ArmoredEnemy) {
-            return "#808080"; // Gray for ArmoredEnemy
+            return "#808080";
         } else if (enemy instanceof FastEnemy) {
-            return "#FFA500"; // Orange for FastEnemy
+            return "#FFA500";
         } else if (enemy instanceof HealingEnemy) {
-            return "#00FF00"; // Green for HealingEnemy
+            return "#00FF00";
         } else if (enemy instanceof StealthEnemy) {
-            return ((StealthEnemy) enemy).isVisible() ? "#8A2BE2" : "#000000"; // Purple if visible, black otherwise
+            return ((StealthEnemy) enemy).isVisible() ? "#8A2BE2" : "#000000";
         } else if (enemy instanceof ZigZagEnemy) {
-            return "#00FFFF"; // Cyan for ZigZagEnemy
+            return "#00FFFF";
         }
-        return "#FFFFFF"; // Default white
+        return "#FFFFFF";
     }
 
     private String getSymbolForEnemy(Enemy enemy) {
         if (enemy instanceof BasicEnemy) {
-            return "@"; // Basic Enemy
+            return "@";
         } else if (enemy instanceof ArmoredEnemy) {
-            return "&"; // Armored Enemy
+            return "&";
         } else if (enemy instanceof FastEnemy) {
-            return "<"; // Fast Enemy
+            return "<";
         } else if (enemy instanceof HealingEnemy) {
-            return "+"; // Healing Enemy
+            return "+";
         } else if (enemy instanceof StealthEnemy) {
-            return "~"; // Stealth Enemy
+            return "~";
         } else if (enemy instanceof ZigZagEnemy) {
-            return "$"; // ZigZag Enemy
+            return "$";
         }
-        return "?"; // Default fallback
+        return "?";
     }
 
 
@@ -156,23 +156,23 @@ public class LanternaGUI implements GUI {
 
         switch (shotType) {
             case BULLET:
-                color = "#FFD700"; // Gold for bullets
+                color = "#FFD700";
                 character = "-";
                 break;
             case MISSILE:
-                color = "#FF4500"; // Orange for missiles
+                color = "#FF4500";
                 character = ">";
                 break;
             case LASER:
-                color = "#00FFFF"; // Cyan for lasers
+                color = "#00FFFF";
                 character = "===========";
                 break;
             case POWER_SHOT:
-                color = "#FF0000"; // Red for power shots
+                color = "#FF0000";
                 character = "*";
                 break;
             default:
-                color = "#FFFFFF"; // Default white
+                color = "#FFFFFF";
                 character = "->";
                 break;
         }
@@ -187,27 +187,27 @@ public class LanternaGUI implements GUI {
 
         switch (type) {
             case DOUBLE_SHOT_SPEED:
-                color = "#00FFFF"; // Cyan for Double Shot Speed
+                color = "#00FFFF";
                 symbol = "SHOT";
                 break;
             case TEMPORARY_IMMUNITY:
-                color = "#FFD700"; // Gold for Temporary Immunity
+                color = "#FFD700";
                 symbol = "IMMUN";
                 break;
             case DOUBLE_MONEY:
-                color = "#00FF00"; // Green for Double Money
+                color = "#00FF00";
                 symbol = "CASH";
                 break;
             case SLOW_ENEMIES:
-                color = "#808080"; // Gray for Slow Enemies
+                color = "#808080";
                 symbol = "SLOW";
                 break;
             case HEAL:
-                color = "#FF0000"; // Red for Full Health
+                color = "#FF0000";
                 symbol = "HEAL";
                 break;
             default:
-                color = "#FFFFFF"; // White as fallback
+                color = "#FFFFFF";
                 symbol = "??";
                 break;
         }

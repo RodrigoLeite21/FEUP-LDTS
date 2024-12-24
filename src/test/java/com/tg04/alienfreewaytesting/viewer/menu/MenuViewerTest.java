@@ -53,9 +53,9 @@ public class MenuViewerTest {
         menuViewer.drawElements(gui);
 
         verify(gui).drawTitleWithHighlight(new Position(10, 5), "Test Menu", "#FFFFFF", "#FF0000");
-        verify(gui).drawText(new Position(15, 7), "-> Option 1", "#FFDD00"); // Selected
-        verify(gui).drawText(new Position(15, 9), "   Option 2", "#AAAAAA"); // Not selected
-        verify(gui).drawText(new Position(15, 11), "   Option 3", "#AAAAAA"); // Not selected
+        verify(gui).drawText(new Position(15, 7), "-> Option 1", "#FFDD00");
+        verify(gui).drawText(new Position(15, 9), "   Option 2", "#AAAAAA");
+        verify(gui).drawText(new Position(15, 11), "   Option 3", "#AAAAAA");
         verifyNoMoreInteractions(gui);
     }
 }

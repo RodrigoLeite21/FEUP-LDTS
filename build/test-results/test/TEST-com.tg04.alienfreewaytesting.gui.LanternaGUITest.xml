@@ -1,26 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.tg04.alienfreewaytesting.gui.LanternaGUITest" tests="20" skipped="0" failures="0" errors="0" timestamp="2024-12-24T03:33:07" hostname="RLeite-IdeaPad-3-15ALC6" time="0.153">
+<testsuite name="com.tg04.alienfreewaytesting.gui.LanternaGUITest" tests="20" skipped="0" failures="0" errors="0" timestamp="2024-12-24T04:31:37" hostname="MacBookAir.Home" time="0.076">
   <properties/>
-  <testcase name="testDrawPowerUp()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.053"/>
-  <testcase name="testDrawBackgroundWithMinimalData()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.009"/>
-  <testcase name="testGetNextActionWithArrowKey()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.003"/>
+  <testcase name="testDrawPowerUp()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.022"/>
+  <testcase name="testDrawBackgroundWithMinimalData()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.004"/>
+  <testcase name="testGetNextActionWithArrowKey()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.002"/>
   <testcase name="testClear()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.001"/>
-  <testcase name="testClose()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.002"/>
-  <testcase name="testDrawPlayer()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.001"/>
-  <testcase name="testDrawEnemyWithUnrecognizedType()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.003"/>
-  <testcase name="testDrawShot()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.002"/>
+  <testcase name="testClose()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.001"/>
+  <testcase name="testDrawPlayer()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.002"/>
+  <testcase name="testDrawEnemyWithUnrecognizedType()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.002"/>
+  <testcase name="testDrawShot()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.001"/>
   <testcase name="testDrawText()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.001"/>
-  <testcase name="testGetNextActionWithUnknownKey()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.002"/>
-  <testcase name="testDrawCharacterAtEdge()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.002"/>
-  <testcase name="testGetNextActionWithCharacterKey()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.002"/>
-  <testcase name="testDrawShotOutOfBounds()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.002"/>
-  <testcase name="testRefresh()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.002"/>
-  <testcase name="testDrawTitleWithHighlightWithoutHighlight()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.002"/>
+  <testcase name="testGetNextActionWithUnknownKey()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.001"/>
+  <testcase name="testDrawCharacterAtEdge()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.001"/>
+  <testcase name="testGetNextActionWithCharacterKey()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.0"/>
+  <testcase name="testDrawShotOutOfBounds()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.001"/>
+  <testcase name="testRefresh()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.0"/>
+  <testcase name="testDrawTitleWithHighlightWithoutHighlight()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.001"/>
   <testcase name="testGetNextActionWithNullKey()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.001"/>
-  <testcase name="testDrawEnemy()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.002"/>
-  <testcase name="testDrawBox()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.004"/>
-  <testcase name="testDrawBackground()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.04"/>
-  <testcase name="testDrawPlayerOutOfBounds()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.002"/>
+  <testcase name="testDrawEnemy()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.001"/>
+  <testcase name="testDrawBox()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.003"/>
+  <testcase name="testDrawBackground()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.027"/>
+  <testcase name="testDrawPlayerOutOfBounds()" classname="com.tg04.alienfreewaytesting.gui.LanternaGUITest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

@@ -76,7 +76,7 @@ public class ShopMenuControllerTest {
 
         verify(player, times(1)).deductWallet(1500);
         verify(player, times(1)).setTemporaryWeapon(ShotType.POWER_SHOT);
-        verify(game, times(1)).setState(previousState); // Use the stubbed value
+        verify(game, times(1)).setState(previousState);
     }
 
     @Test
@@ -91,7 +91,7 @@ public class ShopMenuControllerTest {
 
         verify(player, times(1)).deductWallet(10000);
         verify(player, times(1)).buyExtraLife();
-        verify(game, times(1)).setState(previousState); // Use the stubbed value
+        verify(game, times(1)).setState(previousState);
     }
 
     @Test

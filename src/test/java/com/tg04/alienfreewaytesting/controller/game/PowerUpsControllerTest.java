@@ -11,7 +11,6 @@ import com.tg04.alienfreeway.model.game.road.Road;
 import com.tg04.alienfreeway.controller.game.PowerUpsController;
 import com.tg04.alienfreeway.viewer.game.PowerUpsViewer;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;

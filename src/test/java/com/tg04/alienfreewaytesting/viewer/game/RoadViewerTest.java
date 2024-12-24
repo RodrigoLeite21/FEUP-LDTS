@@ -25,10 +25,8 @@ public class RoadViewerTest {
 
     @Test
     public void testDrawElements() throws IOException {
-        // Act: Call the draw method on the roadViewer
         roadViewer.draw(gui);
 
-        // Assert: Verify that drawElements was called
         verify(roadViewer).drawElements(gui);
     }
 }

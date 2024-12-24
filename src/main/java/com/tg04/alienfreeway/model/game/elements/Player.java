@@ -105,7 +105,6 @@ public class Player extends Element {
         return this.extra_life;
     }
 
-    // PowerUp Activation Method
     public void activatePowerUp(PowerUpType type, int duration) {
         switch (type) {
             case DOUBLE_SHOT_SPEED:
@@ -175,7 +174,7 @@ public class Player extends Element {
     }
 
     public void setHealth(int health) {
-        this.health = Math.min(10, health); // Clamp health to 10
+        this.health = Math.min(10, health);
         System.out.println("Player Health: " + this.health);
     }
 
