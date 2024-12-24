@@ -165,7 +165,7 @@ SoundPlayer handles background music and sound effects, and it can be treated as
 ## Known-code smells
 
 We have fixed all the errors reported by error-prone. No other major code smells identified.
-[Error-prone Report](/errorprone/errorprone-report.txt)
+[Error-prone Report](./errorprone/errorprone-report.txt)
 
 ## Testing
 
